@@ -10,13 +10,13 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0A0A0A">
-<script>if(sessionStorage.getItem('kalibro-pt'))document.documentElement.classList.add('pt-in')</script>
+<script src="../pt-avvio.js"></script>
 <link rel="preload" href="../fonts/archivo-exp-900.ttf" as="font" type="font/ttf" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Chatbot e agente telefonico AI per la tua azienda","description":"Un chatbot per il sito e un agente che risponde al telefono: rispondono alle domande, prendono appuntamenti e riassumono ogni conversazione.","provider":{"@type":"ProfessionalService","name":"Kalibro Digital Studio"},"areaServed":"IT","offers":[{"@type":"Offer","name":"Chatbot","priceCurrency":"EUR","price":"89","description":"Risponde sul sito, giorno e notte. Prezzo a partire da, IVA esclusa."},{"@type":"Offer","name":"Agente telefonico","priceCurrency":"EUR","price":"149","description":"Risponde al telefono per te. Prezzo a partire da, IVA esclusa."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Posso provarlo prima?","acceptedAnswer":{"@type":"Answer","text":"Sì: nella home c'è una demo del chatbot e dell'agente telefonico, per diversi tipi di azienda."}},{"@type":"Question","name":"Sembra un robot al telefono?","acceptedAnswer":{"@type":"Answer","text":"Usiamo voci naturali in italiano. All'inizio della chiamata l'agente dice comunque che è un assistente automatico."}},{"@type":"Question","name":"Cosa succede se non sa rispondere?","acceptedAnswer":{"@type":"Answer","text":"Lo dice, prende il contatto e passa la richiesta a una persona."}},{"@type":"Question","name":"I dati dei miei clienti sono al sicuro?","acceptedAnswer":{"@type":"Answer","text":"Sì: usiamo fornitori conformi al GDPR, con informativa e consenso. I dettagli li trovi nel contratto."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"../index.html"},{"@type":"ListItem","position":2,"name":"Assistenti AI"}]}]}</script>
-  <script type="module" crossorigin src="../assets/chatbot-BkeqTRBA.js"></script>
-  <script type="module" crossorigin src="../assets/page-CCli8UO8.js"></script>
-  <link rel="stylesheet" crossorigin href="../assets/chatbot-Cq5U3rMd.css">
-  <link rel="stylesheet" crossorigin href="../assets/page-Di3UMJM6.css">
+  <script type="module" crossorigin src="../assets/chatbot-Dlos8yaG.js"></script>
+  <script type="module" crossorigin src="../assets/page-pdGaSCrR.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/chatbot-xiNfA0nC.css">
+  <link rel="stylesheet" crossorigin href="../assets/page-5mhyIrjm.css">
 </head>
 <body class="page-servizio">
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -34,12 +34,55 @@
   <a href="../index.html">Home</a><div class="mm-group"><span class="mm-label">Servizi</span><div class="mm-sub"><a href="./siti-web.html">Siti web</a><a href="./prodotti-ai.html">Assistenti AI</a><a href="./ecommerce.html">E-commerce</a><a href="./logo-identita.html">Logo e identità</a><a href="./seo-ai-seo.html">SEO e AI SEO</a></div></div><a href="../lavori.html">I nostri lavori</a><a href="../contatti.html">Contatti</a><a href="../index.html#contatto" class="mm-cta">Richiedi il tuo preventivo</a>
 </div>
 <main>
-  <section class="sec sv-top">
+  <section class="sec sv-apri">
     <div class="wrap">
       <nav class="crumbs" aria-label="Percorso"><a href="../index.html">Home</a><span>/</span><a href="../index.html#servizi">Servizi</a><span>/</span><b>Assistenti AI</b></nav>
-      <h1 class="split sv-h1">Un collaboratore che <em>non va mai in ferie.</em></h1>
-      <p class="sec-lead reveal">Un chatbot sul sito e un agente telefonico che rispondono come faresti tu: prendono appuntamenti, danno informazioni e ti lasciano un riassunto di ogni conversazione.</p>
-      <div class="sv-ctas reveal"><a class="btn" href="../index.html#contatto"><i></i>Richiedi il tuo preventivo</a><a class="btn ghost" href="#formule">Vedi le formule</a><a class="btn ghost" href="../index.html#prova">Prova la demo</a></div>
+      <h1 class="sv-nome" style="--k:7.08">Assistenti AI</h1>
+      <div class="sv-corpo lato">
+        <div class="sv-testo">
+          <p class="sv-frase"><span>Un collaboratore che</span> <span>non va mai in ferie.</span></p>
+          <p class="sec-lead">Un chatbot sul sito e un agente telefonico che rispondono come faresti tu: prendono appuntamenti, danno informazioni e ti lasciano un riassunto di ogni conversazione.</p>
+          <div class="sv-ctas"><a class="btn" href="../index.html#contatto"><i></i>Richiedi il tuo preventivo</a><a class="btn ghost" href="../index.html#prova">Prova la demo</a></div>
+        </div>
+<div class="scena sc-assistente" data-scena="assistente">
+  <div class="sc-testa">
+    <div class="sc-scelte" role="group" aria-label="Scegli una richiesta">
+      <button type="button" data-caso="0" aria-pressed="true">Prenotare</button><button type="button" data-caso="1" aria-pressed="false">Spostare</button><button type="button" data-caso="2" aria-pressed="false">Richiesta urgente</button>
+    </div>
+    <div class="sc-scelte sa-canale" role="group" aria-label="Scegli il canale">
+      <button type="button" data-canale="chat" aria-pressed="true">Chat</button><button type="button" data-canale="telefono" aria-pressed="false">Telefono</button>
+    </div>
+  </div>
+  <div class="sa-piano">
+    <div class="sa-dialogo"><div class="sa-onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <ol class="sa-messaggi" aria-label="Conversazione d'esempio" aria-live="polite"><li class="cliente">Vorrei un tavolo per quattro, stasera.</li><li class="assistente">Alle 20:30 c'è posto. A che nome?</li><li class="cliente">Rossi, grazie.</li><li class="assistente">Tavolo prenotato. A stasera!</li></ol></div>
+    <div class="sa-foglio"><h2>Il tuo riassunto</h2>
+      <dl><div><dt>Chi</dt><dd data-campo="chi">Rossi</dd></div><div><dt>Richiesta</dt><dd data-campo="cosa">Tavolo per quattro</dd></div><div><dt>Quando</dt><dd data-campo="quando">Stasera, 20:30</dd></div><div><dt>Esito</dt><dd data-campo="esito">Prenotazione fissata</dd></div></dl></div>
+  </div>
+  <p class="sc-nota">Conversazione d'esempio. Quella vera puoi provarla nella home.</p>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sv-ricevi">
+      <h2 class="split">Cosa <em>ricevi.</em></h2>
+      <dl class="sv-voci">
+        <div><dt>Le tue informazioni</dt><dd>Orari, servizi, prezzi, domande frequenti: l'assistente risponde solo con quello che gli diamo.</dd></div>
+        <div><dt>Prenotazioni</dt><dd>Collegato al tuo calendario, fissa appuntamenti senza sovrapposizioni.</dd></div>
+        <div><dt>Una persona quando serve</dt><dd>Le richieste particolari o urgenti passano a te o al tuo staff.</dd></div>
+        <div><dt>Riassunti</dt><dd>Per ogni conversazione: chi ha chiamato, cosa voleva, cosa è stato fissato.</dd></div>
+        <div><dt>Privacy</dt><dd>Informativa, consenso e dati trattati secondo il GDPR.</dd></div>
+        <div><dt>Costi sotto controllo</dt><dd>Un tetto di spesa mensile sui servizi usati, deciso con te.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="split">Fatto per <em>te se…</em></h2>
+      <ul class="sv-casi"><li><b>Ristoranti e hotel</b><p>Prenotazioni anche quando il telefono squilla nel momento peggiore.</p></li><li><b>Studi medici e professionali</b><p>Appuntamenti fissati senza tenere occupata la segreteria.</p></li><li><b>Negozi e officine</b><p>Risposte su ordini, orari e servizi, a qualsiasi ora.</p></li></ul>
     </div>
   </section>
 
@@ -54,31 +97,10 @@
     </div>
   </section>
 
-  <section class="sec sv-include">
-    <div class="wrap">
-      <h2 class="split">Cosa <em>ricevi.</em></h2>
-      <div class="incs">
-        <article class="inc"><span class="inc-n">01</span><h3>Le tue informazioni</h3><p>Orari, servizi, prezzi, domande frequenti: l'assistente risponde solo con quello che gli diamo.</p></article>
-        <article class="inc"><span class="inc-n">02</span><h3>Prenotazioni</h3><p>Collegato al tuo calendario, fissa appuntamenti senza sovrapposizioni.</p></article>
-        <article class="inc"><span class="inc-n">03</span><h3>Una persona quando serve</h3><p>Le richieste particolari o urgenti passano a te o al tuo staff.</p></article>
-        <article class="inc"><span class="inc-n">04</span><h3>Riassunti</h3><p>Per ogni conversazione: chi ha chiamato, cosa voleva, cosa è stato fissato.</p></article>
-        <article class="inc"><span class="inc-n">05</span><h3>Privacy</h3><p>Informativa, consenso e dati trattati secondo il GDPR.</p></article>
-        <article class="inc"><span class="inc-n">06</span><h3>Costi sotto controllo</h3><p>Un tetto di spesa mensile sui servizi usati, deciso con te.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sv-chi">
-    <div class="wrap">
-      <h2 class="split">Fatto per <em>te se…</em></h2>
-      <div class="chis"><article class="chi"><h3>Ristoranti e hotel</h3><p>Prenotazioni anche quando il telefono squilla nel momento peggiore.</p></article><article class="chi"><h3>Studi medici e professionali</h3><p>Appuntamenti fissati senza tenere occupata la segreteria.</p></article><article class="chi"><h3>Negozi e officine</h3><p>Risposte su ordini, orari e servizi, a qualsiasi ora.</p></article></div>
-    </div>
-  </section>
-
   <section class="sec sv-passi">
     <div class="wrap">
       <h2 class="split">Quattro passi, <em>nessuna sorpresa.</em></h2>
-      <ol class="passi"><li class="reveal"><span>01</span><b>Facciamo due chiacchiere</b><p>Capiamo l'obiettivo e ti diciamo cosa serve davvero.</p></li><li class="reveal"><span>02</span><b>Scegli la grafica</b><p>Ti mostriamo le direzioni dal vivo: si parte solo con il tuo ok.</p></li><li class="reveal"><span>03</span><b>Produzione</b><p>Anteprime online da aprire anche dal telefono.</p></li><li class="reveal"><span>04</span><b>Consegna e cura</b><p>Pubblichiamo, misuriamo e restiamo con te.</p></li></ol>
+      <ol class="passi"><li><b>Facciamo due chiacchiere</b><p>Capiamo l'obiettivo e ti diciamo cosa serve davvero.</p></li><li><b>Scegli la grafica</b><p>Ti mostriamo le direzioni dal vivo: si parte solo con il tuo ok.</p></li><li><b>Produzione</b><p>Anteprime online da aprire anche dal telefono.</p></li><li><b>Consegna e cura</b><p>Pubblichiamo, misuriamo e restiamo con te.</p></li></ol>
     </div>
   </section>
 
@@ -90,15 +112,15 @@
   </section>
 
   <section class="sec sv-cta">
-    <div class="wrap cta-band reveal">
+    <div class="wrap cta-band">
       <h2>Parliamo del tuo progetto.</h2>
       <p>Due chiacchiere senza impegno: ti diciamo come lo faremmo e quanto costa.</p>
       <a class="btn" href="../index.html#contatto"><i></i>Richiedi il tuo preventivo</a>
     </div>
-    <div class="wrap altri">
-      <p class="eyebrow">// ALTRI SERVIZI</p>
-      <div class="altri-list"><a href="./siti-web.html"><span>01</span>Siti web<i>→</i></a><a href="./ecommerce.html"><span>02</span>E-commerce<i>→</i></a><a href="./logo-identita.html"><span>03</span>Logo e identità<i>→</i></a><a href="./seo-ai-seo.html"><span>04</span>SEO e AI SEO<i>→</i></a><a href="./manutenzione.html"><span>06</span>Manutenzione<i>→</i></a></div>
-    </div>
+    <nav class="wrap sv-altri" aria-label="Altri servizi">
+      <h2>Altri servizi</h2>
+      <a href="./siti-web.html"><span>Siti web</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8"/></svg></a><a href="./ecommerce.html"><span>E-commerce</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8"/></svg></a><a href="./logo-identita.html"><span>Logo e identità</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8"/></svg></a><a href="./seo-ai-seo.html"><span>SEO e AI SEO</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8"/></svg></a><a href="./manutenzione.html"><span>Manutenzione</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8"/></svg></a>
+    </nav>
   </section>
 </main>
 
