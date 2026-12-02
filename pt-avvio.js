@@ -16,9 +16,10 @@
     pt.setAttribute('aria-hidden', 'true');
     pt.setAttribute('data-state', 'held');
     pt.setAttribute('data-dir', d.dir === 'down' ? 'down' : 'up');
-    pt.innerHTML = '<div class="pt-tela"><i class="pt-filo"></i><i class="pt-nero"></i></div>' + (d.label
-      ? '<div class="pt-dove"><span><b class="pt-n">0' + ((d.n || 0) + 1) + ' — 04</b></span><span><b class="pt-t"></b></span><i class="pt-righello"><i class="pt-carica"></i></i></div>' : '');
-    if (d.label) pt.querySelector('.pt-t').textContent = d.label;
+    var nome = d.label || d.text;   // verso un servizio il nome è quello in volo: qui resta il suo posto, con il numero e il righello
+    pt.innerHTML = '<div class="pt-tela"><i class="pt-filo"></i><i class="pt-nero"></i></div>' + (nome
+      ? '<div class="pt-dove' + (d.text ? ' pt-dove--vola' : '') + '"><span><b class="pt-n">0' + ((d.n || 0) + 1) + ' — 04</b></span><span><b class="pt-t"></b></span><i class="pt-righello"><i class="pt-carica"></i></i></div>' : '');
+    if (nome) { var tt = pt.querySelector('.pt-t'); tt.textContent = nome; if (d.text) tt.style.fontSize = d.fs + 'px'; }
     html.appendChild(pt);
     // 02/12 (Fede): il righello si riempie con il caricamento vero. Tappe: pagina arrivata, HTML letto, caratteri pronti,
     // tutto scaricato; l'ultima la mette src/transizione.js quando la pagina è pronta a farsi vedere (anche il 3D della home).
