@@ -3,6 +3,33 @@
 // dov'era), così il passaggio continua senza buchi durante il caricamento. Il resto è in src/transizione.js:
 // la struttura della tendina è la stessa di tenda() lì.
 (function () {
+  // 02/12: il righello di caricamento. Tre pezzi (linea arancione, le sue tacche, l'ago) mossi solo con transform
+  // animati dal browser: girano sulla scheda grafica anche quando la pagina è occupata a caricare, quindi niente scatti.
+  // go(p, ms, curva) porta la linea al punto p (da 0 a 1) partendo da dove si trova in quel momento.
+  window.__ptBarra = function (bar, p0) {
+    var parts = bar ? [bar.querySelector('.pt-carica'), bar.querySelector('.pt-carica > i'), bar.querySelector('.pt-ago')] : [];
+    var tf = function (i, p) { return 'translate3d(' + ((i === 1 ? 1 - p : p - 1) * 100).toFixed(3) + '%,0,0)'; };
+    var anims = [], cur = p0 || 0;
+    var read = function () {
+      if (!anims.length || !bar.offsetWidth) return cur;
+      var m = getComputedStyle(parts[0]).transform, v = m && m !== 'none' ? m.split(',') : null, x = v ? parseFloat(v[m.indexOf('3d') > 0 ? 12 : 4]) : -bar.offsetWidth;
+      return Math.max(0, Math.min(1, 1 + x / bar.offsetWidth));
+    };
+    parts.forEach(function (el, i) { el.style.transform = tf(i, cur); });
+    return {
+      go: function (p, ms, ease) {
+        if (!bar || !parts[0].animate) return Promise.resolve();
+        var c = read();
+        anims.forEach(function (a) { a.cancel(); });
+        cur = p;
+        anims = parts.map(function (el, i) {
+          el.style.transform = tf(i, p);
+          return el.animate([{ transform: tf(i, c) }, { transform: tf(i, p) }], { duration: ms, easing: ease || 'cubic-bezier(.22,1,.36,1)' });
+        });
+        return anims[0].finished.then(function () {}, function () {});
+      },
+    };
+  };
   try {
     var raw = sessionStorage.getItem('kalibro-pt');
     if (!raw) return;
@@ -20,28 +47,24 @@
     pt.setAttribute('data-modo', sotto ? 'sotto' : 'tenda');
     var nome = sotto ? '' : d.label || d.text;   // verso un servizio il nome è quello in volo: qui resta il suo posto, con il numero e il righello
     pt.innerHTML = '<div class="pt-tela"><i class="pt-filo"></i><i class="pt-nero"></i></div>' + (nome
-      ? '<div class="pt-dove' + (d.text ? ' pt-dove--vola' : '') + '"><span><b class="pt-n">0' + ((d.n || 0) + 1) + ' — 04</b></span><span><b class="pt-t"></b></span><i class="pt-righello"><i class="pt-carica"></i></i></div>' : '');
+      ? '<div class="pt-dove' + (d.text ? ' pt-dove--vola' : '') + '"><span><b class="pt-n">0' + ((d.n || 0) + 1) + ' — 04</b></span><span><b class="pt-t"></b></span><i class="pt-righello"><i class="pt-carica"><i></i></i><i class="pt-ago"></i></i></div>' : '');
     if (nome) { var tt = pt.querySelector('.pt-t'); tt.textContent = nome; if (d.text) tt.style.fontSize = d.fs + 'px'; }
     html.appendChild(pt);
     // 02/12 (Fede): il righello si riempie con il caricamento vero. Tappe: pagina arrivata, HTML letto, caratteri pronti,
     // tutto scaricato; l'ultima la mette src/transizione.js quando la pagina è pronta a farsi vedere (anche il 3D della home).
     // La linea corre verso la tappa raggiunta e tra una tappa e l'altra avanza piano, così non sembra mai ferma.
-    var bar = pt.querySelector('.pt-righello'), v = Math.min(0.2, d.p || 0), goal = 0.28, end = null, last = 0;
-    var tappa = function (x) { if (x > goal) goal = x; };
-    var step = function (now) {
-      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
-      if (!end && goal < 0.9) goal += dt * 0.025;
-      v += (goal - v) * (1 - Math.exp(-dt * (end ? 16 : 7)));
-      if (end && v > 0.985) v = 1;
-      if (bar) bar.style.setProperty('--p', v.toFixed(4));
-      if (end && v === 1) { var cb = end; end = null; cb(); return; }
-      requestAnimationFrame(step);
+    var barra = window.__ptBarra(pt.querySelector('.pt-righello'), Math.min(0.2, d.p || 0)), goal = 0, finito = false, giro = 0;
+    // a ogni tappa la linea corre fin lì, poi continua ad avanzare piano verso la prossima, così non sembra mai ferma
+    var tappa = function (x) {
+      if (finito || x <= goal) return;
+      goal = x; var mio = ++giro;
+      barra.go(x, 520).then(function () { if (!finito && mio === giro) barra.go(Math.min(goal + 0.12, 0.94), 6000, 'cubic-bezier(.15,.6,.35,1)'); });
     };
-    requestAnimationFrame(step);
+    tappa(0.28);
     document.addEventListener('DOMContentLoaded', function () { tappa(0.5); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { tappa(0.62); });
     addEventListener('load', function () { tappa(0.8); });
-    window.__ptCarica = { tappa: tappa, fine: function (cb) { goal = 1; end = cb; } };
+    window.__ptCarica = { tappa: tappa, fine: function (cb) { finito = true; giro++; barra.go(1, 300, 'cubic-bezier(.4,0,.2,1)').then(cb); } };
     // se lo script della pagina non parte, la tendina si apre comunque da sola
     setTimeout(function () {
       if (!html.classList.contains('pt-in')) return;
