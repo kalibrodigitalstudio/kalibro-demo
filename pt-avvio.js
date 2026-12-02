@@ -17,16 +17,21 @@
     };
     parts.forEach(function (el, i) { el.style.transform = tf(i, cur); });
     return {
-      go: function (p, ms, ease) {
+      // con slow e slowMs, arrivata a p la linea continua da sola, piano, fino a slow: è un'unica animazione,
+      // così non deve aspettare il codice della pagina (occupato a caricare) per ripartire e l'ago non si ferma mai
+      go: function (p, ms, ease, slow, slowMs) {
         if (!bar || !parts[0].animate) return Promise.resolve();
-        var c = read();
+        var c = read(), end = slow > p ? slow : p, tot = ms + (slow > p ? slowMs : 0);
         anims.forEach(function (a) { a.cancel(); });
-        cur = p;
+        cur = end;
         anims = parts.map(function (el, i) {
-          el.style.transform = tf(i, p);
-          return el.animate([{ transform: tf(i, c) }, { transform: tf(i, p) }], { duration: ms, easing: ease || 'cubic-bezier(.22,1,.36,1)' });
+          el.style.transform = tf(i, end);
+          var k = [{ transform: tf(i, c), offset: 0, easing: ease || 'cubic-bezier(.22,1,.36,1)' }, { transform: tf(i, p), offset: ms / tot }];
+          if (slow > p) { k[1].easing = 'cubic-bezier(.2,.5,.4,1)'; k.push({ transform: tf(i, slow), offset: 1 }); }
+          return el.animate(k, { duration: tot, easing: 'linear' });
         });
-        return anims[0].finished.then(function () {}, function () {});
+        var done = new Promise(function (r) { setTimeout(r, ms); });
+        return done;
       },
     };
   };
@@ -53,18 +58,18 @@
     // 02/12 (Fede): il righello si riempie con il caricamento vero. Tappe: pagina arrivata, HTML letto, caratteri pronti,
     // tutto scaricato; l'ultima la mette src/transizione.js quando la pagina è pronta a farsi vedere (anche il 3D della home).
     // La linea corre verso la tappa raggiunta e tra una tappa e l'altra avanza piano, così non sembra mai ferma.
-    var barra = window.__ptBarra(pt.querySelector('.pt-righello'), Math.min(0.2, d.p || 0)), goal = 0, finito = false, giro = 0;
+    var barra = window.__ptBarra(pt.querySelector('.pt-righello'), Math.min(0.2, d.p || 0)), goal = 0, finito = false;
     // a ogni tappa la linea corre fin lì, poi continua ad avanzare piano verso la prossima, così non sembra mai ferma
     var tappa = function (x) {
       if (finito || x <= goal) return;
-      goal = x; var mio = ++giro;
-      barra.go(x, 520).then(function () { if (!finito && mio === giro) barra.go(Math.min(goal + 0.12, 0.94), 6000, 'cubic-bezier(.15,.6,.35,1)'); });
+      goal = x;
+      barra.go(x, 520, null, Math.min(x + 0.14, 0.95), 9000);
     };
     tappa(0.28);
     document.addEventListener('DOMContentLoaded', function () { tappa(0.5); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { tappa(0.62); });
     addEventListener('load', function () { tappa(0.8); });
-    window.__ptCarica = { tappa: tappa, fine: function (cb) { finito = true; giro++; barra.go(1, 300, 'cubic-bezier(.4,0,.2,1)').then(cb); } };
+    window.__ptCarica = { tappa: tappa, fine: function (cb) { finito = true; barra.go(1, 300, 'cubic-bezier(.4,0,.2,1)').then(cb); } };
     // se lo script della pagina non parte, la tendina si apre comunque da sola
     setTimeout(function () {
       if (!html.classList.contains('pt-in')) return;
