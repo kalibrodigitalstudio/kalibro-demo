@@ -1,0 +1,22 @@
+Foto Unsplash (licenza Unsplash, uso libero)
+osteria-del-porto/hero: https://unsplash.com/photos/coastal-town-with-colorful-buildings-on-a-lake-j3I3cFIvbLI
+osteria-del-porto/lago: https://unsplash.com/photos/a-large-body-of-water-with-houses-on-a-hill-in-the-background-tmgpxGJpeqk
+osteria-del-porto/riva: https://unsplash.com/photos/a-picturesque-coastal-town-nestled-by-a-mountain-fpqnb7fyrnM
+osteria-del-porto/giardino: https://unsplash.com/photos/empty-tables-and-chairs-by-a-lake-in-a-garden-HSfCKMi0jas
+osteria-del-porto/passeggiata: https://unsplash.com/photos/a-scenic-walkway-beside-a-calm-lake-with-mountains-W7sqvnFGVWI
+osteria-del-porto/sarde: https://unsplash.com/photos/grilled-fish-with-vegetable-salad-on-white-ceramic-plate-N8-bMqUMS8g
+osteria-del-porto/griglia: https://unsplash.com/photos/a-bunch-of-fish-are-cooking-on-a-grill-WdonRS-57pI
+osteria-del-porto/orata: https://unsplash.com/photos/fish-on-brown-wooden-chopping-board-1xLVrKqH2wo
+osteria-del-porto/vongole: https://unsplash.com/photos/spaghetti-with-clams-and-herbs-on-a-white-plate-5kO64X4-Peo
+osteria-del-porto/tagliatelle: https://unsplash.com/photos/delicious-pasta-with-tomato-sauce-is-ready-tL0CPgvRPy8
+osteria-del-porto/sala: https://unsplash.com/photos/flowers-in-vase-on-table-HUOZ12OfY7U
+osteria-del-porto/cuoco: https://unsplash.com/photos/man-preparing-food-v3OlBE6-fhU
+falegnameria-ferri/bottega: https://unsplash.com/photos/brown-wooden-table-with-white-printer-papers-v13x0qU4afA
+falegnameria-ferri/mani: https://unsplash.com/photos/carpenter-working-on-wood-with-tools-in-workshop-lQIUbkn6jj4
+falegnameria-ferri/cucina: https://unsplash.com/photos/brown-wooden-kitchen-cabinet-JDBVXignFdA
+falegnameria-ferri/cassetto: https://unsplash.com/photos/an-open-drawer-in-a-kitchen-filled-with-dishes-BngKr53ZvR4
+falegnameria-ferri/noce: https://unsplash.com/photos/brown-and-white-wooden-kitchen-cabinet-DQpUeNzRj6s
+falegnameria-ferri/rustica: https://unsplash.com/photos/stainless-steel-cooking-pots-on-white-table-WHwu_Pzo37s
+falegnameria-ferri/vecchia1: https://unsplash.com/photos/a-bunch-of-tools-are-hanging-on-a-wall-42eUGq_IOow
+falegnameria-ferri/vecchia2: https://unsplash.com/photos/white-microwave-oven-on-brown-wooden-kitchen-cabinet-aNxVZkqr8kw
+falegnameria-ferri/telaio: https://unsplash.com/photos/a-bottle-of-glue-sitting-on-top-of-a-wooden-table-ltFQ9HJmtPY

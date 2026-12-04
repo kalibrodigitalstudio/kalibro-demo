@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ferri · Falegnameria su misura</title>
+<meta name="description" content="Cucine, porte e arredi su misura progettati e costruiti nel nostro laboratorio. Sito dimostrativo di Kalibro Digital Studio.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3efe8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232b2119'/%3E%3Cpath d='M30 26h40l-8 22H38zM38 52h24l8 22H30z' fill='%23c9a47c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrumentserif-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Il "dopo" del restyling d'esempio (Kalibro, 05/12/2026): falegnameria inventata, foto Unsplash (crediti in ../CREDITI-FOTO.txt). -->
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url(fonts/instrumentserif-normal.woff2) format('woff2'); font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url(fonts/instrumentserif-italic.woff2) format('woff2'); font-style: italic; font-display: swap; }
+@font-face { font-family: 'Inter Tight'; src: url(fonts/intertight-normal.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+:root { --carta: #f3efe8; --carta2: #e9e2d6; --noce: #2b2119; --rovere: #c9a47c; --ink: #1d1915; --ink2: #6a6157; --linea: rgba(29,25,21,.14);
+  --serif: 'Instrument Serif', Georgia, serif; --sans: 'Inter Tight', system-ui, sans-serif; --pad: clamp(20px, 4vw, 64px); --e: cubic-bezier(.22,1,.36,1); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--carta); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; } a { color: inherit; text-decoration: none; } button, input, select { font: inherit; color: inherit; }
+.wrap { width: min(1320px, 100% - var(--pad) * 2); margin-inline: auto; }
+html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: none; }
+.marchio { display: flex; align-items: center; gap: 12px; }
+.marchio svg { width: 34px; height: 34px; }
+.marchio b { font: 700 17px/1 var(--sans); letter-spacing: .32em; }
+.marchio i { display: block; margin-top: 3px; font: italic 400 15px/1 var(--serif); letter-spacing: 0; color: var(--ink2); }
+.testa .wrap { display: flex; align-items: center; gap: 40px; padding: 26px 0; }
+.testa nav { display: flex; gap: 34px; margin-left: auto; font: 500 14px/1 var(--sans); }
+.testa nav a { opacity: .8; transition: opacity .3s; } .testa nav a:hover { opacity: 1; }
+.bt { display: inline-flex; align-items: center; gap: 12px; padding: 16px 24px; border-radius: 99px; background: var(--noce); color: var(--carta); font: 600 14px/1 var(--sans); white-space: nowrap; transition: transform .5s var(--e), background .3s; }
+.bt:hover { transform: translateY(-2px); background: #3d2f24; }
+.bt svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.bt.vuoto { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--linea); }
+.testa .bt { padding: 13px 20px; }
+
+.hero .wrap { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(30px, 4vw, 70px); align-items: stretch; padding-bottom: 40px; }
+.hero-t { display: flex; flex-direction: column; justify-content: center; padding: 40px 0; }
+.kick { font: 600 12px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: #8a6a47; }
+.hero h1 { margin: 24px 0 26px; font: 400 clamp(56px, 6.6vw, 112px)/.92 var(--serif); letter-spacing: -.02em; }
+.hero h1 em { color: #8a6a47; }
+.hero h1 .r { display: block; overflow: hidden; padding-bottom: .05em; } .hero h1 .r span { display: inline-block; transform: translateY(105%); transition: transform 1.3s var(--e); }
+.hero h1 .r:nth-child(2) span { transition-delay: .08s; } .hero h1 .r:nth-child(3) span { transition-delay: .16s; }
+.hero p { max-width: 44ch; margin: 0 0 34px; font-size: 18px; color: var(--ink2); }
+.azioni { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-f { position: relative; min-height: 620px; border-radius: 22px; overflow: hidden; clip-path: inset(0 0 0 100% round 22px); transition: clip-path 1.6s cubic-bezier(.7,0,.2,1); }
+.hero-f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); transition: transform 2.4s var(--e); }
+.hero-f figcaption { position: absolute; left: 22px; bottom: 22px; padding: 12px 16px; border-radius: 14px; background: rgba(243,239,232,.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 14px; }
+.hero-f figcaption b { display: block; font: 400 19px/1.2 var(--serif); }
+.go .hero h1 .r span { transform: none; } .go .hero-f { clip-path: inset(0 0 0 0 round 22px); } .go .hero-f img { transform: scale(1); }
+.hero-t > :not(h1) { opacity: 0; transform: translateY(14px); transition: opacity 1s .5s, transform 1.2s .5s var(--e); }
+.go .hero-t > :not(h1) { opacity: 1; transform: none; }
+.fascia { border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.fascia .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.fascia div { padding: 26px 22px; border-left: 1px solid var(--linea); font-size: 14.5px; color: var(--ink2); }
+.fascia div:first-child { border-left: 0; padding-left: 0; }
+.fascia b { display: block; margin-bottom: 4px; font: 400 22px/1.2 var(--serif); color: var(--ink); }
+
+.sez { padding: clamp(90px, 13vh, 150px) 0; }
+.h2 { margin: 16px 0 0; font: 400 clamp(42px, 4.6vw, 76px)/.98 var(--serif); letter-spacing: -.015em; } .h2 em { color: #8a6a47; }
+.sez-testa { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 48px; }
+.sez-testa p { max-width: 40ch; margin: 0; color: var(--ink2); }
+.lavori { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.lavoro .f { aspect-ratio: 4 / 4.6; border-radius: 18px; overflow: hidden; }
+.lavoro { display: grid; gap: 16px; align-content: start; }
+.lavoro img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--e); } .lavoro:hover img { transform: scale(1.04); }
+.lavoro h3 { margin: 0; font: 400 28px/1.1 var(--serif); } .lavoro p { margin: 4px 0 0; font-size: 15px; color: var(--ink2); }
+.lab { background: var(--noce); color: var(--carta); }
+.lab .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); align-items: center; }
+.lab .kick { color: var(--rovere); } .lab .h2 em { color: var(--rovere); }
+.lab p { color: rgba(243,239,232,.72); max-width: 46ch; }
+.lab-f { display: grid; grid-template-columns: 1fr .7fr; gap: 16px; align-items: end; }
+.lab-f img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; } .lab-f img + img { aspect-ratio: 1; }
+.passi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--linea); }
+.passi div { padding: 28px 24px 0 0; } .passi b { display: block; font: 400 28px/1.1 var(--serif); margin-bottom: 10px; }
+.passi span { font-size: 15px; color: var(--ink2); }
+.sopr { background: var(--carta2); }
+.sopr .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); align-items: center; }
+.modulo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 30px; border-radius: 22px; background: var(--carta); }
+.modulo label { display: grid; gap: 7px; font: 600 12px/1 var(--sans); color: var(--ink2); }
+.modulo input, .modulo select { height: 50px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--linea); background: #fff; font-size: 15px; outline: none; }
+.modulo .tutta { grid-column: 1 / -1; } .modulo .bt { justify-content: center; height: 54px; }
+.modulo .nota { grid-column: 1 / -1; margin: 0; min-height: 1.4em; font-size: 13px; color: var(--ink2); text-align: center; }
+.piede { padding: 60px 0 40px; font-size: 14px; color: var(--ink2); }
+.piede .wrap { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 30px; }
+.piede h4 { margin: 0 0 10px; font: 600 12px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); } .piede p { margin: 0 0 4px; }
+.piede .demo { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(--linea); font-size: 12.5px; }
+.rv { opacity: 0; transform: translateY(30px); transition: opacity 1s var(--e), transform 1.2s var(--e); } .rv.in { opacity: 1; transform: none; }
+html[data-statico] *, html[data-statico] *::before { transition: none !important; }
+@media (max-width: 900px) {
+  .testa nav { display: none; } .testa .bt { margin-left: auto; }
+  .hero .wrap, .lab .wrap, .sopr .wrap { grid-template-columns: 1fr; }
+  .hero-f { min-height: 420px; } .hero h1 { font-size: clamp(48px, 13vw, 72px); }
+  .fascia .wrap { grid-template-columns: 1fr 1fr; } .fascia div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .sez-testa { display: block; } .sez-testa p { margin-top: 16px; }
+  .lavori { grid-template-columns: 1fr; }
+  .passi { grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .modulo { grid-template-columns: 1fr; padding: 20px; }
+  .piede .wrap { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } .rv { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<header class="testa">
+  <div class="wrap">
+    <a class="marchio" href="#" aria-label="Ferri falegnameria, torna all'inizio"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#2b2119"/><path d="M9 8h16l-3.4 8.4h-9.2zM12.4 17.6h9.2L25 26H9z" fill="#c9a47c"/></svg><span><b>FERRI</b><i>falegnameria su misura</i></span></a>
+    <nav aria-label="Principale"><a href="#lavori">Lavori</a><a href="#laboratorio">Laboratorio</a><a href="#come">Come lavoriamo</a><a href="#sopralluogo">Contatti</a></nav>
+    <a class="bt" href="#sopralluogo">Chiedi un sopralluogo</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-t">
+        <span class="kick">Cucine · Porte · Arredi · Dal 1978</span>
+        <h1><span class="r"><span>Legno vero,</span></span><span class="r"><span>fatto su misura</span></span><span class="r"><span><em>per durare.</em></span></span></h1>
+        <p>Progettiamo e costruiamo nel nostro laboratorio cucine, porte e arredi pensati per la tua casa, un pezzo alla volta. Il sopralluogo e il progetto sono gratuiti.</p>
+        <div class="azioni"><a class="bt" href="#sopralluogo">Chiedi un sopralluogo<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="bt vuoto" href="#lavori">Guarda i lavori</a></div>
+      </div>
+      <figure class="hero-f" style="margin:0"><img src="img/cucina.webp" alt="Cucina su misura in rovere con isola nera" width="1800" height="1200"><figcaption><b>Cucina in rovere e pietra</b>Progettata e costruita da noi</figcaption></figure>
+    </div>
+  </section>
+  <div class="fascia"><div class="wrap">
+    <div><b>Su misura</b>Ogni pezzo nasce dal tuo spazio</div>
+    <div><b>Legno massello</b>Rovere, noce e frassino</div>
+    <div><b>Posa inclusa</b>Montiamo noi, senza subappalti</div>
+    <div><b>Sopralluogo gratuito</b>Prendiamo le misure a casa tua</div>
+  </div></div>
+
+  <section class="sez" id="lavori">
+    <div class="wrap">
+      <div class="sez-testa rv"><div><span class="kick">I lavori</span><h2 class="h2">Fatti a mano, <em>uno per uno.</em></h2></div><p>Nessun catalogo: ogni cucina, porta o libreria è disegnata sulle misure di casa tua e sulle tue abitudini.</p></div>
+      <div class="lavori">
+        <article class="lavoro rv"><div class="f"><img src="img/noce.webp" alt="Cucina in noce con isola" loading="lazy"></div><div><h3>Cucine</h3><p>In massello o impiallacciate, con piani in pietra o legno.</p></div></article>
+        <article class="lavoro rv"><div class="f"><img src="img/cassetto.webp" alt="Cassetto in rovere con divisori" loading="lazy"></div><div><h3>Dettagli</h3><p>Cassetti, divisori e ante pensati per come cucini.</p></div></article>
+        <article class="lavoro rv"><div class="f"><img src="img/rustica.webp" alt="Cucina con tavolo in legno grezzo" loading="lazy"></div><div><h3>Arredi</h3><p>Tavoli, librerie e porte che durano una vita.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sez lab" id="laboratorio">
+    <div class="wrap">
+      <div class="lab-f rv"><img src="img/bottega.webp" alt="Il laboratorio con i banchi e gli attrezzi" loading="lazy"><img src="img/mani.webp" alt="Le mani al lavoro sul legno" loading="lazy"></div>
+      <div class="rv"><span class="kick">Il laboratorio</span><h2 class="h2">Dove il legno <em>diventa casa.</em></h2><p>Ogni pezzo passa dalle nostre mani: scegliamo le tavole, tagliamo, incastriamo e rifiniamo a olio. Puoi venire a vedere il tuo mobile mentre prende forma.</p><p>Tre generazioni di falegnami, gli stessi banchi e la stessa cura.</p></div>
+    </div>
+  </section>
+
+  <section class="sez" id="come">
+    <div class="wrap">
+      <div class="sez-testa rv"><div><span class="kick">Come lavoriamo</span><h2 class="h2">Dal sopralluogo <em>alla posa.</em></h2></div><p>Un solo referente dall'inizio alla fine, e il prezzo scritto prima di cominciare.</p></div>
+      <div class="passi rv">
+        <div><b>Sopralluogo</b><span>Veniamo a casa tua, ascoltiamo e prendiamo le misure.</span></div>
+        <div><b>Progetto</b><span>Disegni e campioni di legno per scegliere insieme.</span></div>
+        <div><b>Laboratorio</b><span>Costruiamo tutto noi, pezzo per pezzo.</span></div>
+        <div><b>Posa</b><span>Montiamo, regoliamo e lasciamo pulito.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sez sopr" id="sopralluogo">
+    <div class="wrap">
+      <div class="rv"><span class="kick">Sopralluogo gratuito</span><h2 class="h2">Raccontaci <em>cosa hai in mente.</em></h2><p style="color:var(--ink2);max-width:44ch">Ti richiamiamo entro due giorni per fissare il sopralluogo. Nessun impegno.</p></div>
+      <form class="modulo rv" novalidate>
+        <label>Nome<input type="text" placeholder="Il tuo nome" autocomplete="off"></label>
+        <label>Comune<input type="text" placeholder="Dove abiti" autocomplete="off"></label>
+        <label class="tutta">Cosa ti serve<select><option>Cucina su misura</option><option>Porte interne</option><option>Arredo su misura</option><option>Altro</option></select></label>
+        <button class="bt tutta" type="submit">Chiedi il sopralluogo<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+        <p class="nota" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="piede">
+  <div class="wrap">
+    <div class="marchio"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#2b2119"/><path d="M9 8h16l-3.4 8.4h-9.2zM12.4 17.6h9.2L25 26H9z" fill="#c9a47c"/></svg><span><b>FERRI</b><i>falegnameria su misura</i></span></div>
+    <div><h4>Laboratorio</h4><p>Aperto dal lunedì al venerdì</p><p>Visite su appuntamento</p></div>
+    <div><h4>Servizi</h4><p>Cucine · Porte · Arredi</p><p>Sopralluogo e progetto gratuiti</p></div>
+    <p class="demo">Sito dimostrativo realizzato da Kalibro Digital Studio: la falegnameria è inventata, per mostrare un restyling.</p>
+  </div>
+</footer>
+<script>
+(() => {
+  const r = document.documentElement, qs = new URLSearchParams(location.search);
+  if (qs.has('embed')) r.classList.add('embed');
+  if (qs.has('statico')) { r.dataset.statico = ''; document.body.classList.add('go'); document.querySelectorAll('.rv').forEach((e) => e.classList.add('in')); }
+  else requestAnimationFrame(() => setTimeout(() => document.body.classList.add('go'), 100));
+  const io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.rv').forEach((e) => io.observe(e));
+  const f = document.querySelector('.modulo');
+  f.addEventListener('submit', (e) => { e.preventDefault(); f.querySelector('.nota').textContent = 'Questo è un sito dimostrativo: la richiesta non viene inviata.'; });
+})();
+</script>
+</body>
+</html>
