@@ -20,7 +20,7 @@
 @font-face { font-family: 'Fraunces'; src: url(fonts/fraunces-italic.woff2) format('woff2'); font-weight: 300 600; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Manrope'; src: url(fonts/manrope-normal.woff2) format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
 :root {
-  --notte: #0b1e22; --lago: #12333a; --carta: #f3ece0; --carta2: #ebe2d2; --ottone: #d4a24c; --cotto: #a9512f;
+  --notte: #0b1e22; --lago: #12333a; --carta: #eef0eb; --carta2: #e2e7e1; --ottone: #d4a24c; --cotto: #96462a;
   --ink: #1a2729; --ink2: #56625f; --linea: rgba(26,39,41,.16); --lineaC: rgba(243,236,224,.18);
   --serif: 'Fraunces', Georgia, serif; --sans: 'Manrope', system-ui, sans-serif;
   --pad: clamp(20px, 4.4vw, 72px); --max: 1360px;
@@ -41,12 +41,9 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 .marchio { display: flex; align-items: center; gap: 14px; }
 .marchio b { display: block; font: 400 23px/1 var(--serif); letter-spacing: -.01em; }
 .marchio b i { font-style: italic; font-weight: 300; }
-.marchio small { display: block; margin-top: 6px; font: 600 9px/1 var(--sans); letter-spacing: .34em; text-transform: uppercase; opacity: .7; }
-.kick { display: inline-flex; align-items: center; gap: 14px; font: 600 11.5px/1 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--ottone); }
-.kick::before { content: ''; width: 36px; height: 1px; background: currentColor; }
-.kick.scuro { color: var(--cotto); }
+.marchio small { display: block; margin-top: 6px; font: 600 11px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; opacity: .7; }
 .h2 { margin: 22px 0 26px; font: 300 clamp(40px, 4.6vw, 78px)/.98 var(--serif); letter-spacing: -.025em; font-variation-settings: 'opsz' 144; color: var(--lago); }
-.h2 em { font-style: italic; color: var(--cotto); }
+.h2 em { font-style: normal; color: var(--cotto); }
 .chiaro .h2 { color: var(--carta); } .chiaro .h2 em { color: var(--ottone); }
 .testo p { margin: 0 0 18px; font-size: 17px; line-height: 1.75; color: var(--ink2); max-width: 44ch; }
 .chiaro .testo p { color: rgba(243,236,224,.72); }
@@ -82,14 +79,14 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 .hero h1 em { font-style: italic; color: var(--ottone); }
 .hero-dx { grid-column: 2; padding-bottom: 14px; }
 .hero-dx p { text-shadow: 0 1px 18px rgba(7,20,23,.7); margin: 0 0 26px; font-size: 16.5px; line-height: 1.7; color: rgba(243,236,224,.84); }
-.hero .kick, .hero-dx { opacity: 0; transform: translateY(16px); transition: opacity 1s .55s, transform 1.3s .55s var(--e); }
+.hero-dx { opacity: 0; transform: translateY(16px); transition: opacity 1s .55s, transform 1.3s .55s var(--e); }
 .orari-barra { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; margin-top: clamp(30px, 5vh, 56px); border-top: 1px solid var(--lineaC); opacity: 0; transition: opacity 1.2s .85s; }
 .orari-barra > * { padding: 22px 0 26px; }
-.orari-barra span { font: 600 10.5px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: rgba(243,236,224,.55); }
+.orari-barra span { font: 600 12px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: rgba(243,236,224,.72); }
 .orari-barra b { display: block; margin-top: 10px; font: 400 21px/1 var(--serif); }
 .orari-barra .lk { align-self: center; padding: 6px 0; color: var(--ottone); }
 .hero.go .hero-foto img { transform: scale(1); }
-.hero.go h1 .r > span, .hero.go .kick, .hero.go .hero-dx { transform: none; opacity: 1; }
+.hero.go h1 .r > span, .hero.go .hero-dx { transform: none; opacity: 1; }
 .hero.go .orari-barra { opacity: 1; }
 
 /* ---------- fascia che scorre ---------- */
@@ -111,7 +108,7 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 .casa { padding: clamp(110px, 16vh, 180px) 0 clamp(100px, 14vh, 160px); }
 .casa .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: clamp(40px, 7vw, 130px); align-items: end; }
 .casa .frase { margin: 26px 0 0; font: 300 clamp(36px, 3.9vw, 66px)/1.08 var(--serif); letter-spacing: -.02em; color: var(--lago); font-variation-settings: 'opsz' 144; }
-.casa .frase em { font-style: italic; color: var(--cotto); }
+.casa .frase em { font-style: normal; color: var(--cotto); }
 .casa-dx .emblema { width: 92px; height: 92px; color: var(--lago); margin-bottom: 30px; }
 .casa-dx p { margin: 0 0 22px; font-size: 16.5px; line-height: 1.75; color: var(--ink2); }
 .firma { font: italic 300 22px/1 var(--serif); color: var(--lago); }
@@ -143,16 +140,13 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 .piatti-f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); transform: scale(1.12); transition: clip-path 1.1s var(--e2), transform 1.8s var(--e); }
 .piatti-f img.on { clip-path: inset(0 0 0 0); transform: scale(1); z-index: 2; }
 .piatti-f img.via { z-index: 1; clip-path: inset(0 0 0 0); transform: scale(1); }
-.piatti-f figcaption { position: absolute; z-index: 3; left: 24px; bottom: 22px; font: 600 10.5px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: rgba(243,236,224,.8); }
 
 /* ---------- il giardino ---------- */
 .giardino { position: relative; height: max(92vh, 620px); overflow: hidden; color: var(--carta); display: grid; place-items: center; text-align: center; }
 .giardino > img { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; object-position: 50% 60%; }
 .giardino::after { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 70% at 50% 55%, rgba(7,20,23,.55), rgba(7,20,23,.25)); }
 .giardino blockquote { position: relative; z-index: 2; max-width: 18ch; margin: 0; font: 300 clamp(40px, 4.8vw, 84px)/1.04 var(--serif); letter-spacing: -.025em; font-variation-settings: 'opsz' 144; }
-.giardino blockquote em { font-style: italic; color: var(--ottone); }
-.giardino .kick { position: absolute; z-index: 2; left: 50%; top: 13%; transform: translateX(-50%); }
-.giardino .kick::after { content: ''; width: 36px; height: 1px; background: currentColor; }
+.giardino blockquote em { font-style: normal; color: var(--ottone); }
 
 /* ---------- la sala ---------- */
 .sala { padding: clamp(110px, 16vh, 180px) 0; }
@@ -190,8 +184,7 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 .mappa .lbl { font: 600 12px var(--sans); letter-spacing: .24em; fill: #4c6b6e; }
 .pin { position: absolute; left: 54%; top: 44%; transform: translate(-50%, -100%); display: grid; justify-items: center; gap: 8px; }
 .pin span { padding: 10px 15px; background: var(--notte); color: var(--carta); font: 600 12.5px/1 var(--sans); white-space: nowrap; box-shadow: 0 14px 30px -12px rgba(0,0,0,.5); }
-.pin i { width: 16px; height: 16px; border-radius: 50%; background: var(--ottone); border: 3px solid var(--carta); animation: polso 2.4s ease-out infinite; }
-@keyframes polso { 0% { box-shadow: 0 0 0 0 rgba(212,162,76,.55); } 100% { box-shadow: 0 0 0 22px rgba(212,162,76,0); } }
+.pin i { width: 16px; height: 16px; border-radius: 50%; background: var(--ottone); border: 3px solid var(--carta); box-shadow: 0 6px 14px -4px rgba(11,30,34,.5); }
 .park { position: absolute; left: 24%; top: 62%; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; background: #2f6f9f; color: #fff; font: 800 15px/1 var(--sans); }
 
 /* ---------- prenota ---------- */
@@ -201,10 +194,10 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 .prenota::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--notte) 32%, rgba(11,30,34,.55)); }
 .prenota .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: clamp(40px, 6vw, 110px); align-items: center; }
 .modulo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 36px; background: rgba(243,236,224,.05); border: 1px solid var(--lineaC); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.modulo label { display: grid; gap: 9px; font: 700 10.5px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--ottone); }
+.modulo label { display: grid; gap: 9px; font: 700 12px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--ottone); }
 .modulo input, .modulo select { height: 52px; padding: 0 2px; border: 0; border-bottom: 1px solid rgba(243,236,224,.3); border-radius: 0; background: transparent; color: var(--carta); font: 400 19px/1 var(--serif); letter-spacing: 0; text-transform: none; outline: none; transition: border-color .3s; }
 .modulo select option { color: #111; }
-.modulo input::placeholder { color: rgba(243,236,224,.4); }
+.modulo input::placeholder { color: rgba(243,236,224,.66); }
 .modulo input:focus, .modulo select:focus { border-color: var(--ottone); }
 .modulo .tutta { grid-column: 1 / -1; }
 .modulo .bt { justify-content: center; height: 58px; margin-top: 10px; }
@@ -215,13 +208,13 @@ input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(.9); }
 .piede { padding: 80px 0 40px; background: #081619; color: rgba(243,236,224,.7); font-size: 14px; }
 .piede .wrap { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; }
 .piede .marchio { color: var(--carta); align-self: start; }
-.piede h4 { margin: 0 0 16px; font: 700 10.5px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--ottone); }
+.piede h4 { margin: 0 0 16px; font: 700 12px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--ottone); }
 .piede p { margin: 0 0 6px; }
-.piede .demo { grid-column: 1 / -1; margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(243,236,224,.1); font-size: 12.5px; color: rgba(243,236,224,.45); }
+.piede .demo { grid-column: 1 / -1; margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(243,236,224,.1); font-size: 12.5px; color: rgba(243,236,224,.64); }
 
 /* ==================== le fasi del lavoro (dentro la pagina Kalibro) ==================== */
 html[data-fase] .rv, html[data-fase] .rv-f, html[data-fase] .rv-f img { transition: none; opacity: 1; transform: none; clip-path: none; }
-html[data-fase] .hero-foto img, html[data-fase] .hero h1 .r > span, html[data-fase] .hero .kick, html[data-fase] .hero-dx, html[data-fase] .orari-barra { transition: none; transform: none; opacity: 1; }
+html[data-fase] .hero-foto img, html[data-fase] .hero h1 .r > span, html[data-fase] .hero-dx, html[data-fase] .orari-barra { transition: none; transform: none; opacity: 1; }
 html[data-fase]:not([data-fase="4"]) .fascia-in { animation: none; }
 html[data-fase="4"] .rv { opacity: 0; transform: translateY(36px); transition: opacity 1.2s var(--e), transform 1.4s var(--e); }
 html[data-fase="4"] .rv-f { clip-path: inset(10% 8% 10% 8%); transition: clip-path 1.6s var(--e2); }
@@ -229,9 +222,9 @@ html[data-fase="4"] .rv-f img { transform: scale(1.18); transition: transform 2.
 html[data-fase="4"] .rv.in { opacity: 1; transform: none; } html[data-fase="4"] .rv-f.in { clip-path: inset(0 0 0 0); } html[data-fase="4"] .rv-f.in img { transform: scale(1); }
 html[data-fase="4"] .hero-foto img { transform: scale(1.14); transition: transform 3s var(--e); }
 html[data-fase="4"] .hero h1 .r > span { transform: translateY(108%); transition: transform 1.4s var(--e); }
-html[data-fase="4"] .hero .kick, html[data-fase="4"] .hero-dx { opacity: 0; transform: translateY(16px); transition: opacity 1s .55s, transform 1.3s .55s var(--e); }
+html[data-fase="4"] .hero-dx { opacity: 0; transform: translateY(16px); transition: opacity 1s .55s, transform 1.3s .55s var(--e); }
 html[data-fase="4"] .orari-barra { opacity: 0; transition: opacity 1.2s .85s; }
-html[data-fase="4"] .hero.go .hero-foto img, html[data-fase="4"] .hero.go h1 .r > span, html[data-fase="4"] .hero.go .kick, html[data-fase="4"] .hero.go .hero-dx { transform: none; opacity: 1; }
+html[data-fase="4"] .hero.go .hero-foto img, html[data-fase="4"] .hero.go h1 .r > span, html[data-fase="4"] html[data-fase="4"] .hero.go .hero-dx { transform: none; opacity: 1; }
 html[data-fase="4"] .hero.go .orari-barra { opacity: 1; }
 
 /* fase 1 · struttura: blocchi e linee, come un progetto a matita */
@@ -250,7 +243,7 @@ html[data-fase="1"] .bt { background: transparent; color: transparent; outline: 
 html[data-fase="1"] .bt svg { visibility: hidden; }
 html[data-fase="1"] .modulo { background: transparent; border: 2px dashed #b9b5ab; -webkit-backdrop-filter: none; backdrop-filter: none; }
 html[data-fase="1"] .modulo input, html[data-fase="1"] .modulo select { border-color: #c9c5bc; color: transparent; }
-html[data-fase="1"] .kick::before, html[data-fase="1"] .kick::after, html[data-fase="1"] .voce i, html[data-fase="1"] .lk::after { opacity: .3; }
+html[data-fase="1"] .voce i, html[data-fase="1"] .lk::after { opacity: .3; }
 html[data-fase="1"] .orari-barra, html[data-fase="1"] .fatti, html[data-fase="1"] .fatti li, html[data-fase="1"] .orari, html[data-fase="1"] .orari li, html[data-fase="1"] .portata h3, html[data-fase="1"] .lista, html[data-fase="1"] .lista li, html[data-fase="1"] .testa .wrap { border-color: #d0cdc5; }
 html[data-fase="1"] * { font-family: system-ui, sans-serif !important; }
 
@@ -307,17 +300,25 @@ html[data-fase="1"] .acqua-luce, html[data-fase="2"] .acqua-luce, html[data-fase
 .portata { position: relative; transform-origin: 50% 0; will-change: transform; }
 .portata::after { content: ''; position: absolute; inset: -6px -10px; pointer-events: none; background: linear-gradient(180deg, rgba(26,39,41,.22), rgba(26,39,41,0) 70%); opacity: var(--f, 0); }
 @media (prefers-reduced-motion: reduce) { .acqua-luce { display: none; } .portata { transform: none !important; opacity: 1 !important; } .portata::after { display: none; } }
+
+/* ---------- superfici del browser, a capo ---------- */
+::selection { background: var(--ottone); color: #18130a; }
+:focus-visible { outline: 2px solid var(--ottone); outline-offset: 3px; border-radius: 4px; }
+input, select { caret-color: var(--ottone); accent-color: var(--ottone); }
+h1, h2, h3, blockquote, .frase { text-wrap: balance; }
+p, li, small, dd { text-wrap: pretty; }
 /* ---------- telefono ---------- */
 @media (max-width: 900px) {
-  .testa nav { display: none; } .testa .wrap { padding: 18px 0 16px; gap: 16px; } .testa .bt { margin-left: auto; padding: 11px 16px; font-size: 10.5px; }
-  .marchio b { font-size: 19px; } .marchio small { font-size: 8px; } .emblema { width: 40px; height: 40px; }
+  .testa nav { display: none; } .testa .wrap { padding: 18px 0 16px; gap: 16px; } .testa .bt { margin-left: auto; padding: 12px 16px; font-size: 12px; }
+  .marchio b { font-size: 19px; } .marchio small { font-size: 11px; letter-spacing: .2em; } .emblema { width: 40px; height: 40px; }
   .hero { height: 100svh; min-height: 640px; }
+  .hero::after { background: linear-gradient(180deg, rgba(7,20,23,.78) 0%, rgba(7,20,23,.1) 22%, rgba(7,20,23,.25) 45%, rgba(7,20,23,.94) 100%); }
+  .giardino::after { background: rgba(7,20,23,.62); }
   .hero-corpo .wrap { grid-template-columns: 1fr; gap: 0; }
   .hero h1 { font-size: clamp(50px, 14.5vw, 78px); }
   .hero-dx { grid-column: 1; padding: 20px 0 0; } .hero-dx p { font-size: 15.5px; margin-bottom: 20px; }
   .orari-barra { grid-template-columns: 1fr 1fr; margin-top: 26px; } .orari-barra > * { padding: 14px 0 16px; } .orari-barra b { font-size: 17px; }
   .orari-barra > :nth-child(3), .orari-barra .lk { display: none; }
-  .kick { font-size: 10px; letter-spacing: .26em; gap: 10px; } .kick::before { width: 24px; }
   .casa .wrap, .piatti .wrap, .dove .wrap, .prenota .wrap, .menu-testa { grid-template-columns: 1fr; }
   .casa-dx .emblema { width: 70px; height: 70px; margin-top: 10px; }
   .cucina { grid-template-columns: 1fr; min-height: 0; } .cucina-f { min-height: 460px; } .cucina .testo { padding: 60px var(--pad); }
@@ -331,7 +332,7 @@ html[data-fase="1"] .acqua-luce, html[data-fase="2"] .acqua-luce, html[data-fase
 }
 @media (prefers-reduced-motion: reduce) {
   .rv, .rv-f, .rv-f img, .hero *, .piatti-f img { transition: none !important; opacity: 1 !important; transform: none !important; }
-  .rv-f { clip-path: none !important; } .fascia-in, .pin i { animation: none; }
+  .rv-f { clip-path: none !important; } .fascia-in { animation: none; }
 }
 </style>
 </head>
@@ -365,11 +366,10 @@ html[data-fase="1"] .acqua-luce, html[data-fase="2"] .acqua-luce, html[data-fase
     <div class="hero-corpo">
       <div class="wrap">
         <div>
-          <span class="kick t">Osteria sul porticciolo</span>
-          <h1 class="t"><span class="r"><span>Dal pontile</span></span><span class="r"><span><em>alla tavola.</em></span></span></h1>
+          <h1 class="t" style="margin-top:0"><span class="r"><span>Dal pontile</span></span><span class="r"><span><em>alla tavola.</em></span></span></h1>
         </div>
         <div class="hero-dx">
-          <p class="t tp">All'alba le barche rientrano al porticciolo. A mezzogiorno quel pesce è già nei piatti, cotto sulla brace e servito con quello che dà l'orto.</p>
+          <p class="t tp">Un'osteria di famiglia sul porticciolo. All'alba rientrano le barche; a mezzogiorno quel pesce è già nei piatti, cotto sulla brace e servito con quello che dà l'orto.</p>
           <a class="bt" href="#prenota">Prenota un tavolo<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
         </div>
         <div class="orari-barra">
@@ -390,10 +390,9 @@ html[data-fase="1"] .acqua-luce, html[data-fase="2"] .acqua-luce, html[data-fase
   <section class="casa">
     <div class="wrap">
       <div>
-        <span class="kick scuro rv t">La casa</span>
         <p class="frase rv rv-w t">Da noi il menù non si decide la sera prima. Lo scrive il lago, ogni mattina, con quello che <em>lascia nelle reti.</em></p>
       </div>
-      <div class="casa-dx rv">
+      <div class="casa-dx">
         <svg class="emblema" aria-hidden="true"><use href="#emblema"/></svg>
         <p class="t tp">Siamo un'osteria di famiglia affacciata sul porticciolo. Cuciniamo poche cose e le facciamo bene: il pescato del giorno, la pasta fatta in casa, le verdure dell'orto dietro la cucina.</p>
         <span class="firma t">La famiglia del Porto</span>
@@ -407,11 +406,10 @@ html[data-fase="1"] .acqua-luce, html[data-fase="2"] .acqua-luce, html[data-fase
       <figure class="f2 rv-f"><img src="img/sarde.webp" alt="Sarde di lago alla brace con insalata dell'orto" loading="lazy" width="1800" height="1350"></figure>
     </div>
     <div class="testo">
-      <span class="kick scuro rv t">La cucina</span>
       <h2 class="h2 rv rv-w t">La brace, <em>e la pazienza.</em></h2>
-      <p class="rv t tp">Il lavarello arriva intero e lo puliamo noi. Le sarde le mettiamo a seccare come si faceva una volta, al sole e al vento del lago. La brace si accende a mezzogiorno e non si spegne fino a sera.</p>
-      <p class="rv t tp">Nessuna scorciatoia: olio delle colline, erbe dell'orto e il tempo che serve.</p>
-      <ul class="fatti rv">
+      <p class="t tp">Il lavarello arriva intero e lo puliamo noi. Le sarde le mettiamo a seccare come si faceva una volta, al sole e al vento del lago. La brace si accende a mezzogiorno e non si spegne fino a sera.</p>
+      <p class="t tp">Nessuna scorciatoia: olio delle colline, erbe dell'orto e il tempo che serve.</p>
+      <ul class="fatti">
         <li><b class="t">Il pescato</b><span class="t tp">Scelto ogni mattina al pontile, dai pescatori della riva</span></li>
         <li><b class="t">La pasta</b><span class="t tp">Tirata a mano ogni giorno, con uova di cascina</span></li>
         <li><b class="t">La brace</b><span class="t tp">Legna di faggio, accesa da mezzogiorno a sera</span></li>
@@ -422,10 +420,9 @@ html[data-fase="1"] .acqua-luce, html[data-fase="2"] .acqua-luce, html[data-fase
   <section class="piatti chiaro" id="piatti">
     <div class="wrap">
       <div class="testo">
-        <span class="kick rv t">I piatti della casa</span>
         <h2 class="h2 rv rv-w t">Quelli che non togliamo <em>mai dal menù.</em></h2>
-        <p class="rv t tp">Tutto il resto cambia con le stagioni e con il lago. Questi quattro no.</p>
-        <ul class="lista rv">
+        <p class="t tp">Tutto il resto cambia con le stagioni e con il lago. Questi quattro no.</p>
+        <ul class="lista">
           <li class="on" data-i="0"><h3 class="t">Sarde di lago alla brace</h3><p class="t tp">Essiccate al sole, scottate sul fuoco, con polenta abbrustolita</p><span class="prezzo t">15 €</span></li>
           <li data-i="1"><h3 class="t">Tagliatelle al persico</h3><p class="t tp">Pasta tirata a mano, filetti di persico, pomodorini e timo</p><span class="prezzo t">16 €</span></li>
           <li data-i="2"><h3 class="t">Lavarello al forno</h3><p class="t tp">Intero, con patate novelle, limone e rosmarino</p><span class="prezzo t">18 €</span></li>
@@ -437,24 +434,21 @@ html[data-fase="1"] .acqua-luce, html[data-fase="2"] .acqua-luce, html[data-fase
         <img src="img/tagliatelle.webp" alt="Tagliatelle al persico" loading="lazy">
         <img src="img/orata.webp" alt="Lavarello al forno" loading="lazy">
         <img src="img/vongole.webp" alt="Spaghetti alle vongole" loading="lazy">
-        <figcaption class="t">Dalla nostra cucina</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="giardino">
     <img src="img/giardino.webp" alt="Tavoli in giardino affacciati sul lago" loading="lazy" width="1800" height="900" data-px=".16">
-    <span class="kick t">Il giardino</span>
     <blockquote class="rv rv-w t">D'estate si cena sotto i tigli, <em>con l'acqua a due passi.</em></blockquote>
   </section>
 
   <section class="sala" id="sala">
     <div class="wrap">
       <div class="testo">
-        <span class="kick scuro rv t">La sala</span>
         <h2 class="h2 rv rv-w t">Legno, camino <em>e vista lago.</em></h2>
-        <p class="rv t tp">Quaranta coperti, la cucina a vista e le finestre sul porticciolo. D'inverno si mangia vicino al fuoco, d'estate si apre il giardino.</p>
-        <p class="rv t tp">Per pranzi di lavoro, anniversari e cene di gruppo componiamo con voi un menù su misura.</p>
+        <p class="t tp">Quaranta coperti, la cucina a vista e le finestre sul porticciolo. D'inverno si mangia vicino al fuoco, d'estate si apre il giardino.</p>
+        <p class="t tp">Per pranzi di lavoro, anniversari e cene di gruppo componiamo con voi un menù su misura.</p>
       </div>
       <figure class="f rv-f"><img src="img/sala.webp" alt="La sala in legno con il bancone" loading="lazy" width="1800" height="2399"></figure>
       <figure class="f basso rv-f"><img src="img/cuoco.webp" alt="Il cuoco al passe sotto le lampade di rame" loading="lazy" width="1800" height="2771"></figure>
@@ -463,7 +457,7 @@ html[data-fase="1"] .acqua-luce, html[data-fase="2"] .acqua-luce, html[data-fase
 
   <section class="menu" id="menu">
     <div class="wrap">
-      <div class="menu-testa"><div><span class="kick scuro rv t">Il menù di oggi</span><h2 class="h2 rv rv-w t">Scritto <em>questa mattina.</em></h2></div><p class="rv t tp">Cambia ogni giorno, secondo il pescato. Per intolleranze e piatti per i più piccoli chiedete pure in sala.</p></div>
+      <div class="menu-testa"><div><h2 class="h2 rv rv-w t">Scritto <em>questa mattina.</em></h2></div><p class="t tp">Cambia ogni giorno, secondo il pescato. Per intolleranze e piatti per i più piccoli chiedete pure in sala.</p></div>
       <div class="menu-grid">
         <div class="portata"><h3 class="t">Per cominciare</h3>
           <div class="voce"><div><b class="t">Sarde di lago in saòr</b><small class="t tp">Cipolla dolce, uvetta e polenta abbrustolita</small></div><i></i><span class="t">11 €</span></div>
@@ -492,16 +486,15 @@ html[data-fase="1"] .acqua-luce, html[data-fase="2"] .acqua-luce, html[data-fase
   <section class="dove" id="dove">
     <div class="wrap">
       <div class="testo">
-        <span class="kick scuro rv t">Dove siamo</span>
         <h2 class="h2 rv rv-w t">Sul porticciolo, <em>in fondo al lungolago.</em></h2>
-        <p class="rv t tp">Il parcheggio gratuito è a cento metri. Arrivate in battello? Scendete al pontile: siamo la prima porta sulla destra.</p>
-        <ul class="orari rv">
+        <p class="t tp">Il parcheggio gratuito è a cento metri. Arrivate in battello? Scendete al pontile: siamo la prima porta sulla destra.</p>
+        <ul class="orari">
           <li><b class="t">Lunedì</b><span class="t">12:00 – 14:30 · 19:00 – 22:30</span></li>
           <li class="chiuso"><b class="t">Martedì</b><span class="t">Riposo</span></li>
           <li><b class="t">Mercoledì – Venerdì</b><span class="t">12:00 – 14:30 · 19:00 – 22:30</span></li>
           <li><b class="t">Sabato e domenica</b><span class="t">12:00 – 15:00 · 19:00 – 23:00</span></li>
         </ul>
-        <a class="bt rv" href="#prenota">Prenota un tavolo<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <a class="bt" href="#prenota">Prenota un tavolo<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
       </div>
       <div class="mappa rv-f" aria-label="Mappa: l'osteria è sul porticciolo, in fondo al lungolago">
         <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -524,11 +517,10 @@ html[data-fase="1"] .acqua-luce, html[data-fase="2"] .acqua-luce, html[data-fase
     <div class="prenota-foto"><img src="img/lago.webp" alt="" loading="lazy" width="1800" height="1200"></div>
     <div class="wrap">
       <div class="testo">
-        <span class="kick rv t">Prenota</span>
         <h2 class="h2 rv rv-w t">Un tavolo per stasera, <em>o per sabato.</em></h2>
-        <p class="rv t tp">Scegliete giorno, ora e quanti siete: vi confermiamo con un messaggio entro un'ora. Per gruppi oltre le dieci persone, lasciateci due righe nelle note.</p>
+        <p class="t tp">Scegliete giorno, ora e quanti siete: vi confermiamo con un messaggio entro un'ora. Per gruppi oltre le dieci persone, lasciateci due righe nelle note.</p>
       </div>
-      <form class="modulo rv" novalidate>
+      <form class="modulo" novalidate>
         <label class="t">Giorno<input type="date" name="giorno"></label>
         <label class="t">Ora<select name="ora"><option>12:30</option><option>13:00</option><option>13:30</option><option selected>20:00</option><option>20:30</option><option>21:00</option></select></label>
         <label class="t">Persone<select name="persone"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
@@ -553,7 +545,7 @@ html[data-fase="1"] .acqua-luce, html[data-fase="2"] .acqua-luce, html[data-fase
 <div class="specimen" aria-hidden="true">
   <span class="aa">A<em>a</em></span>
   <span class="nomi"><b>Fraunces</b>titoli<br><b>Manrope</b>testi</span>
-  <span class="tinte"><i style="background:#0b1e22"></i><i style="background:#12333a"></i><i style="background:#d4a24c"></i><i style="background:#a9512f"></i><i style="background:#f3ece0"></i></span>
+  <span class="tinte"><i style="background:#0b1e22"></i><i style="background:#12333a"></i><i style="background:#d4a24c"></i><i style="background:#96462a"></i><i style="background:#eef0eb"></i></span>
 </div>
 
 <script>

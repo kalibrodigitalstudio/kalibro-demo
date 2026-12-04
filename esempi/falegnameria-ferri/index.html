@@ -14,7 +14,7 @@
 @font-face { font-family: 'Instrument Serif'; src: url(fonts/instrumentserif-normal.woff2) format('woff2'); font-style: normal; font-display: swap; }
 @font-face { font-family: 'Instrument Serif'; src: url(fonts/instrumentserif-italic.woff2) format('woff2'); font-style: italic; font-display: swap; }
 @font-face { font-family: 'Inter Tight'; src: url(fonts/intertight-normal.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
-:root { --carta: #f3efe8; --carta2: #e9e2d6; --noce: #2b2119; --rovere: #c9a47c; --ink: #1d1915; --ink2: #6a6157; --linea: rgba(29,25,21,.14);
+:root { --carta: #eeeeeb; --carta2: #e2e1dc; --oro: #6f5236; --noce: #2b2119; --rovere: #c9a47c; --ink: #1d1915; --ink2: #6a6157; --linea: rgba(29,25,21,.14);
   --serif: 'Instrument Serif', Georgia, serif; --sans: 'Inter Tight', system-ui, sans-serif; --pad: clamp(20px, 4vw, 64px); --e: cubic-bezier(.22,1,.36,1); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--carta); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -36,17 +36,14 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 
 .hero .wrap { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(30px, 4vw, 70px); align-items: stretch; padding-bottom: 40px; }
 .hero-t { display: flex; flex-direction: column; justify-content: center; padding: 40px 0; }
-.kick { font: 600 12px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: #8a6a47; }
-.hero h1 { margin: 24px 0 26px; font: 400 clamp(56px, 6.6vw, 112px)/.92 var(--serif); letter-spacing: -.02em; }
-.hero h1 em { color: #8a6a47; }
+.hero h1 { margin: 0 0 26px; font: 400 clamp(56px, 6.6vw, 112px)/.92 var(--serif); letter-spacing: -.02em; }
+.hero h1 em { color: var(--oro); }
 .hero h1 .r { display: block; overflow: hidden; padding-bottom: .05em; } .hero h1 .r span { display: inline-block; transform: translateY(105%); transition: transform 1.3s var(--e); }
 .hero h1 .r:nth-child(2) span { transition-delay: .08s; } .hero h1 .r:nth-child(3) span { transition-delay: .16s; }
 .hero p { max-width: 44ch; margin: 0 0 34px; font-size: 18px; color: var(--ink2); }
 .azioni { display: flex; gap: 14px; flex-wrap: wrap; }
 .hero-f { position: relative; min-height: 620px; border-radius: 22px; overflow: hidden; clip-path: inset(0 0 0 100% round 22px); transition: clip-path 1.6s cubic-bezier(.7,0,.2,1); }
 .hero-f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); transition: transform 2.4s var(--e); }
-.hero-f figcaption { position: absolute; left: 22px; bottom: 22px; padding: 12px 16px; border-radius: 14px; background: rgba(243,239,232,.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 14px; }
-.hero-f figcaption b { display: block; font: 400 19px/1.2 var(--serif); }
 .go .hero h1 .r span { transform: none; } .go .hero-f { clip-path: inset(0 0 0 0 round 22px); } .go .hero-f img { transform: scale(1); }
 .hero-t > :not(h1) { opacity: 0; transform: translateY(14px); transition: opacity 1s .5s, transform 1.2s .5s var(--e); }
 .go .hero-t > :not(h1) { opacity: 1; transform: none; }
@@ -57,7 +54,7 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 .fascia b { display: block; margin-bottom: 4px; font: 400 22px/1.2 var(--serif); color: var(--ink); }
 
 .sez { padding: clamp(90px, 13vh, 150px) 0; }
-.h2 { margin: 16px 0 0; font: 400 clamp(42px, 4.6vw, 76px)/.98 var(--serif); letter-spacing: -.015em; } .h2 em { color: #8a6a47; }
+.h2 { margin: 16px 0 0; font: 400 clamp(42px, 4.6vw, 76px)/.98 var(--serif); letter-spacing: -.015em; } .h2 em { font-style: normal; color: var(--oro); }
 .sez-testa { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 48px; }
 .sez-testa p { max-width: 40ch; margin: 0; color: var(--ink2); }
 .lavori { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
@@ -67,7 +64,7 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 .lavoro h3 { margin: 0; font: 400 28px/1.1 var(--serif); } .lavoro p { margin: 4px 0 0; font-size: 15px; color: var(--ink2); }
 .lab { background: var(--noce); color: var(--carta); }
 .lab .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); align-items: center; }
-.lab .kick { color: var(--rovere); } .lab .h2 em { color: var(--rovere); }
+.lab .h2 em { color: var(--rovere); }
 .lab p { color: rgba(243,239,232,.72); max-width: 46ch; }
 .lab-f { display: grid; grid-template-columns: 1fr .7fr; gap: 16px; align-items: end; }
 .lab-f img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; } .lab-f img + img { aspect-ratio: 1; }
@@ -87,6 +84,11 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 .piede .demo { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(--linea); font-size: 12.5px; }
 .rv { opacity: 0; transform: translateY(30px); transition: opacity 1s var(--e), transform 1.2s var(--e); } .rv.in { opacity: 1; transform: none; }
 html[data-statico] *, html[data-statico] *::before { transition: none !important; }
+
+::selection { background: var(--noce); color: var(--carta); }
+:focus-visible { outline: 2px solid var(--noce); outline-offset: 3px; border-radius: 6px; }
+input, select { caret-color: var(--noce); accent-color: var(--noce); }
+h1, h2, h3 { text-wrap: balance; } p, span { text-wrap: pretty; }
 @media (max-width: 900px) {
   .testa nav { display: none; } .testa .bt { margin-left: auto; }
   .hero .wrap, .lab .wrap, .sopr .wrap { grid-template-columns: 1fr; }
@@ -113,12 +115,12 @@ html[data-statico] *, html[data-statico] *::before { transition: none !important
   <section class="hero">
     <div class="wrap">
       <div class="hero-t">
-        <span class="kick">Cucine · Porte · Arredi · Dal 1978</span>
+        
         <h1><span class="r"><span>Legno vero,</span></span><span class="r"><span>fatto su misura</span></span><span class="r"><span><em>per durare.</em></span></span></h1>
-        <p>Progettiamo e costruiamo nel nostro laboratorio cucine, porte e arredi pensati per la tua casa, un pezzo alla volta. Il sopralluogo e il progetto sono gratuiti.</p>
+        <p>Falegnameria artigiana dal 1978. Progettiamo e costruiamo nel nostro laboratorio cucine, porte e arredi pensati per la tua casa, un pezzo alla volta. Il sopralluogo e il progetto sono gratuiti.</p>
         <div class="azioni"><a class="bt" href="#sopralluogo">Chiedi un sopralluogo<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="bt vuoto" href="#lavori">Guarda i lavori</a></div>
       </div>
-      <figure class="hero-f" style="margin:0"><img src="img/cucina.webp" alt="Cucina su misura in rovere con isola nera" width="1800" height="1200"><figcaption><b>Cucina in rovere e pietra</b>Progettata e costruita da noi</figcaption></figure>
+      <figure class="hero-f" style="margin:0"><img src="img/cucina.webp" alt="Cucina su misura in rovere con isola nera" width="1800" height="1200"></figure>
     </div>
   </section>
   <div class="fascia"><div class="wrap">
@@ -130,7 +132,7 @@ html[data-statico] *, html[data-statico] *::before { transition: none !important
 
   <section class="sez" id="lavori">
     <div class="wrap">
-      <div class="sez-testa rv"><div><span class="kick">I lavori</span><h2 class="h2">Fatti a mano, <em>uno per uno.</em></h2></div><p>Nessun catalogo: ogni cucina, porta o libreria è disegnata sulle misure di casa tua e sulle tue abitudini.</p></div>
+      <div class="sez-testa rv"><div><h2 class="h2">Fatti a mano, <em>uno per uno.</em></h2></div><p>Nessun catalogo: ogni cucina, porta o libreria è disegnata sulle misure di casa tua e sulle tue abitudini.</p></div>
       <div class="lavori">
         <article class="lavoro rv"><div class="f"><img src="img/noce.webp" alt="Cucina in noce con isola" loading="lazy"></div><div><h3>Cucine</h3><p>In massello o impiallacciate, con piani in pietra o legno.</p></div></article>
         <article class="lavoro rv"><div class="f"><img src="img/cassetto.webp" alt="Cassetto in rovere con divisori" loading="lazy"></div><div><h3>Dettagli</h3><p>Cassetti, divisori e ante pensati per come cucini.</p></div></article>
@@ -142,13 +144,13 @@ html[data-statico] *, html[data-statico] *::before { transition: none !important
   <section class="sez lab" id="laboratorio">
     <div class="wrap">
       <div class="lab-f rv"><img src="img/bottega.webp" alt="Il laboratorio con i banchi e gli attrezzi" loading="lazy"><img src="img/mani.webp" alt="Le mani al lavoro sul legno" loading="lazy"></div>
-      <div class="rv"><span class="kick">Il laboratorio</span><h2 class="h2">Dove il legno <em>diventa casa.</em></h2><p>Ogni pezzo passa dalle nostre mani: scegliamo le tavole, tagliamo, incastriamo e rifiniamo a olio. Puoi venire a vedere il tuo mobile mentre prende forma.</p><p>Tre generazioni di falegnami, gli stessi banchi e la stessa cura.</p></div>
+      <div class="rv"><h2 class="h2">Dove il legno <em>diventa casa.</em></h2><p>Ogni pezzo passa dalle nostre mani: scegliamo le tavole, tagliamo, incastriamo e rifiniamo a olio. Puoi venire a vedere il tuo mobile mentre prende forma.</p><p>Tre generazioni di falegnami, gli stessi banchi e la stessa cura.</p></div>
     </div>
   </section>
 
   <section class="sez" id="come">
     <div class="wrap">
-      <div class="sez-testa rv"><div><span class="kick">Come lavoriamo</span><h2 class="h2">Dal sopralluogo <em>alla posa.</em></h2></div><p>Un solo referente dall'inizio alla fine, e il prezzo scritto prima di cominciare.</p></div>
+      <div class="sez-testa rv"><div><h2 class="h2">Dal sopralluogo <em>alla posa.</em></h2></div><p>Un solo referente dall'inizio alla fine, e il prezzo scritto prima di cominciare.</p></div>
       <div class="passi rv">
         <div><b>Sopralluogo</b><span>Veniamo a casa tua, ascoltiamo e prendiamo le misure.</span></div>
         <div><b>Progetto</b><span>Disegni e campioni di legno per scegliere insieme.</span></div>
@@ -160,7 +162,7 @@ html[data-statico] *, html[data-statico] *::before { transition: none !important
 
   <section class="sez sopr" id="sopralluogo">
     <div class="wrap">
-      <div class="rv"><span class="kick">Sopralluogo gratuito</span><h2 class="h2">Raccontaci <em>cosa hai in mente.</em></h2><p style="color:var(--ink2);max-width:44ch">Ti richiamiamo entro due giorni per fissare il sopralluogo. Nessun impegno.</p></div>
+      <div class="rv"><h2 class="h2">Raccontaci <em>cosa hai in mente.</em></h2><p style="color:var(--ink2);max-width:44ch">Il sopralluogo è gratuito: ti richiamiamo entro due giorni per fissarlo. Nessun impegno.</p></div>
       <form class="modulo rv" novalidate>
         <label>Nome<input type="text" placeholder="Il tuo nome" autocomplete="off"></label>
         <label>Comune<input type="text" placeholder="Dove abiti" autocomplete="off"></label>
