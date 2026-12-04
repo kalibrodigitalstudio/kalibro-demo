@@ -297,6 +297,16 @@ html[data-fase="4"] .rv-w.in .w > span { transform: none; }
 .voce b { transition: color .4s; } .voce:hover b { color: var(--cotto); }
 .sala .f img, .cucina-f .f2 img { transition: transform 1.6s var(--e); } .sala .f:hover img { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) { .sipario { display: none; } .rv-w .w > span { transform: none !important; } }
+
+/* ---------- la luce dell'acqua: riflessi che si muovono sul lago dietro il titolo (WebGL2, leggero) ---------- */
+.acqua-luce { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity 2.4s ease .6s; }
+.hero.go .acqua-luce.pronta { opacity: .9; }
+html[data-fase="1"] .acqua-luce, html[data-fase="2"] .acqua-luce, html[data-fase="3"] .acqua-luce { display: none; }
+/* ---------- il menù che si apre a pannelli mentre scorri ---------- */
+.menu-grid { perspective: 1600px; }
+.portata { position: relative; transform-origin: 50% 0; will-change: transform; }
+.portata::after { content: ''; position: absolute; inset: -6px -10px; pointer-events: none; background: linear-gradient(180deg, rgba(26,39,41,.22), rgba(26,39,41,0) 70%); opacity: var(--f, 0); }
+@media (prefers-reduced-motion: reduce) { .acqua-luce { display: none; } .portata { transform: none !important; opacity: 1 !important; } .portata::after { display: none; } }
 /* ---------- telefono ---------- */
 @media (max-width: 900px) {
   .testa nav { display: none; } .testa .wrap { padding: 18px 0 16px; gap: 16px; } .testa .bt { margin-left: auto; padding: 11px 16px; font-size: 10.5px; }
@@ -351,7 +361,7 @@ html[data-fase="4"] .rv-w.in .w > span { transform: none; }
 
 <main>
   <section class="hero" id="inizio">
-    <div class="hero-foto"><img src="img/hero.webp" alt="Il paese affacciato sul lago, visto dall'alto" width="1800" height="1350" data-px=".18"></div>
+    <div class="hero-foto"><img src="img/hero.webp" alt="Il paese affacciato sul lago, visto dall'alto" width="1800" height="1350" data-px=".18"><canvas class="acqua-luce" aria-hidden="true"></canvas></div>
     <div class="hero-corpo">
       <div class="wrap">
         <div>
@@ -455,22 +465,22 @@ html[data-fase="4"] .rv-w.in .w > span { transform: none; }
     <div class="wrap">
       <div class="menu-testa"><div><span class="kick scuro rv t">Il menù di oggi</span><h2 class="h2 rv rv-w t">Scritto <em>questa mattina.</em></h2></div><p class="rv t tp">Cambia ogni giorno, secondo il pescato. Per intolleranze e piatti per i più piccoli chiedete pure in sala.</p></div>
       <div class="menu-grid">
-        <div class="portata rv"><h3 class="t">Per cominciare</h3>
+        <div class="portata"><h3 class="t">Per cominciare</h3>
           <div class="voce"><div><b class="t">Sarde di lago in saòr</b><small class="t tp">Cipolla dolce, uvetta e polenta abbrustolita</small></div><i></i><span class="t">11 €</span></div>
           <div class="voce"><div><b class="t">Tartare di trota</b><small class="t tp">Mela verde, aneto e pane di segale</small></div><i></i><span class="t">13 €</span></div>
           <div class="voce"><div><b class="t">Salumi delle colline</b><small class="t tp">Con la giardiniera della casa</small></div><i></i><span class="t">12 €</span></div>
         </div>
-        <div class="portata rv"><h3 class="t">Primi</h3>
+        <div class="portata"><h3 class="t">Primi</h3>
           <div class="voce"><div><b class="t">Tagliatelle al persico</b><small class="t tp">Filetti di persico, pomodorini e timo</small></div><i></i><span class="t">16 €</span></div>
           <div class="voce"><div><b class="t">Risotto al lavarello</b><small class="t tp">Limone e burro di malga</small></div><i></i><span class="t">17 €</span></div>
           <div class="voce"><div><b class="t">Spaghetti alle vongole</b><small class="t tp">Aglio dell'orto e prezzemolo</small></div><i></i><span class="t">17 €</span></div>
         </div>
-        <div class="portata rv"><h3 class="t">Dalla brace</h3>
+        <div class="portata"><h3 class="t">Dalla brace</h3>
           <div class="voce"><div><b class="t">Sarde di lago alla brace</b><small class="t tp">Polenta e insalata dell'orto</small></div><i></i><span class="t">15 €</span></div>
           <div class="voce"><div><b class="t">Lavarello al forno</b><small class="t tp">Patate novelle, limone e rosmarino</small></div><i></i><span class="t">18 €</span></div>
           <div class="voce"><div><b class="t">Grigliata del lago</b><small class="t tp">Il pescato del giorno, per due persone</small></div><i></i><span class="t">38 €</span></div>
         </div>
-        <div class="portata rv"><h3 class="t">Per finire</h3>
+        <div class="portata"><h3 class="t">Per finire</h3>
           <div class="voce"><div><b class="t">Torta di rose</b><small class="t tp">Con crema allo zabaione</small></div><i></i><span class="t">6 €</span></div>
           <div class="voce"><div><b class="t">Semifreddo al torrone</b><small class="t tp">Caramello salato</small></div><i></i><span class="t">6 €</span></div>
           <div class="voce"><div><b class="t">Gelato della latteria</b><small class="t tp">Fiordilatte o nocciola</small></div><i></i><span class="t">5 €</span></div>
@@ -571,7 +581,18 @@ html[data-fase="4"] .rv-w.in .w > span { transform: none; }
       const k = Math.max(-over, Math.min(over, (box.top + box.height / 2 - innerHeight / 2) * +el.dataset.px));
       el.style.translate = `0 ${(-k).toFixed(1)}px`;
     });
+    // i pannelli del menù si aprono dall'alto come le pieghe di un foglio, legati allo scorrimento
+    pannelli.forEach((el, i) => {
+      if (reduce || still()) { el.style.transform = ''; el.style.opacity = ''; el.style.removeProperty('--f'); return; }
+      const top = el.getBoundingClientRect().top + (i % 2) * 50;
+      const k = Math.max(0, Math.min(1, (innerHeight * 0.96 - top) / (innerHeight * 0.4)));
+      const e = 1 - Math.pow(1 - k, 3);
+      el.style.transform = e >= 1 ? '' : `rotateX(${(-86 * (1 - e)).toFixed(2)}deg)`;
+      el.style.opacity = (0.15 + 0.85 * e).toFixed(3);
+      el.style.setProperty('--f', (1 - e).toFixed(3));
+    });
   };
+  const pannelli = [...document.querySelectorAll('.portata')];
   addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true });
   addEventListener('resize', paint, { passive: true });
 
@@ -621,6 +642,53 @@ html[data-fase="4"] .rv-w.in .w > span { transform: none; }
     b.addEventListener('pointerleave', () => { b.style.removeProperty('--mx'); b.style.removeProperty('--my'); });
   });
 
+
+  // la luce dell'acqua: un solo shader WebGL2, risoluzione ridotta, si ferma fuori schermo e a scheda nascosta
+  (() => {
+    const cv = document.querySelector('.acqua-luce');
+    if (!cv || reduce) return;
+    const gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
+    if (!gl) return;
+    const vs = `#version 300 es
+in vec2 p; out vec2 uv; void main(){ uv = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
+    const fs = `#version 300 es
+precision mediump float; in vec2 uv; out vec4 o; uniform float t; uniform vec2 r;
+float caustica(vec2 q, float tt){
+  vec2 p = mod(q * 6.2831, 6.2831) - 250.; vec2 i = p; float c = 1., k = .005;
+  for (int n = 0; n < 4; n++) { float s = tt * (1. - 3.5 / float(n + 1)); i = p + vec2(cos(s - i.x) + sin(s + i.y), sin(s - i.y) + cos(s + i.x)); c += 1. / length(vec2(p.x / (sin(i.x + s) / k), p.y / (cos(i.y + s) / k))); }
+  c /= 4.; c = 1.17 - pow(c, 1.4); return pow(abs(c), 8.);
+}
+void main(){
+  float a = r.x / r.y;
+  float y = 1. - uv.y;                         // 0 in alto, 1 in basso
+  float pr = mix(2.6, 1., smoothstep(.2, 1., y));   // prospettiva: vicino all'orizzonte le onde si schiacciano
+  vec2 q = vec2(uv.x * a * 1.5, y * 5.5 * pr);
+  float c = caustica(q * .5, t * .3);
+  float acqua = smoothstep(.2, .36, y) * (1. - smoothstep(.34, .62, uv.x - (y - .5) * .1));
+  float luce = pow(clamp(c, 0., 1.), 1.5) * acqua;
+  vec3 col = vec3(1., .87, .62) * min(1., luce * 1.9);
+  o = vec4(col, luce);
+}`;
+    const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return gl.getShaderParameter(x, gl.COMPILE_STATUS) ? x : null; };
+    const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs); if (!v || !f) return;
+    const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const uT = gl.getUniformLocation(pr, 't'), uR = gl.getUniformLocation(pr, 'r');
+    const scala = root.classList.contains('embed') ? .35 : .5;   // i riflessi sono morbidi: bastano pochi pixel
+    const fit = () => { const w = Math.max(2, Math.round(cv.clientWidth * scala)), h = Math.max(2, Math.round(cv.clientHeight * scala)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } gl.uniform2f(uR, w, h); };
+    fit(); new ResizeObserver(fit).observe(cv);
+    let vis = true, raf = 0; const t0 = performance.now();
+    const frame = (now) => { raf = 0; if (!vis || document.hidden || still()) return; gl.uniform1f(uT, (now - t0) / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); raf = requestAnimationFrame(frame); };
+    const go = () => { if (!raf && vis && !document.hidden && !still()) raf = requestAnimationFrame(frame); };
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; go(); }).observe(cv);
+    document.addEventListener('visibilitychange', go);
+    addEventListener('osteria:fase', go);
+    cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cv.remove(); });
+    cv.classList.add('pronta'); go();
+  })();
+
   const replayHero = () => { hero.classList.remove('go'); void hero.offsetWidth; requestAnimationFrame(() => hero.classList.add('go')); };
 
   // fase 4 · il giro: la pagina scorre da sola e mostra le animazioni, poi torna su e ricomincia
@@ -652,7 +720,7 @@ html[data-fase="4"] .rv-w.in .w > span { transform: none; }
     if (f) root.dataset.fase = f; else delete root.dataset.fase;
     if (f === '4' && !reduce) startTour();
     else { if (tourOn) stopTour(); if (f) { scrollTo(0, 0); hero.classList.add('go'); } }
-    paint();
+    paint(); dispatchEvent(new Event('osteria:fase'));
   }
   addEventListener('message', (e) => { if (e.origin === location.origin && e.data && 'osteriaFase' in e.data) setFase(e.data.osteriaFase); });
   window.osteriaFase = setFase;
