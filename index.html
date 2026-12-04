@@ -26,11 +26,11 @@
   {"@type":"Offer","itemOffered":{"@type":"Service","name":"Chatbot AI per il sito"}},
   {"@type":"Offer","itemOffered":{"@type":"Service","name":"Agente telefonico AI"}}]}}
 </script>
-  <script type="module" crossorigin src="./assets/index-hX_mJc1k.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/chatbot-DiFhxK5A.js">
-  <link rel="modulepreload" crossorigin href="./assets/quote-DVJYH25X.js">
+  <script type="module" crossorigin src="./assets/index-BOB1RXxI.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/chatbot-CT0ZvWNQ.js">
+  <link rel="modulepreload" crossorigin href="./assets/quote-BPriRMRK.js">
   <link rel="stylesheet" crossorigin href="./assets/chatbot-BfBuMc6P.css">
-  <link rel="stylesheet" crossorigin href="./assets/index-4ZOU8iZf.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BHrjLpl6.css">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -303,6 +303,13 @@
               <button class="btn" type="submit"><i></i>Chiamami ora</button>
               <p class="call-note">Demo simulata: nessuna chiamata parte e il numero non viene inviato.</p>
             </form>
+          </div>
+          <!-- 04/12 notte (Daniele: "niente chiamata in corso finta: la chiamata parte dall'agente esterno, fai uscire che a breve ti chiama") -->
+          <div class="call-step" data-step="sent" hidden>
+            <span class="call-ok" aria-hidden="true"></span>
+            <p class="call-title">Ti chiamiamo a breve.</p>
+            <p class="call-text" id="callSentTxt"></p>
+            <button class="btn ghost" id="callBack" type="button">Cambia numero</button>
           </div>
           <div class="call-step" data-step="live" hidden>
             <div class="call-who"><span class="ring"></span><b id="callWho">Osteria del Porto</b><em id="callTimer">00:00</em></div>
