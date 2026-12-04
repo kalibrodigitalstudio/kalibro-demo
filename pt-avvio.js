@@ -63,13 +63,15 @@
     var tappa = function (x) {
       if (finito || x <= goal) return;
       goal = x;
-      barra.go(x, 520, null, Math.min(x + 0.14, 0.95), 9000);
+      // 04/12 notte (Daniele: "la transizione del calibro che si carica non è fluida"): la corsa a ogni tappa parte dolce
+      // (prima partiva di scatto e poi frenava: a ogni tappa si vedeva uno strappo), dura un po' di più e prosegue piano
+      barra.go(x, 900, 'cubic-bezier(.4,.08,.3,1)', Math.min(x + 0.14, 0.95), 9000);
     };
     tappa(0.28);
     document.addEventListener('DOMContentLoaded', function () { tappa(0.5); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { tappa(0.62); });
     addEventListener('load', function () { tappa(0.8); });
-    window.__ptCarica = { tappa: tappa, fine: function (cb) { finito = true; barra.go(1, 300, 'cubic-bezier(.4,0,.2,1)').then(cb); } };
+    window.__ptCarica = { tappa: tappa, fine: function (cb) { finito = true; barra.go(1, 420, 'cubic-bezier(.4,.08,.3,1)').then(cb); } };
     // se lo script della pagina non parte, la tendina si apre comunque da sola
     setTimeout(function () {
       if (!html.classList.contains('pt-in')) return;
