@@ -12,8 +12,6 @@
 <link rel="preload" href="img/hero.webp" as="image">
 <!--
   Sito dimostrativo "Osteria del Porto" (Kalibro, 05/12/2026). Attività inventata, foto Unsplash (crediti in ../CREDITI-FOTO.txt).
-  Si usa anche dentro servizi/siti-web.html ("Come nasce il tuo sito"): ?fase=1..6 (o postMessage {osteriaFase}) mostra il sito
-  nei passi del lavoro: 1 struttura, 2 grafica, 3 contenuti, 4 movimento, 5-6 sito finito. ?embed=1 toglie la barra di scorrimento.
 -->
 <style>
 @font-face { font-family: 'Fraunces'; src: url(fonts/fraunces-normal.woff2) format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
@@ -42,7 +40,7 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 .marchio b { display: block; font: 400 23px/1 var(--serif); letter-spacing: -.01em; }
 .marchio b i { font-style: italic; font-weight: 300; }
 .marchio small { display: block; margin-top: 6px; font: 600 11px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; opacity: .7; }
-.h2 { margin: 22px 0 26px; font: 300 clamp(40px, 4.6vw, 78px)/.98 var(--serif); letter-spacing: -.025em; font-variation-settings: 'opsz' 144; color: var(--lago); }
+.h2 { margin: 22px 0 26px; font: 300 clamp(40px, 4.6vw, 78px)/1.02 var(--serif); letter-spacing: -.025em; font-variation-settings: 'opsz' 144; color: var(--lago); }
 .h2 em { font-style: normal; color: var(--cotto); }
 .chiaro .h2 { color: var(--carta); } .chiaro .h2 em { color: var(--ottone); }
 .testo p { margin: 0 0 18px; font-size: 17px; line-height: 1.75; color: var(--ink2); max-width: 44ch; }
@@ -66,15 +64,17 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 .testa .bt { padding: 13px 22px; font-size: 11.5px; }
 
 /* ---------- apertura ---------- */
-.hero { position: relative; height: max(100vh, 720px); color: var(--carta); overflow: hidden; background: var(--notte); }
+.tuffo { position: relative; height: 420vh; background: var(--notte); }
+.hero { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; color: var(--carta); overflow: hidden; background: var(--notte); }
+.lago { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.4s; } .lago.pronta { opacity: 1; } .lago.pronta + .hero-velo { opacity: 0; transition: opacity 1.4s; } html.senza-tuffo .hero-velo { opacity: 1 !important; }
 .hero-foto { position: absolute; inset: 0; overflow: hidden; }
-.hero-foto img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; object-position: 50% 55%; transform: scale(1.14); transition: transform 3s var(--e); will-change: transform; }
-.hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(7,20,23,.62) 0%, rgba(7,20,23,0) 20%, rgba(7,20,23,.18) 42%, rgba(7,20,23,.93) 100%), linear-gradient(90deg, rgba(7,20,23,.45), transparent 42%, rgba(7,20,23,.62) 78%); }
+.hero-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.hero-velo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(7,20,23,.62) 0%, rgba(7,20,23,0) 20%, rgba(7,20,23,.18) 42%, rgba(7,20,23,.93) 100%), linear-gradient(90deg, rgba(7,20,23,.45), transparent 42%, rgba(7,20,23,.62) 78%); }
 .hero-corpo { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; }
 .hero-corpo .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); gap: 30px 60px; align-items: end; }
 .hero h1 { grid-column: 1; margin: 22px 0 0; font: 300 clamp(64px, 9.6vw, 168px)/.88 var(--serif); letter-spacing: -.035em; font-variation-settings: 'opsz' 144; }
-.hero h1 .r { display: block; overflow: hidden; padding-bottom: .07em; }
-.hero h1 .r > span { display: inline-block; transform: translateY(108%); transition: transform 1.4s var(--e); }
+.hero h1 .r { display: block; overflow: hidden; padding: .14em .14em .2em .06em; margin: -.14em -.14em -.2em -.06em; }
+.hero h1 .r > span { display: inline-block; transform: translateY(130%); transition: transform 1.4s var(--e); }
 .hero h1 .r:nth-child(2) > span { transition-delay: .09s; }
 .hero h1 em { font-style: italic; color: var(--ottone); }
 .hero-dx { grid-column: 2; padding-bottom: 14px; }
@@ -85,14 +85,21 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 .orari-barra span { font: 600 12px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: rgba(243,236,224,.72); }
 .orari-barra b { display: block; margin-top: 10px; font: 400 21px/1 var(--serif); }
 .orari-barra .lk { align-self: center; padding: 6px 0; color: var(--ottone); }
-.hero.go .hero-foto img { transform: scale(1); }
 .hero.go h1 .r > span, .hero.go .hero-dx { transform: none; opacity: 1; }
 .hero.go .orari-barra { opacity: 1; }
 
+/* sotto il pelo dell'acqua: la frase si accende parola per parola mentre passano i pesci */
+.sott { position: absolute; z-index: 3; inset: 0; display: grid; place-items: center; padding: 0 var(--pad); opacity: 0; pointer-events: none; }
+.sott-frase { max-width: 17ch; margin: 0; text-align: center; font: 300 clamp(38px, 5.6vw, 100px)/1.06 var(--serif); letter-spacing: -.025em; font-variation-settings: 'opsz' 144; text-shadow: 0 2px 40px rgba(4,30,34,.55); }
+.sott-frase .pl { opacity: .26; transition: opacity .7s, color .7s; } .sott-frase .pl.on { opacity: 1; } .sott-frase .oro.on { color: #f0c274; }
+html.senza-tuffo .tuffo { height: auto; } html.senza-tuffo .hero { position: relative; height: auto; min-height: 0; } html.senza-tuffo .hero-foto, html.senza-tuffo .hero-velo { height: 100vh; inset: 0 0 auto; }
+html.senza-tuffo .hero-corpo { position: relative; padding-top: 34vh; } html.senza-tuffo .lago { display: none; }
+html.senza-tuffo .sott { position: relative; inset: auto; min-height: 90vh; opacity: 1; background: url(img/sotto.webp) 50% 20% / cover; } html.senza-tuffo .sott-frase .pl { opacity: 1; }
+
 /* ---------- fascia che scorre ---------- */
-.fascia { overflow: hidden; padding: 26px 0; background: var(--notte); color: var(--ottone); border-top: 1px solid var(--lineaC); }
+.fascia { overflow: hidden; padding: 22px 0; background: var(--notte); color: var(--ottone); border-top: 1px solid var(--lineaC); }
 .fascia-in { display: flex; width: max-content; will-change: transform; }
-.fascia span { display: flex; align-items: center; gap: 40px; padding-right: 40px; font: 300 italic clamp(24px, 2.2vw, 36px)/1 var(--serif); white-space: nowrap; }
+.fascia span { display: flex; align-items: center; gap: 40px; padding-right: 40px; font: 300 italic clamp(24px, 2.2vw, 36px)/1.35 var(--serif); white-space: nowrap; }
 .fascia span i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .6; }
 @keyframes scorre { to { transform: translateX(-50%); } }
 
@@ -107,7 +114,7 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 /* ---------- la casa ---------- */
 .casa { padding: clamp(110px, 16vh, 180px) 0 clamp(100px, 14vh, 160px); }
 .casa .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: clamp(40px, 7vw, 130px); align-items: end; }
-.casa .frase { margin: 26px 0 0; font: 300 clamp(36px, 3.9vw, 66px)/1.08 var(--serif); letter-spacing: -.02em; color: var(--lago); font-variation-settings: 'opsz' 144; }
+.casa .frase { margin: 0; font: 300 clamp(36px, 3.9vw, 66px)/1.08 var(--serif); letter-spacing: -.02em; color: var(--lago); font-variation-settings: 'opsz' 144; }
 .casa .frase em { font-style: normal; color: var(--cotto); }
 .casa-dx .emblema { width: 92px; height: 92px; color: var(--lago); margin-bottom: 30px; }
 .casa-dx p { margin: 0 0 22px; font-size: 16.5px; line-height: 1.75; color: var(--ink2); }
@@ -140,6 +147,19 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 .piatti-f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); transform: scale(1.12); transition: clip-path 1.1s var(--e2), transform 1.8s var(--e); }
 .piatti-f img.on { clip-path: inset(0 0 0 0); transform: scale(1); z-index: 2; }
 .piatti-f img.via { z-index: 1; clip-path: inset(0 0 0 0); transform: scale(1); }
+
+/* ---------- la giornata: il testo scorre, la foto e la luce cambiano con l'ora ---------- */
+.giorno { position: relative; color: var(--carta); background: #1b3a40; }
+.giorno-cielo { position: absolute; inset: 0; } .giorno-cielo i { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s; } .giorno-cielo i.on { opacity: 1; }
+.giorno-cielo i:nth-child(1) { background: #22484d; } .giorno-cielo i:nth-child(2) { background: #3a3027; } .giorno-cielo i:nth-child(3) { background: #24402f; } .giorno-cielo i:nth-child(4) { background: #1d1410; }
+.giorno .wrap { position: relative; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(40px, 6vw, 110px); }
+.ora { min-height: 82vh; display: grid; align-content: center; opacity: .34; transition: opacity .8s; } .ora.on { opacity: 1; }
+.ora time { font: 300 clamp(72px, 9vw, 160px)/1 var(--serif); letter-spacing: -.04em; font-variation-settings: 'opsz' 144; font-feature-settings: 'lnum', 'tnum'; color: #f0c274; }
+.ora h3 { margin: 14px 0 12px; font: 400 clamp(26px, 2.4vw, 38px)/1.12 var(--serif); letter-spacing: -.01em; }
+.ora p { margin: 0; max-width: 38ch; font-size: 17px; line-height: 1.7; color: rgba(243,236,224,.82); }
+.giorno-f { position: sticky; top: 9vh; height: 82vh; margin: 9vh 0; overflow: hidden; }
+.giorno-f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); transform: scale(1.12); transition: clip-path 1.2s var(--e2), transform 1.9s var(--e); }
+.giorno-f img.via { clip-path: inset(0); transform: scale(1); z-index: 1; } .giorno-f img.on { clip-path: inset(0); transform: scale(1); z-index: 2; }
 
 /* ---------- il giardino ---------- */
 .giardino { position: relative; height: max(92vh, 620px); overflow: hidden; color: var(--carta); display: grid; place-items: center; text-align: center; }
@@ -177,15 +197,15 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 .orari { list-style: none; margin: 34px 0 38px; padding: 0; border-top: 1px solid var(--linea); }
 .orari li { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--linea); font-size: 15.5px; }
 .orari li b { font-weight: 600; } .orari li.chiuso span { color: var(--cotto); }
-.mappa { position: relative; aspect-ratio: 5 / 4; overflow: hidden; background: #dfe7e2; }
+.mappa { position: relative; aspect-ratio: 5 / 4; overflow: hidden; background: #143b42; }
 .mappa svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.mappa .acqua { fill: #8fb1b2; } .mappa .riva { fill: none; stroke: #f3ece0; stroke-width: 3; } .mappa .strada { fill: none; stroke: #f7f2e9; stroke-width: 9; stroke-linecap: round; }
-.mappa .strada2 { fill: none; stroke: #f7f2e9; stroke-width: 5; stroke-linecap: round; } .mappa .molo { fill: #c6b597; }
-.mappa .lbl { font: 600 12px var(--sans); letter-spacing: .24em; fill: #4c6b6e; }
-.pin { position: absolute; left: 54%; top: 44%; transform: translate(-50%, -100%); display: grid; justify-items: center; gap: 8px; }
+.mappa .m-lago { font: italic 300 46px var(--serif); fill: rgba(214,232,229,.62); letter-spacing: .02em; } .mappa .m-molo { font: 600 17px var(--sans); fill: #e9f1ee; }
+.mappa .battello { offset-path: path('M1230 860C1040 800 900 700 800 600S640 520 452 503'); offset-rotate: auto; animation: naviga 16s cubic-bezier(.45,.05,.3,1) infinite; }
+@keyframes naviga { 0% { offset-distance: 0%; } 72%, 100% { offset-distance: 97%; } }
+.m-dati { position: absolute; right: 10px; bottom: 8px; font: 500 11px/1 var(--sans); color: rgba(233,241,238,.75); }
+.pin { position: absolute; left: 44.2%; top: 49.5%; transform: translate(-50%, -100%); display: grid; justify-items: center; gap: 8px; }
 .pin span { padding: 10px 15px; background: var(--notte); color: var(--carta); font: 600 12.5px/1 var(--sans); white-space: nowrap; box-shadow: 0 14px 30px -12px rgba(0,0,0,.5); }
 .pin i { width: 16px; height: 16px; border-radius: 50%; background: var(--ottone); border: 3px solid var(--carta); box-shadow: 0 6px 14px -4px rgba(11,30,34,.5); }
-.park { position: absolute; left: 24%; top: 62%; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; background: #2f6f9f; color: #fff; font: 800 15px/1 var(--sans); }
 
 /* ---------- prenota ---------- */
 .prenota { position: relative; padding: clamp(110px, 16vh, 180px) 0; color: var(--carta); background: var(--notte); overflow: hidden; }
@@ -196,7 +216,7 @@ html.embed { scrollbar-width: none; } html.embed::-webkit-scrollbar { display: n
 .modulo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 36px; background: rgba(243,236,224,.05); border: 1px solid var(--lineaC); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .modulo label { display: grid; gap: 9px; font: 700 12px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--ottone); }
 .modulo input, .modulo select { height: 52px; padding: 0 2px; border: 0; border-bottom: 1px solid rgba(243,236,224,.3); border-radius: 0; background: transparent; color: var(--carta); font: 400 19px/1 var(--serif); letter-spacing: 0; text-transform: none; outline: none; transition: border-color .3s; }
-.modulo select option { color: #111; }
+.modulo select option { color: #111; background: #fff; }
 .modulo input::placeholder { color: rgba(243,236,224,.66); }
 .modulo input:focus, .modulo select:focus { border-color: var(--ottone); }
 .modulo .tutta { grid-column: 1 / -1; }
@@ -212,59 +232,7 @@ input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(.9); }
 .piede p { margin: 0 0 6px; }
 .piede .demo { grid-column: 1 / -1; margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(243,236,224,.1); font-size: 12.5px; color: rgba(243,236,224,.64); }
 
-/* ==================== le fasi del lavoro (dentro la pagina Kalibro) ==================== */
-html[data-fase] .rv, html[data-fase] .rv-f, html[data-fase] .rv-f img { transition: none; opacity: 1; transform: none; clip-path: none; }
-html[data-fase] .hero-foto img, html[data-fase] .hero h1 .r > span, html[data-fase] .hero-dx, html[data-fase] .orari-barra { transition: none; transform: none; opacity: 1; }
-html[data-fase]:not([data-fase="4"]) .fascia-in { animation: none; }
-html[data-fase="4"] .rv { opacity: 0; transform: translateY(36px); transition: opacity 1.2s var(--e), transform 1.4s var(--e); }
-html[data-fase="4"] .rv-f { clip-path: inset(10% 8% 10% 8%); transition: clip-path 1.6s var(--e2); }
-html[data-fase="4"] .rv-f img { transform: scale(1.18); transition: transform 2.2s var(--e); }
-html[data-fase="4"] .rv.in { opacity: 1; transform: none; } html[data-fase="4"] .rv-f.in { clip-path: inset(0 0 0 0); } html[data-fase="4"] .rv-f.in img { transform: scale(1); }
-html[data-fase="4"] .hero-foto img { transform: scale(1.14); transition: transform 3s var(--e); }
-html[data-fase="4"] .hero h1 .r > span { transform: translateY(108%); transition: transform 1.4s var(--e); }
-html[data-fase="4"] .hero-dx { opacity: 0; transform: translateY(16px); transition: opacity 1s .55s, transform 1.3s .55s var(--e); }
-html[data-fase="4"] .orari-barra { opacity: 0; transition: opacity 1.2s .85s; }
-html[data-fase="4"] .hero.go .hero-foto img, html[data-fase="4"] .hero.go h1 .r > span, html[data-fase="4"] html[data-fase="4"] .hero.go .hero-dx { transform: none; opacity: 1; }
-html[data-fase="4"] .hero.go .orari-barra { opacity: 1; }
-
-/* fase 1 · struttura: blocchi e linee, come un progetto a matita */
-html[data-fase="1"] body { background: #f1f0ec; }
-html[data-fase="1"] .hero, html[data-fase="1"] .fascia, html[data-fase="1"] .piatti, html[data-fase="1"] .prenota, html[data-fase="1"] .piede, html[data-fase="1"] .cucina, html[data-fase="1"] .giardino { background: #e7e5df; color: #9b978f; border-color: #d0cdc5; }
-html[data-fase="1"] .hero::after, html[data-fase="1"] .prenota::before, html[data-fase="1"] .giardino::after { display: none; }
-html[data-fase="1"] img, html[data-fase="1"] .mappa svg, html[data-fase="1"] .pin, html[data-fase="1"] .park, html[data-fase="1"] .emblema, html[data-fase="1"] .prenota-foto, html[data-fase="1"] .fascia span i { visibility: hidden; }
-html[data-fase="1"] .hero-foto, html[data-fase="1"] .cucina-f, html[data-fase="1"] .cucina-f .f2, html[data-fase="1"] .piatti-f, html[data-fase="1"] .giardino, html[data-fase="1"] .sala .f, html[data-fase="1"] .mappa {
-  background: #dcdad3 linear-gradient(to top right, transparent calc(50% - 1px), #c4c1b8 50%, transparent calc(50% + 1px)), linear-gradient(to top left, transparent calc(50% - 1px), #c4c1b8 50%, transparent calc(50% + 1px)); outline: 2px dashed #b9b5ab; outline-offset: -2px; }
-html[data-fase="1"] .hero-foto { inset: 18px; }
-html[data-fase="1"] .cucina-f .f2 { border-color: #e7e5df; }
-html[data-fase="1"] .t, html[data-fase="2"] .tp { color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none;
-  background: linear-gradient(180deg, transparent 24%, var(--barra, #cfccc4) 24% 68%, transparent 68%) 0 0 / 100% 1lh repeat-y; }
-html[data-fase="1"] .t em, html[data-fase="1"] .t b, html[data-fase="1"] .t i { color: transparent !important; }
-html[data-fase="1"] .bt { background: transparent; color: transparent; outline: 2px dashed #b9b5ab; }
-html[data-fase="1"] .bt svg { visibility: hidden; }
-html[data-fase="1"] .modulo { background: transparent; border: 2px dashed #b9b5ab; -webkit-backdrop-filter: none; backdrop-filter: none; }
-html[data-fase="1"] .modulo input, html[data-fase="1"] .modulo select { border-color: #c9c5bc; color: transparent; }
-html[data-fase="1"] .voce i, html[data-fase="1"] .lk::after { opacity: .3; }
-html[data-fase="1"] .orari-barra, html[data-fase="1"] .fatti, html[data-fase="1"] .fatti li, html[data-fase="1"] .orari, html[data-fase="1"] .orari li, html[data-fase="1"] .portata h3, html[data-fase="1"] .lista, html[data-fase="1"] .lista li, html[data-fase="1"] .testa .wrap { border-color: #d0cdc5; }
-html[data-fase="1"] * { font-family: system-ui, sans-serif !important; }
-
-/* fase 2 · grafica: colori, caratteri e impaginazione; foto ancora macchie di colore, testi lunghi ancora linee */
-html[data-fase="2"] img, html[data-fase="2"] .prenota-foto { visibility: hidden; }
-html[data-fase="2"] .hero-foto { background: radial-gradient(120% 90% at 70% 30%, #2c5e66, var(--lago) 45%, var(--notte)); }
-html[data-fase="2"] .cucina-f, html[data-fase="2"] .sala .f { background: linear-gradient(150deg, #e3cfa8, #c99554 55%, #8d5730); }
-html[data-fase="2"] .cucina-f .f2, html[data-fase="2"] .piatti-f { background: linear-gradient(150deg, #d48a5e, var(--cotto) 60%, #6e2f17); }
-html[data-fase="2"] .giardino { background: linear-gradient(160deg, #6f8f6a, #2c4e45 60%, var(--notte)); }
-html[data-fase="2"] .sala .f.basso { background: linear-gradient(150deg, #2c5e66, var(--lago)); }
-html[data-fase="2"] body { --barra: rgba(26,39,41,.14); }
-html[data-fase="2"] .hero, html[data-fase="2"] .piatti, html[data-fase="2"] .prenota { --barra: rgba(243,236,224,.24); }
-.specimen { display: none; }
-html[data-fase="2"] .specimen { position: fixed; z-index: 50; right: 28px; top: 110px; display: grid; grid-template-columns: auto auto; gap: 18px 26px; align-items: center; padding: 24px 28px; background: #fbf7ef; color: var(--ink); box-shadow: 0 30px 60px -24px rgba(0,0,0,.5); animation: sale .9s var(--e) both; }
-@keyframes sale { from { opacity: 0; transform: translateY(20px); } }
-.specimen .aa { font: 300 64px/1 var(--serif); color: var(--lago); } .specimen .aa em { font-style: italic; color: var(--cotto); }
-.specimen .nomi { font: 600 11.5px/1.7 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
-.specimen .nomi b { display: block; color: var(--ink); }
-.specimen .tinte { grid-column: 1 / -1; display: flex; gap: 8px; }
-.specimen .tinte i { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(0,0,0,.08); }
-
+@keyframes sale { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 
 /* ---------- effetti: sipario d'apertura, titoli parola per parola, bottoni magnetici ---------- */
 .sipario { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--notte); color: var(--carta); clip-path: inset(0 0 0 0); transition: clip-path 1.1s var(--e2); }
@@ -273,33 +241,25 @@ html[data-fase="2"] .specimen { position: fixed; z-index: 50; right: 28px; top: 
 .sipario.via .sipario-in { opacity: 0; transform: translateY(-40px); }
 .sipario .emblema { width: 96px; height: 96px; animation: gira 1.6s var(--e) both; }
 .sipario b { font: 300 34px/1 var(--serif); letter-spacing: -.01em; opacity: 0; animation: sale .9s .35s var(--e) forwards; } .sipario b i { font-style: italic; color: var(--ottone); }
-.sipario small { font: 600 10px/1 var(--sans); letter-spacing: .4em; text-transform: uppercase; color: var(--ottone); opacity: 0; animation: sale .9s .5s var(--e) forwards; }
+.sipario small { font: 600 11px/1 var(--sans); letter-spacing: .4em; text-transform: uppercase; color: var(--ottone); opacity: 0; animation: sale .9s .5s var(--e) forwards; }
 .sipario .linea { width: 160px; height: 1px; background: rgba(243,236,224,.2); overflow: hidden; } .sipario .linea i { display: block; height: 100%; background: var(--ottone); transform-origin: left; animation: riempi 1.3s .2s var(--e2) both; }
 @keyframes gira { from { opacity: 0; transform: rotate(-120deg) scale(.6); } }
 @keyframes riempi { from { transform: scaleX(0); } }
-html[data-fase] .sipario, html.embed .sipario { display: none; }
-.rv-w .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
-.rv-w .w > span { display: inline-block; transform: translateY(108%); transition: transform 1.15s var(--e); transition-delay: calc(var(--i) * 45ms); }
+.rv-w .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .16em .1em .24em; margin: -.16em -.1em -.24em; }
+.rv-w .w > span { display: inline-block; transform: translateY(135%); transition: transform 1.15s var(--e); transition-delay: calc(var(--i) * 45ms); }
 .rv-w.in .w > span { transform: none; }
 .rv-w.rv { opacity: 1; transform: none; }
-html[data-fase] .rv-w .w > span { transform: none; transition: none; }
-html[data-fase="4"] .rv-w .w > span { transform: translateY(108%); transition: transform 1.15s var(--e); transition-delay: calc(var(--i) * 45ms); }
-html[data-fase="4"] .rv-w.in .w > span { transform: none; }
 .bt { translate: var(--mx, 0) var(--my, 0); transition: background .4s, transform .6s var(--e), translate .5s var(--e); }
 .voce { position: relative; } .voce i { transition: border-color .4s; } .voce:hover i { border-bottom-color: var(--cotto); }
 .voce b { transition: color .4s; } .voce:hover b { color: var(--cotto); }
 .sala .f img, .cucina-f .f2 img { transition: transform 1.6s var(--e); } .sala .f:hover img { transform: scale(1.04); }
-@media (prefers-reduced-motion: reduce) { .sipario { display: none; } .rv-w .w > span { transform: none !important; } }
+@media (prefers-reduced-motion: reduce) { .sipario { display: none; } .mappa .battello { animation: none; offset-distance: 97%; } .giorno-f img, .giorno-cielo i { transition: none; } .rv-w .w > span { transform: none !important; } }
 
-/* ---------- la luce dell'acqua: riflessi che si muovono sul lago dietro il titolo (WebGL2, leggero) ---------- */
-.acqua-luce { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity 2.4s ease .6s; }
-.hero.go .acqua-luce.pronta { opacity: .9; }
-html[data-fase="1"] .acqua-luce, html[data-fase="2"] .acqua-luce, html[data-fase="3"] .acqua-luce { display: none; }
 /* ---------- il menù che si apre a pannelli mentre scorri ---------- */
 .menu-grid { perspective: 1600px; }
 .portata { position: relative; transform-origin: 50% 0; will-change: transform; }
 .portata::after { content: ''; position: absolute; inset: -6px -10px; pointer-events: none; background: linear-gradient(180deg, rgba(26,39,41,.22), rgba(26,39,41,0) 70%); opacity: var(--f, 0); }
-@media (prefers-reduced-motion: reduce) { .acqua-luce { display: none; } .portata { transform: none !important; opacity: 1 !important; } .portata::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .portata { transform: none !important; opacity: 1 !important; } .portata::after { display: none; } }
 
 /* ---------- superfici del browser, a capo ---------- */
 ::selection { background: var(--ottone); color: #18130a; }
@@ -311,8 +271,8 @@ p, li, small, dd { text-wrap: pretty; }
 @media (max-width: 900px) {
   .testa nav { display: none; } .testa .wrap { padding: 18px 0 16px; gap: 16px; } .testa .bt { margin-left: auto; padding: 12px 16px; font-size: 12px; }
   .marchio b { font-size: 19px; } .marchio small { font-size: 11px; letter-spacing: .2em; } .emblema { width: 40px; height: 40px; }
-  .hero { height: 100svh; min-height: 640px; }
-  .hero::after { background: linear-gradient(180deg, rgba(7,20,23,.78) 0%, rgba(7,20,23,.1) 22%, rgba(7,20,23,.25) 45%, rgba(7,20,23,.94) 100%); }
+  .hero { min-height: 600px; } .tuffo { height: 340vh; }
+  .hero-velo { background: linear-gradient(180deg, rgba(7,20,23,.78) 0%, rgba(7,20,23,.1) 22%, rgba(7,20,23,.25) 45%, rgba(7,20,23,.94) 100%); }
   .giardino::after { background: rgba(7,20,23,.62); }
   .hero-corpo .wrap { grid-template-columns: 1fr; gap: 0; }
   .hero h1 { font-size: clamp(50px, 14.5vw, 78px); }
@@ -326,9 +286,10 @@ p, li, small, dd { text-wrap: pretty; }
   .piatti-f { position: relative; top: 0; aspect-ratio: 4 / 4.2; order: -1; }
   .sala .wrap { grid-template-columns: 1fr 1fr; } .sala .testo { grid-column: 1 / -1; padding-top: 0; } .sala .f.basso { margin-top: 60px; }
   .menu-grid { grid-template-columns: 1fr; }
+  .giorno .wrap { grid-template-columns: 1fr; gap: 0; } .giorno-f { order: -1; top: 0; height: 46vh; margin: 0 calc(var(--pad) * -1); z-index: 2; } .ora { min-height: 62vh; }
+  .sott-frase { font-size: clamp(34px, 10.4vw, 60px); }
   .modulo { grid-template-columns: 1fr; padding: 24px; }
   .piede .wrap { grid-template-columns: 1fr; }
-  html[data-fase="2"] .specimen { right: 14px; left: 14px; top: 84px; padding: 16px 18px; } .specimen .aa { font-size: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rv, .rv-f, .rv-f img, .hero *, .piatti-f img { transition: none !important; opacity: 1 !important; transform: none !important; }
@@ -352,50 +313,51 @@ p, li, small, dd { text-wrap: pretty; }
 
 <div class="sipario" aria-hidden="true"><div class="sipario-in"><svg class="emblema"><use href="#emblema"/></svg><b>Osteria <i>del Porto</i></b><span class="linea"><i></i></span><small>Cucina di lago</small></div></div>
 
+
+<main>
+  <section class="tuffo" id="inizio">
+    <div class="hero tuffo-scena">
+      <div class="hero-foto"><img src="img/hero.webp" alt="Il paese affacciato sul lago, visto dall'alto" width="1800" height="1350" fetchpriority="high"></div>
+      <canvas class="lago" aria-hidden="true"></canvas>
+      <div class="hero-velo"></div>
 <header class="testa">
   <div class="wrap">
-    <a class="marchio" href="#" aria-label="Osteria del Porto, torna all'inizio"><svg class="emblema" aria-hidden="true"><use href="#emblema"/></svg><span><b class="t">Osteria <i>del Porto</i></b><small class="t">Cucina di lago</small></span></a>
-    <nav aria-label="Principale"><a class="t" href="#cucina">La cucina</a><a class="t" href="#piatti">I piatti</a><a class="t" href="#menu">Il menù</a><a class="t" href="#dove">Dove siamo</a></nav>
+    <a class="marchio" href="#" aria-label="Osteria del Porto, torna all'inizio"><svg class="emblema" aria-hidden="true"><use href="#emblema"/></svg><span><b>Osteria <i>del Porto</i></b><small>Cucina di lago</small></span></a>
+    <nav aria-label="Principale"><a href="#cucina">La cucina</a><a href="#piatti">I piatti</a><a href="#menu">Il menù</a><a href="#dove">Dove siamo</a></nav>
     <a class="bt" href="#prenota">Prenota</a>
   </div>
 </header>
-
-<main>
-  <section class="hero" id="inizio">
-    <div class="hero-foto"><img src="img/hero.webp" alt="Il paese affacciato sul lago, visto dall'alto" width="1800" height="1350" data-px=".18"><canvas class="acqua-luce" aria-hidden="true"></canvas></div>
-    <div class="hero-corpo">
-      <div class="wrap">
-        <div>
-          <h1 class="t" style="margin-top:0"><span class="r"><span>Dal pontile</span></span><span class="r"><span><em>alla tavola.</em></span></span></h1>
-        </div>
-        <div class="hero-dx">
-          <p class="t tp">Un'osteria di famiglia sul porticciolo. All'alba rientrano le barche; a mezzogiorno quel pesce è già nei piatti, cotto sulla brace e servito con quello che dà l'orto.</p>
-          <a class="bt" href="#prenota">Prenota un tavolo<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-        </div>
-        <div class="orari-barra">
-          <div><span class="t">Pranzo</span><b class="t">12:00 – 14:30</b></div>
-          <div><span class="t">Cena</span><b class="t">19:00 – 22:30</b></div>
-          <div><span class="t">Riposo</span><b class="t">Il martedì</b></div>
-          <a class="lk t" href="#menu">Il menù di oggi</a>
+      <div class="hero-corpo">
+        <div class="wrap">
+          <h1><span class="r"><span>Dal pontile</span></span><span class="r"><span><em>alla tavola.</em></span></span></h1>
+          <div class="hero-dx">
+            <p>Un'osteria di famiglia sul porticciolo. All'alba rientrano le barche; a mezzogiorno quel pesce è già nei piatti, cotto sulla brace e servito con quello che dà l'orto.</p>
+            <a class="bt" href="#prenota">Prenota un tavolo<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          </div>
+          <div class="orari-barra">
+            <div><span>Pranzo</span><b>12:00 – 14:30</b></div>
+            <div><span>Cena</span><b>19:00 – 22:30</b></div>
+            <div><span>Riposo</span><b>Il martedì</b></div>
+            <a class="lk" href="#menu">Il menù di oggi</a>
+          </div>
         </div>
       </div>
+      <div class="sott"><p class="sott-frase">Il menù lo scrive il lago, ogni mattina, con quello che <span class="oro">lascia nelle reti.</span></p></div>
     </div>
   </section>
 
   <div class="fascia" aria-hidden="true"><div class="fascia-in">
-    <span class="t">Pesce di lago<i></i>Pasta tirata a mano<i></i>Brace di faggio<i></i>Vini delle colline<i></i>Tavoli in giardino<i></i></span>
-    <span class="t">Pesce di lago<i></i>Pasta tirata a mano<i></i>Brace di faggio<i></i>Vini delle colline<i></i>Tavoli in giardino<i></i></span>
+    <span>Pesce di lago<i></i>Pasta tirata a mano<i></i>Brace di faggio<i></i>Vini delle colline<i></i>Tavoli in giardino<i></i></span>
+    <span>Pesce di lago<i></i>Pasta tirata a mano<i></i>Brace di faggio<i></i>Vini delle colline<i></i>Tavoli in giardino<i></i></span>
   </div></div>
 
   <section class="casa">
     <div class="wrap">
-      <div>
-        <p class="frase rv rv-w t">Da noi il menù non si decide la sera prima. Lo scrive il lago, ogni mattina, con quello che <em>lascia nelle reti.</em></p>
-      </div>
+      <p class="frase rv rv-w">Cuciniamo poche cose, e le facciamo bene: il pescato del giorno, la pasta tirata a mano, <em>le verdure dell'orto.</em></p>
       <div class="casa-dx">
         <svg class="emblema" aria-hidden="true"><use href="#emblema"/></svg>
-        <p class="t tp">Siamo un'osteria di famiglia affacciata sul porticciolo. Cuciniamo poche cose e le facciamo bene: il pescato del giorno, la pasta fatta in casa, le verdure dell'orto dietro la cucina.</p>
-        <span class="firma t">La famiglia del Porto</span>
+        <p>Siamo un'osteria di famiglia affacciata sul porticciolo: quaranta coperti, la cucina a vista e un giardino che finisce nell'acqua.</p>
+        <span class="firma">La famiglia del Porto</span>
       </div>
     </div>
   </section>
@@ -403,16 +365,16 @@ p, li, small, dd { text-wrap: pretty; }
   <section class="cucina" id="cucina">
     <div class="cucina-f">
       <img src="img/griglia.webp" alt="Pesce di lago sulla brace" loading="lazy" width="1800" height="1200" data-px=".12">
-      <figure class="f2 rv-f"><img src="img/sarde.webp" alt="Sarde di lago alla brace con insalata dell'orto" loading="lazy" width="1800" height="1350"></figure>
+      <figure class="f2 rv-f"><img src="img/reti.webp" alt="Reti da pesca appese ad asciugare" loading="lazy" width="1100" height="733"></figure>
     </div>
     <div class="testo">
-      <h2 class="h2 rv rv-w t">La brace, <em>e la pazienza.</em></h2>
-      <p class="t tp">Il lavarello arriva intero e lo puliamo noi. Le sarde le mettiamo a seccare come si faceva una volta, al sole e al vento del lago. La brace si accende a mezzogiorno e non si spegne fino a sera.</p>
-      <p class="t tp">Nessuna scorciatoia: olio delle colline, erbe dell'orto e il tempo che serve.</p>
+      <h2 class="h2 rv rv-w">La brace, <em>e la pazienza.</em></h2>
+      <p>Il lavarello arriva intero e lo puliamo noi. Le sarde le mettiamo a seccare come si faceva una volta, al sole e al vento del lago. La brace si accende a mezzogiorno e non si spegne fino a sera.</p>
+      <p>Nessuna scorciatoia: olio delle colline, erbe dell'orto e il tempo che serve.</p>
       <ul class="fatti">
-        <li><b class="t">Il pescato</b><span class="t tp">Scelto ogni mattina al pontile, dai pescatori della riva</span></li>
-        <li><b class="t">La pasta</b><span class="t tp">Tirata a mano ogni giorno, con uova di cascina</span></li>
-        <li><b class="t">La brace</b><span class="t tp">Legna di faggio, accesa da mezzogiorno a sera</span></li>
+        <li><b>Il pescato</b><span>Scelto ogni mattina al pontile, dai pescatori della riva</span></li>
+        <li><b>La pasta</b><span>Tirata a mano ogni giorno, con uova di cascina</span></li>
+        <li><b>La brace</b><span>Legna di faggio, accesa da mezzogiorno a sera</span></li>
       </ul>
     </div>
   </section>
@@ -420,13 +382,13 @@ p, li, small, dd { text-wrap: pretty; }
   <section class="piatti chiaro" id="piatti">
     <div class="wrap">
       <div class="testo">
-        <h2 class="h2 rv rv-w t">Quelli che non togliamo <em>mai dal menù.</em></h2>
-        <p class="t tp">Tutto il resto cambia con le stagioni e con il lago. Questi quattro no.</p>
+        <h2 class="h2 rv rv-w">Quelli che non togliamo <em>mai dal menù.</em></h2>
+        <p>Tutto il resto cambia con le stagioni e con il lago. Questi quattro no.</p>
         <ul class="lista">
-          <li class="on" data-i="0"><h3 class="t">Sarde di lago alla brace</h3><p class="t tp">Essiccate al sole, scottate sul fuoco, con polenta abbrustolita</p><span class="prezzo t">15 €</span></li>
-          <li data-i="1"><h3 class="t">Tagliatelle al persico</h3><p class="t tp">Pasta tirata a mano, filetti di persico, pomodorini e timo</p><span class="prezzo t">16 €</span></li>
-          <li data-i="2"><h3 class="t">Lavarello al forno</h3><p class="t tp">Intero, con patate novelle, limone e rosmarino</p><span class="prezzo t">18 €</span></li>
-          <li data-i="3"><h3 class="t">Spaghetti alle vongole</h3><p class="t tp">Vongole veraci, aglio dell'orto e prezzemolo</p><span class="prezzo t">17 €</span></li>
+          <li class="on" data-i="0"><h3>Sarde di lago alla brace</h3><p>Essiccate al sole, scottate sul fuoco, con polenta abbrustolita</p><span class="prezzo">15 €</span></li>
+          <li data-i="1"><h3>Tagliatelle al persico</h3><p>Pasta tirata a mano, filetti di persico, pomodorini e timo</p><span class="prezzo">16 €</span></li>
+          <li data-i="2"><h3>Lavarello al forno</h3><p>Intero, con patate novelle, limone e rosmarino</p><span class="prezzo">18 €</span></li>
+          <li data-i="3"><h3>Spaghetti alle vongole</h3><p>Vongole veraci, aglio dell'orto e prezzemolo</p><span class="prezzo">17 €</span></li>
         </ul>
       </div>
       <figure class="piatti-f rv">
@@ -438,17 +400,30 @@ p, li, small, dd { text-wrap: pretty; }
     </div>
   </section>
 
+  <section class="giorno" aria-label="La giornata dell'osteria">
+    <div class="giorno-cielo" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="ore">
+        <article class="ora on"><time datetime="05:30">05:30</time><h3>Le barche escono nella nebbia</h3><p>Le reti sono in acqua dalla sera prima. Si tirano su piano, quando il lago è ancora fermo.</p></article>
+        <article class="ora"><time datetime="09:00">09:00</time><h3>Si tira la sfoglia</h3><p>Il pesce arriva in cucina, il menù si scrive adesso. Intanto la pasta riposa sotto il canovaccio.</p></article>
+        <article class="ora"><time datetime="13:00">13:00</time><h3>Il primo calice in giardino</h3><p>La brace è accesa da un'ora. I tavoli sotto i tigli sono i primi a riempirsi.</p></article>
+        <article class="ora"><time datetime="20:30">20:30</time><h3>Restano le candele e il lago</h3><p>L'ultimo battello è partito. Chi rimane a dormire sull'isola cena senza guardare l'ora.</p></article>
+      </div>
+      <figure class="giorno-f"><img class="on" src="img/alba.webp" alt="Una barca nella nebbia del mattino" loading="lazy"><img src="img/pasta.webp" alt="La pasta fresca esce dalla macchina" loading="lazy"><img src="img/calice.webp" alt="Un calice di rosso su un tavolo in terrazza" loading="lazy"><img src="img/candela.webp" alt="Un tavolo apparecchiato a lume di candela" loading="lazy"></figure>
+    </div>
+  </section>
+
   <section class="giardino">
     <img src="img/giardino.webp" alt="Tavoli in giardino affacciati sul lago" loading="lazy" width="1800" height="900" data-px=".16">
-    <blockquote class="rv rv-w t">D'estate si cena sotto i tigli, <em>con l'acqua a due passi.</em></blockquote>
+    <blockquote class="rv rv-w">D'estate si cena sotto i tigli, <em>con l'acqua a due passi.</em></blockquote>
   </section>
 
   <section class="sala" id="sala">
     <div class="wrap">
       <div class="testo">
-        <h2 class="h2 rv rv-w t">Legno, camino <em>e vista lago.</em></h2>
-        <p class="t tp">Quaranta coperti, la cucina a vista e le finestre sul porticciolo. D'inverno si mangia vicino al fuoco, d'estate si apre il giardino.</p>
-        <p class="t tp">Per pranzi di lavoro, anniversari e cene di gruppo componiamo con voi un menù su misura.</p>
+        <h2 class="h2 rv rv-w">Legno, camino <em>e vista lago.</em></h2>
+        <p>Quaranta coperti, la cucina a vista e le finestre sul porticciolo. D'inverno si mangia vicino al fuoco, d'estate si apre il giardino.</p>
+        <p>Per pranzi di lavoro, anniversari e cene di gruppo componiamo con voi un menù su misura.</p>
       </div>
       <figure class="f rv-f"><img src="img/sala.webp" alt="La sala in legno con il bancone" loading="lazy" width="1800" height="2399"></figure>
       <figure class="f basso rv-f"><img src="img/cuoco.webp" alt="Il cuoco al passe sotto le lampade di rame" loading="lazy" width="1800" height="2771"></figure>
@@ -457,27 +432,27 @@ p, li, small, dd { text-wrap: pretty; }
 
   <section class="menu" id="menu">
     <div class="wrap">
-      <div class="menu-testa"><div><h2 class="h2 rv rv-w t">Scritto <em>questa mattina.</em></h2></div><p class="t tp">Cambia ogni giorno, secondo il pescato. Per intolleranze e piatti per i più piccoli chiedete pure in sala.</p></div>
+      <div class="menu-testa"><div><h2 class="h2 rv rv-w">Scritto <em>questa mattina.</em></h2></div><p>Cambia ogni giorno, secondo il pescato. Per intolleranze e piatti per i più piccoli chiedete pure in sala.</p></div>
       <div class="menu-grid">
-        <div class="portata"><h3 class="t">Per cominciare</h3>
-          <div class="voce"><div><b class="t">Sarde di lago in saòr</b><small class="t tp">Cipolla dolce, uvetta e polenta abbrustolita</small></div><i></i><span class="t">11 €</span></div>
-          <div class="voce"><div><b class="t">Tartare di trota</b><small class="t tp">Mela verde, aneto e pane di segale</small></div><i></i><span class="t">13 €</span></div>
-          <div class="voce"><div><b class="t">Salumi delle colline</b><small class="t tp">Con la giardiniera della casa</small></div><i></i><span class="t">12 €</span></div>
+        <div class="portata"><h3>Per cominciare</h3>
+          <div class="voce"><div><b>Sarde di lago in saòr</b><small>Cipolla dolce, uvetta e polenta abbrustolita</small></div><i></i><span>11 €</span></div>
+          <div class="voce"><div><b>Tartare di trota</b><small>Mela verde, aneto e pane di segale</small></div><i></i><span>13 €</span></div>
+          <div class="voce"><div><b>Salumi delle colline</b><small>Con la giardiniera della casa</small></div><i></i><span>12 €</span></div>
         </div>
-        <div class="portata"><h3 class="t">Primi</h3>
-          <div class="voce"><div><b class="t">Tagliatelle al persico</b><small class="t tp">Filetti di persico, pomodorini e timo</small></div><i></i><span class="t">16 €</span></div>
-          <div class="voce"><div><b class="t">Risotto al lavarello</b><small class="t tp">Limone e burro di malga</small></div><i></i><span class="t">17 €</span></div>
-          <div class="voce"><div><b class="t">Spaghetti alle vongole</b><small class="t tp">Aglio dell'orto e prezzemolo</small></div><i></i><span class="t">17 €</span></div>
+        <div class="portata"><h3>Primi</h3>
+          <div class="voce"><div><b>Tagliatelle al persico</b><small>Filetti di persico, pomodorini e timo</small></div><i></i><span>16 €</span></div>
+          <div class="voce"><div><b>Risotto al lavarello</b><small>Limone e burro di malga</small></div><i></i><span>17 €</span></div>
+          <div class="voce"><div><b>Spaghetti alle vongole</b><small>Aglio dell'orto e prezzemolo</small></div><i></i><span>17 €</span></div>
         </div>
-        <div class="portata"><h3 class="t">Dalla brace</h3>
-          <div class="voce"><div><b class="t">Sarde di lago alla brace</b><small class="t tp">Polenta e insalata dell'orto</small></div><i></i><span class="t">15 €</span></div>
-          <div class="voce"><div><b class="t">Lavarello al forno</b><small class="t tp">Patate novelle, limone e rosmarino</small></div><i></i><span class="t">18 €</span></div>
-          <div class="voce"><div><b class="t">Grigliata del lago</b><small class="t tp">Il pescato del giorno, per due persone</small></div><i></i><span class="t">38 €</span></div>
+        <div class="portata"><h3>Dalla brace</h3>
+          <div class="voce"><div><b>Sarde di lago alla brace</b><small>Polenta e insalata dell'orto</small></div><i></i><span>15 €</span></div>
+          <div class="voce"><div><b>Lavarello al forno</b><small>Patate novelle, limone e rosmarino</small></div><i></i><span>18 €</span></div>
+          <div class="voce"><div><b>Grigliata del lago</b><small>Il pescato del giorno, per due persone</small></div><i></i><span>38 €</span></div>
         </div>
-        <div class="portata"><h3 class="t">Per finire</h3>
-          <div class="voce"><div><b class="t">Torta di rose</b><small class="t tp">Con crema allo zabaione</small></div><i></i><span class="t">6 €</span></div>
-          <div class="voce"><div><b class="t">Semifreddo al torrone</b><small class="t tp">Caramello salato</small></div><i></i><span class="t">6 €</span></div>
-          <div class="voce"><div><b class="t">Gelato della latteria</b><small class="t tp">Fiordilatte o nocciola</small></div><i></i><span class="t">5 €</span></div>
+        <div class="portata"><h3>Per finire</h3>
+          <div class="voce"><div><b>Torta di rose</b><small>Con crema allo zabaione</small></div><i></i><span>6 €</span></div>
+          <div class="voce"><div><b>Semifreddo al torrone</b><small>Caramello salato</small></div><i></i><span>6 €</span></div>
+          <div class="voce"><div><b>Gelato della latteria</b><small>Fiordilatte o nocciola</small></div><i></i><span>5 €</span></div>
         </div>
       </div>
     </div>
@@ -486,29 +461,52 @@ p, li, small, dd { text-wrap: pretty; }
   <section class="dove" id="dove">
     <div class="wrap">
       <div class="testo">
-        <h2 class="h2 rv rv-w t">Sul porticciolo, <em>in fondo al lungolago.</em></h2>
-        <p class="t tp">Il parcheggio gratuito è a cento metri. Arrivate in battello? Scendete al pontile: siamo la prima porta sulla destra.</p>
+        <h2 class="h2 rv rv-w">Sul porticciolo, <em>in fondo al lungolago.</em></h2>
+        <p>Sull'isola si arriva in battello. Scendete al pontile e seguite il lungolago: ci trovate dopo cento passi, con i tavoli affacciati sull'acqua.</p>
         <ul class="orari">
-          <li><b class="t">Lunedì</b><span class="t">12:00 – 14:30 · 19:00 – 22:30</span></li>
-          <li class="chiuso"><b class="t">Martedì</b><span class="t">Riposo</span></li>
-          <li><b class="t">Mercoledì – Venerdì</b><span class="t">12:00 – 14:30 · 19:00 – 22:30</span></li>
-          <li><b class="t">Sabato e domenica</b><span class="t">12:00 – 15:00 · 19:00 – 23:00</span></li>
+          <li><b>Lunedì</b><span>12:00 – 14:30 · 19:00 – 22:30</span></li>
+          <li class="chiuso"><b>Martedì</b><span>Riposo</span></li>
+          <li><b>Mercoledì – Venerdì</b><span>12:00 – 14:30 · 19:00 – 22:30</span></li>
+          <li><b>Sabato e domenica</b><span>12:00 – 15:00 · 19:00 – 23:00</span></li>
         </ul>
         <a class="bt" href="#prenota">Prenota un tavolo<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
       </div>
-      <div class="mappa rv-f" aria-label="Mappa: l'osteria è sul porticciolo, in fondo al lungolago">
-        <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="500" height="400" fill="#dfe7e2"/>
-          <path class="acqua" d="M0 250C80 236 150 262 220 240c60-19 100-70 170-64 50 4 80 24 110 20V400H0z"/>
-          <path class="riva" d="M0 250C80 236 150 262 220 240c60-19 100-70 170-64 50 4 80 24 110 20"/>
-          <rect class="molo" x="262" y="214" width="12" height="70" rx="3" transform="rotate(-18 268 214)"/>
-          <rect class="molo" x="300" y="196" width="10" height="56" rx="3" transform="rotate(-8 305 196)"/>
-          <path class="strada" d="M0 214C90 200 160 222 222 200 284 178 330 134 400 140s80 20 100 18"/>
-          <path class="strada2" d="M120 0c10 80 4 140 20 206M330 0c-4 60-10 100-14 150M430 40c-30 30-60 60-66 100"/>
-          <text class="lbl" x="60" y="330">LAGO</text><text class="lbl" x="352" y="120">LUNGOLAGO</text>
-        </svg>
-        <span class="pin"><span class="t">Osteria del Porto</span><i></i></span>
-        <span class="park" aria-hidden="true">P</span>
+      <div class="mappa rv-f" role="img" aria-label="Mappa del porto: l'osteria è sul lungolago, a pochi passi dal pontile dei battelli">
+        <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="mAcqua" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b4c54"/><stop offset="1" stop-color="#0f3138"/></linearGradient></defs>
+<rect width="1200" height="900" fill="url(#mAcqua)"/>
+<path d="M-60.0 367.4L-49.6 372.9L-44.8 373.5L-40.5 371.1L13.9 400.2L133.1 451.8L204.8 465.1L283.6 489.5L285.6 492.1L288.8 493.5L330.0 500.5L381.9 504.3L382.9 512.3L387.8 516.0L411.1 514.0L414.4 512.8L416.9 509.5L417.2 503.8L424.0 503.4L440.7 492.1L442.7 487.0L440.1 480.7L462.6 462.7L485.9 445.4L541.3 412.8L581.3 384.2L589.8 368.5L589.9 320.8L594.8 285.3L596.1 248.6L599.3 246.6L601.1 242.9L605.2 214.4L604.5 211.0L602.2 208.4L606.0 195.0L614.7 183.3L627.9 171.8L651.0 158.8L691.6 116.3L698.1 101.2L730.7 59.2L744.5 44.1L758.9 34.7L772.6 30.3L781.0 21.9L793.9 -1.3L800.5 1.4L803.7 0.5L806.2 -1.8L811.6 -10.6L812.3 -13.9L810.7 -18.2L806.1 -21.6L818.6 -44.4L821.1 -60.0" fill="none" stroke="#a9d0cd" stroke-width="1" opacity="0.42"/>
+<path d="M-60.0 377.4L-53.6 381.0L-47.5 382.7L-40.3 381.5L10.3 408.5L129.6 460.1L202.7 473.9L278.0 497.2L282.7 500.8L287.3 502.4L329.4 509.5L373.6 512.7L377.7 520.3L386.0 524.8L412.0 522.9L419.5 520.1L425.4 512.5L447.1 498.4L451.1 491.5L451.2 483.3L468.1 469.8L490.9 452.9L546.5 420.2L586.7 391.5L593.9 381.1L598.5 370.9L598.8 321.6L603.6 287.3L604.9 253.8L608.6 248.8L610.0 244.2L614.2 214.8L611.8 205.7L614.0 199.3L621.4 189.5L633.1 179.2L656.8 165.7L698.1 122.5L700.8 118.8L706.0 105.7L737.6 65.0L750.4 51.0L762.6 43.0L773.2 40.3L777.6 37.9L788.5 27.0L797.8 10.2L806.8 9.0L813.8 3.0L820.8 -9.5L821.0 -17.1L817.7 -23.9L827.1 -41.5L830.2 -60.0" fill="none" stroke="#a9d0cd" stroke-width="1" opacity="0.38"/>
+<path d="M-60.0 391.1L-59.1 391.7L-51.1 394.3L-41.8 394.3L5.5 419.5L124.9 471.1L199.8 485.6L271.7 507.8L277.2 511.5L285.2 514.2L325.9 521.1L365.6 524.2L373.3 532.2L383.6 536.6L392.0 537.0L416.0 534.4L426.4 530.0L434.2 521.7L455.6 506.8L461.7 497.5L463.6 488.7L475.4 479.3L497.5 462.9L553.4 429.9L594.6 400.5L604.5 386.8L610.3 373.1L610.8 322.6L615.5 288.9L616.7 258.5L621.3 248.7L625.9 218.1L624.8 204.9L630.2 197.7L640.0 189.1L664.6 174.8L706.8 130.8L711.5 124.2L716.5 111.7L746.8 72.7L758.2 60.2L767.4 54.2L777.2 51.6L785.0 47.3L796.7 36.0L805.0 22.0L816.5 17.2L823.9 9.4L832.4 -6.4L833.3 -14.4L831.4 -23.9L839.1 -39.9L842.4 -60.0" fill="none" stroke="#a9d0cd" stroke-width="1" opacity="0.34"/>
+<path d="M-60.0 408.0L-53.9 410.1L-45.0 410.7L-1.0 434.1L118.6 485.8L127.9 488.6L196.0 501.1L264.2 522.2L278.2 529.0L323.2 536.9L357.4 539.6L368.0 547.7L380.4 552.3L389.2 553.2L414.8 550.8L423.5 549.0L431.7 545.5L439.0 540.4L445.4 533.6L467.0 518.1L474.7 507.4L478.4 497.4L485.1 492.0L506.4 476.3L562.7 443.0L605.1 412.6L611.1 406.1L618.6 394.3L623.5 384.6L626.0 376.0L626.8 323.9L631.3 291.1L632.6 263.3L637.7 248.2L641.8 220.4L641.9 208.8L649.3 202.2L675.0 186.9L718.3 141.9L725.7 131.5L730.6 119.7L759.0 83.0L768.7 72.5L773.9 69.1L787.0 64.8L794.9 59.9L808.9 46.3L815.8 35.5L829.1 27.6L837.4 17.9L844.8 5.8L847.8 -2.2L849.2 -10.5L848.5 -21.9L854.6 -36.1L858.6 -60.0" fill="none" stroke="#a9d0cd" stroke-width="1" opacity="0.29"/>
+<path d="M-60.0 429.0L-50.3 430.6L-9.0 452.4L110.8 504.2L124.3 508.3L191.2 520.6L255.3 540.4L272.9 548.3L319.8 556.6L349.2 559.1L364.2 568.1L382.8 572.8L395.7 572.8L423.3 569.7L441.4 563.0L481.2 532.1L489.2 522.2L497.3 507.9L517.4 493.0L574.3 459.3L618.3 427.6L627.0 418.3L636.2 403.7L642.0 392.2L645.7 379.7L646.8 366.8L646.8 325.6L651.2 293.9L652.4 268.4L657.5 251.1L662.1 218.0L688.0 202.1L732.8 155.7L740.5 145.9L748.1 129.7L781.7 87.8L795.7 82.8L807.2 75.6L824.2 59.2L830.0 51.0L837.3 46.6L846.7 38.4L854.3 28.6L862.7 14.6L867.1 3.1L869.2 -9.1L869.1 -18.1L874.0 -31.2L877.9 -54.3L880.6 -60.0" fill="none" stroke="#a9d0cd" stroke-width="1" opacity="0.25"/>
+<path d="M-60.0 455.5L-58.2 455.8L-19.4 476.2L100.6 528.2L119.6 533.9L185.0 545.9L245.0 564.4L265.9 573.3L315.4 582.2L340.0 584.5L354.0 592.0L362.5 595.1L380.2 598.7L398.3 598.7L428.5 595.2L445.8 589.7L454.0 585.7L468.9 575.4L476.2 568.3L493.0 556.5L499.7 550.4L511.0 536.4L516.9 525.8L531.8 514.7L589.4 480.5L635.4 447.2L647.7 434.0L659.1 416.0L666.1 402.0L671.2 384.5L672.8 366.3L672.7 327.8L676.9 297.4L678.2 273.9L681.5 263.7L686.2 234.3L705.0 221.9L751.6 173.6L762.4 159.9L771.0 142.7L796.2 110.6L807.1 106.2L823.3 96.1L838.0 82.5L848.3 70.4L865.6 56.3L876.3 42.5L886.1 26.1L892.2 9.9L895.2 -12.8L899.3 -25.0L903.0 -46.6L909.4 -60.0" fill="none" stroke="#a9d0cd" stroke-width="1" opacity="0.21"/>
+<path d="M-60.0 491.0L-32.3 505.6L88.0 557.6L113.9 565.4L177.4 577.0L232.3 594.0L257.4 604.2L310.1 613.8L330.0 615.8L353.0 625.7L377.0 630.6L401.5 630.5L434.9 626.5L446.9 623.4L469.5 613.7L480.0 607.2L522.4 572.9L530.6 563.8L541.7 547.2L549.5 541.4L607.9 506.5L656.4 471.3L665.2 462.8L680.1 443.4L690.4 425.4L699.8 402.5L704.3 378.1L704.6 330.4L708.6 301.8L710.0 279.7L715.7 253.9L734.7 237.7L782.5 186.8L789.3 177.1L798.7 159.1L815.7 137.3L832.4 128.7L852.7 112.8L870.3 94.3L888.8 78.4L903.4 59.6L914.8 40.3L923.1 18.3L927.1 -6.4L930.3 -17.3L933.9 -37.0L944.8 -60.0" fill="none" stroke="#a9d0cd" stroke-width="1" opacity="0.17"/>
+<path d="M-60.0 533.9L-47.6 540.4L73.1 592.5L89.8 598.6L107.0 602.7L168.3 614.0L217.3 629.1L231.8 635.7L247.2 640.8L303.7 651.2L319.9 653.2L341.8 662.0L357.3 666.0L373.3 668.4L389.3 669.2L405.4 668.3L442.6 663.7L458.2 659.7L473.4 654.1L487.9 647.0L501.7 638.4L537.6 610.5L549.4 599.7L560.1 587.7L570.5 573.2L629.9 537.5L681.5 499.9L693.0 488.7L703.3 476.5L712.4 463.3L723.9 443.3L730.8 428.6L736.2 413.2L740.0 397.4L742.2 381.3L742.6 333.6L747.8 285.9L750.5 275.0L812.4 210.2L821.4 197.6L831.4 179.0L840.0 167.9L852.6 160.9L866.5 151.2L879.2 140.0L897.3 121.4L916.4 104.5L926.5 92.7L939.1 74.2L948.8 57.1L959.7 28.3L970.6 -25.7L986.8 -60.0" fill="none" stroke="#a9d0cd" stroke-width="1" opacity="0.13"/>
+<path d="M-60.0 585.1L55.1 634.9L76.5 642.6L98.7 648.0L157.3 658.7L201.5 672.4L215.1 678.5L234.9 685.1L255.3 689.7L306.9 697.9L328.1 705.9L348.2 711.0L368.7 714.1L389.4 715.2L410.1 714.1L451.8 708.8L472.0 703.6L491.5 696.4L510.2 687.2L527.9 676.2L566.9 645.9L582.1 632.0L602.3 607.8L656.6 575.0L711.7 534.5L726.6 520.2L739.9 504.4L751.6 487.4L764.5 465.0L773.4 446.0L780.3 426.3L785.2 405.9L788.1 385.2L788.5 337.4L793.2 297.9L848.6 238.6L860.1 222.3L870.8 203.3L894.9 187.4L949.8 136.1L962.8 120.9L980.5 94.8L990.1 77.4L998.0 59.2L1004.1 40.3L1014.8 -11.6L1037.7 -60.0" fill="none" stroke="#a9d0cd" stroke-width="1" opacity="0.08"/>
+<path d="M-56.2 361.7L-46.4 366.7L-41.1 362.9L16.7 393.8L75.5 419.6L135.9 445.4L206.5 458.3L290.0 484.1L290.0 486.6L330.6 493.5L388.5 497.8L389.2 509.2L410.4 507.0L409.8 495.9L420.7 497.2L435.7 487.1L431.0 479.0L458.3 457.1L482.1 439.5L537.2 407.1L576.1 379.4L582.8 367.9L582.3 340.9L582.9 320.3L587.8 285.1L589.3 242.0L594.2 241.9L598.2 214.1L594.6 213.6L595.8 203.2L599.7 191.7L609.6 178.6L623.8 166.0L646.4 153.5L686.5 111.5L691.9 97.7L725.4 54.7L740.0 38.7L756.1 28.2L767.7 25.3L775.3 17.9L791.3 -11.1L800.3 -5.6L805.3 -13.7L796.9 -19.3L811.9 -46.7L814.0 -60.0L-60.0 -60.0L-60.0 353.7Z" fill="#dfe4d8" stroke="#f6f7f2" stroke-width="2.5"/>
+<path d="M253.9 464.6L292.8 477.9L325.0 485.2L348.6 488.0L370.6 488.7L388.5 488.4M523.8 406.9L550.4 387.1L571.6 368.5L572.6 361.4L572.8 327.0L577.6 292.2L585.7 227.5L587.7 213.0L592.3 194.5L597.5 183.2L608.4 170.9L625.8 156.7L647.4 143.7L670.4 118.9L682.0 97.5M714.9 54.6L731.1 37.4L755.1 16.7L773.3 -5.6L783.9 -20.4L796.0 -46.9L801.4 -60.0M-60.0 347.4L-3.2 377.6L57.7 407.0L77.1 415.3L105.2 427.3L125.3 435.1L182.6 446.4L253.9 464.6M388.5 488.4L405.4 484.2L418.3 479.4L439.2 465.3L481.2 436.7L523.8 406.9M706.6 63.9L714.9 54.6M682.0 97.5L706.6 63.9M712.7 -60.0L704.7 -54.5L622.9 -20.1L549.5 21.4L484.5 61.9M484.5 61.9L458.1 79.4M458.1 79.4L282.2 146.7L218.0 164.3L150.5 176.0L88.3 178.4L56.6 176.1L33.7 170.8L17.1 163.2L3.3 154.9L-45.9 119.1L-60.0 109.5" fill="none" stroke="#c3cabb" stroke-width="11.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M498.0 380.3L479.4 366.1M498.0 380.3L510.5 359.1L550.4 387.1M410.7 310.1L400.3 300.7L386.0 293.1L377.3 299.4L358.3 290.4L353.8 280.3L352.0 269.9L336.3 258.1L312.4 249.7L259.5 275.4L199.2 281.9L136.6 273.2L110.3 264.9L69.9 239.3L24.7 220.3L-50.9 201.5M498.0 380.3L494.4 386.2L491.5 391.6L485.8 396.9L480.0 399.6L465.2 391.6L458.4 387.0L442.6 374.9L436.9 363.1L426.5 343.5L417.0 322.7L410.7 310.1L414.9 305.9L432.4 279.9L444.6 265.9L468.1 244.8L482.6 238.3L486.9 236.0L491.0 231.1L503.0 216.2M420.5 390.7L416.6 353.8L422.2 347.6L417.0 322.7M510.5 359.1L520.1 340.0L531.5 316.6L572.8 327.0M531.5 316.6L500.2 306.1L507.9 271.6L547.3 282.8L561.0 287.3L575.3 291.6L577.6 292.2M439.2 465.3L425.7 445.4L421.7 437.9M625.8 156.7L619.7 146.5L604.2 132.6L581.7 119.4L598.9 102.2L612.6 88.8M398.0 417.5L400.4 407.5L413.2 395.7L420.5 390.7L442.6 374.9M507.9 271.6L511.8 252.7L482.6 238.3M523.8 406.9L494.4 386.2" fill="none" stroke="#c3cabb" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M524.8 223.1L543.8 195.8L587.7 213.0M547.3 282.8L557.4 254.0L579.0 258.1L575.3 291.6L547.3 282.8M670.4 118.9L659.5 109.2L638.5 131.7L635.0 129.1L598.9 102.2" fill="none" stroke="#c3cabb" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M783.9 -20.4L792.7 -15.7L803.1 -10.1M579.8 373.6L571.6 368.5M542.3 -60.0L539.0 -57.2L524.1 -33.1L519.8 -9.9" fill="none" stroke="#c3cabb" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-60.0 159.5L-26.7 178.1L-2.4 199.0L6.0 209.7L24.7 220.3M467.2 67.0L490.7 52.3L497.5 36.8M245.6 39.3L224.4 45.8M77.6 -5.8L49.4 -14.1L-17.6 -51.3L-31.7 -60.0" fill="none" stroke="#c3cabb" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M484.5 61.9L479.0 101.3L475.6 110.4L479.2 132.8L479.8 161.5L477.8 179.8L503.0 216.2L524.8 223.1M421.7 437.9L398.0 417.5M497.5 36.8L513.2 15.9L519.8 -9.9L442.9 -6.4L245.6 39.3M224.4 45.8L223.6 40.3L233.9 27.7L235.3 12.9L186.7 22.9L123.9 -4.8L77.6 -5.8M458.1 79.4L467.2 67.0" fill="none" stroke="#c3cabb" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M253.9 464.6L292.8 477.9L325.0 485.2L348.6 488.0L370.6 488.7L388.5 488.4M523.8 406.9L550.4 387.1L571.6 368.5L572.6 361.4L572.8 327.0L577.6 292.2L585.7 227.5L587.7 213.0L592.3 194.5L597.5 183.2L608.4 170.9L625.8 156.7L647.4 143.7L670.4 118.9L682.0 97.5M714.9 54.6L731.1 37.4L755.1 16.7L773.3 -5.6L783.9 -20.4L796.0 -46.9L801.4 -60.0M-60.0 347.4L-3.2 377.6L57.7 407.0L77.1 415.3L105.2 427.3L125.3 435.1L182.6 446.4L253.9 464.6M388.5 488.4L405.4 484.2L418.3 479.4L439.2 465.3L481.2 436.7L523.8 406.9M706.6 63.9L714.9 54.6M682.0 97.5L706.6 63.9M712.7 -60.0L704.7 -54.5L622.9 -20.1L549.5 21.4L484.5 61.9M484.5 61.9L458.1 79.4M458.1 79.4L282.2 146.7L218.0 164.3L150.5 176.0L88.3 178.4L56.6 176.1L33.7 170.8L17.1 163.2L3.3 154.9L-45.9 119.1L-60.0 109.5" fill="none" stroke="#fbfcf8" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M498.0 380.3L479.4 366.1M498.0 380.3L510.5 359.1L550.4 387.1M410.7 310.1L400.3 300.7L386.0 293.1L377.3 299.4L358.3 290.4L353.8 280.3L352.0 269.9L336.3 258.1L312.4 249.7L259.5 275.4L199.2 281.9L136.6 273.2L110.3 264.9L69.9 239.3L24.7 220.3L-50.9 201.5M498.0 380.3L494.4 386.2L491.5 391.6L485.8 396.9L480.0 399.6L465.2 391.6L458.4 387.0L442.6 374.9L436.9 363.1L426.5 343.5L417.0 322.7L410.7 310.1L414.9 305.9L432.4 279.9L444.6 265.9L468.1 244.8L482.6 238.3L486.9 236.0L491.0 231.1L503.0 216.2M420.5 390.7L416.6 353.8L422.2 347.6L417.0 322.7M510.5 359.1L520.1 340.0L531.5 316.6L572.8 327.0M531.5 316.6L500.2 306.1L507.9 271.6L547.3 282.8L561.0 287.3L575.3 291.6L577.6 292.2M439.2 465.3L425.7 445.4L421.7 437.9M625.8 156.7L619.7 146.5L604.2 132.6L581.7 119.4L598.9 102.2L612.6 88.8M398.0 417.5L400.4 407.5L413.2 395.7L420.5 390.7L442.6 374.9M507.9 271.6L511.8 252.7L482.6 238.3M523.8 406.9L494.4 386.2" fill="none" stroke="#fbfcf8" stroke-width="7.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M524.8 223.1L543.8 195.8L587.7 213.0M547.3 282.8L557.4 254.0L579.0 258.1L575.3 291.6L547.3 282.8M670.4 118.9L659.5 109.2L638.5 131.7L635.0 129.1L598.9 102.2" fill="none" stroke="#fbfcf8" stroke-width="7.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M783.9 -20.4L792.7 -15.7L803.1 -10.1M579.8 373.6L571.6 368.5M542.3 -60.0L539.0 -57.2L524.1 -33.1L519.8 -9.9" fill="none" stroke="#fbfcf8" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-60.0 159.5L-26.7 178.1L-2.4 199.0L6.0 209.7L24.7 220.3M467.2 67.0L490.7 52.3L497.5 36.8M245.6 39.3L224.4 45.8M77.6 -5.8L49.4 -14.1L-17.6 -51.3L-31.7 -60.0" fill="none" stroke="#fbfcf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
+<path d="M484.5 61.9L479.0 101.3L475.6 110.4L479.2 132.8L479.8 161.5L477.8 179.8L503.0 216.2L524.8 223.1M421.7 437.9L398.0 417.5M497.5 36.8L513.2 15.9L519.8 -9.9L442.9 -6.4L245.6 39.3M224.4 45.8L223.6 40.3L233.9 27.7L235.3 12.9L186.7 22.9L123.9 -4.8L77.6 -5.8M458.1 79.4L467.2 67.0" fill="none" stroke="#fbfcf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
+<path d="M200.2 301.4L198.8 323.3L220.1 324.6L221.4 302.7ZM12.6 353.0L7.2 365.1L32.6 376.4L31.2 379.4L43.8 385.0L45.2 382.0L64.7 390.7L70.1 378.8L50.7 370.2L52.0 367.2L31.1 357.9L29.8 360.6ZM109.9 389.4L101.2 411.5L133.7 424.1L142.4 402.0ZM21.7 306.3L17.2 314.5L24.6 319.2L15.6 339.2L43.6 350.9L54.4 327.2L40.8 320.4L42.8 316.3ZM-45.2 313.7L-56.3 335.4L-26.9 350.4L-15.8 328.7ZM143.0 305.8L139.1 340.8L159.4 343.2L163.3 308.2ZM94.0 361.0L83.8 388.9L102.5 395.6L106.6 384.4L140.6 396.7L146.7 380.0ZM800.4 -98.8L786.8 -79.4L779.7 -60.4L776.2 -40.0L781.2 -39.5L784.9 -58.7L791.7 -76.3L802.8 -92.3L803.8 -91.6L794.6 -69.7L783.6 -48.0L787.1 -46.3L799.0 -67.5L810.9 -93.8L807.5 -96.1L817.3 -107.4L813.9 -111.2ZM377.4 257.2L363.5 284.3L367.4 286.2L365.6 289.7L381.9 297.9L385.8 290.3L416.8 307.7L426.5 284.4ZM180.0 124.7L217.3 114.4L212.1 95.6L174.8 105.8ZM231.2 143.8L255.1 137.5L250.2 119.0L226.3 125.3ZM310.2 210.2L324.3 230.5L342.1 218.4L328.0 198.0ZM224.4 230.7L247.5 223.2L244.1 213.0L221.1 220.6ZM321.6 435.9L326.1 462.1L349.7 457.8L345.5 436.5ZM203.9 40.0L209.6 52.9L221.4 47.8L215.6 34.8ZM187.4 155.0L211.0 150.6L208.5 137.6L184.9 142.1ZM338.2 191.1L352.4 209.4L369.5 196.3L355.3 178.0ZM275.0 190.2L265.1 193.9L270.5 208.1L290.3 200.6L281.0 176.2L271.1 179.9ZM189.5 252.3L192.2 270.9L210.0 268.3L207.3 249.7ZM239.9 433.3L264.9 440.5L271.1 419.4L246.1 412.1ZM175.4 399.4L196.6 400.2L196.3 409.9L212.5 410.5L213.4 385.7L182.3 384.6L182.2 388.9L175.8 388.7ZM548.7 201.5L540.9 222.1L578.1 235.1L585.0 215.9ZM449.6 420.2L466.8 438.6L473.2 433.4L452.5 407.6L444.5 414.2ZM616.7 88.5L625.9 97.7L639.3 85.9L658.5 67.9L684.5 44.4L689.7 47.7L698.9 39.0L689.6 29.6L657.8 45.4L647.2 54.4ZM399.9 479.4L424.3 473.0L422.4 449.6L419.0 437.6L407.9 427.9L396.7 431.8ZM124.2 285.9L46.9 270.1L43.4 287.4L37.6 285.4L35.1 292.4L55.8 302.7L59.7 303.4L59.4 305.3L96.0 313.2L95.2 319.2L127.9 326.0L130.8 300.5L123.4 296.4L123.9 293.3L125.2 293.6L125.6 288.1L124.2 288.1ZM336.1 279.1L322.9 267.8L324.4 264.5L315.3 257.7L298.3 265.4L364.0 320.1L355.3 329.2L363.5 335.7L331.4 373.0L351.6 389.3L381.9 353.4L386.9 357.5L384.5 360.4L392.5 367.3L385.3 375.6L400.6 397.0L405.7 392.6L409.5 388.4L414.5 380.6L417.7 372.6L410.3 368.1L416.6 355.0L404.3 343.5L408.8 338.1L396.2 323.4L389.6 329.7L377.2 318.2L385.2 310.4L388.7 313.5L394.6 303.7L385.3 299.0L379.1 306.2L373.3 303.4L368.8 307.9L341.7 283.2L345.5 278.6L340.8 274.5ZM505.0 385.9L522.4 396.9L536.4 382.8L514.0 366.1ZM535.6 316.8L561.0 322.5L563.7 310.1L540.7 302.1ZM563.7 203.2L573.6 207.9L589.4 185.2L578.3 179.1ZM540.7 302.1L563.7 310.1L568.3 294.1L546.0 286.6ZM515.2 361.1L550.9 385.7L554.1 379.3L542.2 371.6L545.0 367.3L557.2 374.3L562.5 364.2L552.8 358.9L532.7 349.8L522.9 344.2ZM502.2 329.1L497.9 336.2L493.0 333.2L486.0 344.9L471.7 336.4L466.8 344.5L479.7 352.1L474.4 361.0L500.8 377.8L514.0 352.3L512.2 350.8L516.2 344.1L514.7 343.2L517.7 338.2ZM532.7 349.8L552.8 358.9L558.4 341.4L539.8 334.6ZM713.3 -20.6L731.0 -0.4L741.6 -9.7L722.9 -30.0ZM711.4 -42.5L673.8 -13.8L688.0 -2.5L707.9 -22.2L721.2 -33.1ZM485.3 405.7L496.9 419.7L506.8 411.6L495.0 397.8ZM546.0 286.6L528.4 280.7L527.1 286.2L520.6 283.2L517.2 292.2L540.7 302.1ZM535.6 316.8L540.7 302.1L510.3 289.5L504.7 306.5ZM466.8 344.5L482.1 318.7L470.8 312.0L463.9 323.1L451.6 316.1L443.5 328.6L457.0 339.5L466.1 344.5ZM419.4 491.6L423.6 497.7L436.2 489.0L432.0 482.9ZM441.8 136.4L466.5 118.4L458.8 107.9L434.1 125.9ZM570.1 90.4L590.3 112.0L613.4 90.6L602.2 78.6L605.3 75.7L596.3 66.1ZM480.2 138.3L478.1 126.9L446.2 148.7L444.6 146.5L432.6 155.6L445.4 172.2L455.8 164.2L464.7 175.7L481.0 163.3L468.6 147.1ZM538.2 99.3L550.5 88.5L548.0 85.7L555.0 79.6L546.6 70.2L527.3 87.1ZM583.1 55.7L605.8 32.7L592.5 19.8L569.8 42.8ZM687.4 15.2L682.7 20.8L687.0 24.3L691.7 18.7ZM418.2 311.1L425.6 316.7L445.1 293.0L437.6 287.3ZM423.5 362.5L424.5 382.1L440.8 374.5L432.1 358.7ZM404.9 419.0L411.2 424.0L425.8 408.1L421.6 401.3L412.2 406.5ZM421.6 401.3L425.8 408.1L438.0 419.7L452.5 407.6L456.9 403.4L462.3 395.9L453.7 391.9L443.6 382.9ZM462.3 395.9L456.9 403.4L470.4 415.3L481.2 404.6ZM449.6 420.2L436.3 429.9L453.2 449.8L466.8 438.6ZM470.0 248.8L453.2 266.4L464.2 276.8L471.4 269.3L469.2 267.1L478.8 257.1ZM447.0 100.1L452.5 108.4L476.2 92.8L470.7 84.6ZM524.4 114.7L504.1 128.4L508.0 134.0L502.9 137.4L511.6 150.2L528.8 138.5L526.5 135.2L534.7 129.7ZM508.0 134.0L501.5 124.9L484.7 135.2L486.5 148.0ZM51.2 355.5L65.0 361.2L69.2 351.3L55.4 345.5ZM200.6 323.4L199.1 346.8L223.5 348.3L224.9 324.9ZM149.0 295.0L147.8 306.4L171.0 308.9L172.3 297.5ZM748.3 -72.7L732.5 -51.0L751.8 -37.1L767.6 -58.7ZM607.8 65.5L618.2 76.2L653.4 42.6L638.0 26.7L619.6 44.2L624.6 49.5ZM655.7 86.1L645.2 97.7L653.8 105.4L655.4 104.5L657.4 106.1L658.1 105.3L661.1 107.9L669.3 99.4ZM643.0 96.8L624.2 116.4L637.2 131.7L660.6 110.6L655.5 105.5L654.2 106.5ZM556.2 229.9L552.8 237.6L555.1 238.7L553.2 243.0L561.7 245.8L559.2 254.8L580.2 259.5L582.7 239.6ZM535.7 162.1L529.5 171.9L540.0 178.5L546.2 168.7ZM540.0 178.5L546.7 183.2L549.0 179.6L557.4 178.4L567.6 165.2L556.0 157.0ZM569.3 141.4L607.9 167.2L621.7 150.2L605.9 135.7L583.8 122.8ZM583.5 177.5L590.1 168.9L599.7 174.6L605.8 166.4L597.8 161.0L589.5 163.5L581.5 159.5L572.6 171.1ZM576.2 156.9L571.4 153.3L576.8 146.4L569.3 141.4L556.9 155.6L569.8 165.4ZM512.4 273.5L538.2 280.9L544.1 262.3L545.5 250.9L533.3 249.6L532.3 254.2L518.4 251.3ZM485.3 247.2L479.8 264.4L507.1 272.9L512.5 255.7ZM478.6 268.2L474.8 279.4L493.3 285.7L497.2 274.5ZM482.1 318.7L494.7 325.6L500.6 316.2L488.8 309.5L490.7 306.0L473.1 298.2L466.7 309.5Z" fill="#0b1e22" opacity=".16"/>
+<path d="M198.0 298.8L196.6 320.7L217.9 322.0L219.2 300.1ZM10.4 350.4L5.0 362.5L30.4 373.8L29.0 376.8L41.6 382.4L43.0 379.4L62.5 388.1L67.9 376.2L48.5 367.6L49.8 364.6L28.9 355.3L27.6 358.0ZM107.7 386.8L99.0 408.9L131.5 421.5L140.2 399.4ZM19.5 303.7L15.0 311.9L22.4 316.6L13.4 336.6L41.4 348.3L52.2 324.6L38.6 317.8L40.6 313.7ZM-47.4 311.1L-58.5 332.8L-29.1 347.8L-18.0 326.1ZM140.8 303.2L136.9 338.2L157.2 340.6L161.1 305.6ZM91.8 358.4L81.6 386.3L100.3 393.0L104.4 381.8L138.4 394.1L144.5 377.4ZM798.2 -101.4L784.6 -82.0L777.5 -63.0L774.0 -42.6L779.0 -42.1L782.7 -61.3L789.5 -78.9L800.6 -94.9L801.6 -94.2L792.4 -72.3L781.4 -50.6L784.9 -48.9L796.8 -70.1L808.7 -96.4L805.3 -98.7L815.1 -110.0L811.7 -113.8ZM375.2 254.6L361.3 281.7L365.2 283.6L363.4 287.1L379.7 295.3L383.6 287.7L414.6 305.1L424.3 281.8ZM177.8 122.1L215.1 111.8L209.9 93.0L172.6 103.2ZM229.0 141.2L252.9 134.9L248.0 116.4L224.1 122.7ZM308.0 207.6L322.1 227.9L339.9 215.8L325.8 195.4ZM222.2 228.1L245.3 220.6L241.9 210.4L218.9 218.0ZM319.4 433.3L323.9 459.5L347.5 455.2L343.3 433.9ZM201.7 37.4L207.4 50.3L219.2 45.2L213.4 32.2ZM185.2 152.4L208.8 148.0L206.3 135.0L182.7 139.5ZM336.0 188.5L350.2 206.8L367.3 193.7L353.1 175.4ZM272.8 187.6L262.9 191.3L268.3 205.5L288.1 198.0L278.8 173.6L268.9 177.3ZM187.3 249.7L190.0 268.3L207.8 265.7L205.1 247.1ZM237.7 430.7L262.7 437.9L268.9 416.8L243.9 409.5ZM173.2 396.8L194.4 397.6L194.1 407.3L210.3 407.9L211.2 383.1L180.1 382.0L180.0 386.3L173.6 386.1ZM546.5 198.9L538.7 219.5L575.9 232.5L582.8 213.3ZM447.4 417.6L464.6 436.0L471.0 430.8L450.3 405.0L442.3 411.6ZM614.5 85.9L623.7 95.1L637.1 83.3L656.3 65.3L682.3 41.8L687.5 45.1L696.7 36.4L687.4 27.0L655.6 42.8L645.0 51.8ZM397.7 476.8L422.1 470.4L420.2 447.0L416.8 435.0L405.7 425.3L394.5 429.2ZM122.0 283.3L44.7 267.5L41.2 284.8L35.4 282.8L32.9 289.8L53.6 300.1L57.5 300.8L57.2 302.7L93.8 310.6L93.0 316.6L125.7 323.4L128.6 297.9L121.2 293.8L121.7 290.7L123.0 291.0L123.4 285.5L122.0 285.5ZM333.9 276.5L320.7 265.2L322.2 261.9L313.1 255.1L296.1 262.8L361.8 317.5L353.1 326.6L361.3 333.1L329.2 370.4L349.4 386.7L379.7 350.8L384.7 354.9L382.3 357.8L390.3 364.7L383.1 373.0L398.4 394.4L403.5 390.0L407.3 385.8L412.3 378.0L415.5 370.0L408.1 365.5L414.4 352.4L402.1 340.9L406.6 335.5L394.0 320.8L387.4 327.1L375.0 315.6L383.0 307.8L386.5 310.9L392.4 301.1L383.1 296.4L376.9 303.6L371.1 300.8L366.6 305.3L339.5 280.6L343.3 276.0L338.6 271.9ZM502.8 383.3L520.2 394.3L534.2 380.2L511.8 363.5ZM533.4 314.2L558.8 319.9L561.5 307.5L538.5 299.5ZM561.5 200.6L571.4 205.3L587.2 182.6L576.1 176.5ZM538.5 299.5L561.5 307.5L566.1 291.5L543.8 284.0ZM513.0 358.5L548.7 383.1L551.9 376.7L540.0 369.0L542.8 364.7L555.0 371.7L560.3 361.6L550.6 356.3L530.5 347.2L520.7 341.6ZM500.0 326.5L495.7 333.6L490.8 330.6L483.8 342.3L469.5 333.8L464.6 341.9L477.5 349.5L472.2 358.4L498.6 375.2L511.8 349.7L510.0 348.2L514.0 341.5L512.5 340.6L515.5 335.6ZM530.5 347.2L550.6 356.3L556.2 338.8L537.6 332.0ZM711.1 -23.2L728.8 -3.0L739.4 -12.3L720.7 -32.6ZM709.2 -45.1L671.6 -16.4L685.8 -5.1L705.7 -24.8L719.0 -35.7ZM483.1 403.1L494.7 417.1L504.6 409.0L492.8 395.2ZM543.8 284.0L526.2 278.1L524.9 283.6L518.4 280.6L515.0 289.6L538.5 299.5ZM533.4 314.2L538.5 299.5L508.1 286.9L502.5 303.9ZM464.6 341.9L479.9 316.1L468.6 309.4L461.7 320.5L449.4 313.5L441.3 326.0L454.8 336.9L463.9 341.9ZM417.2 489.0L421.4 495.1L434.0 486.4L429.8 480.3ZM439.6 133.8L464.3 115.8L456.6 105.3L431.9 123.3ZM567.9 87.8L588.1 109.4L611.2 88.0L600.0 76.0L603.1 73.1L594.1 63.5ZM478.0 135.7L475.9 124.3L444.0 146.1L442.4 143.9L430.4 153.0L443.2 169.6L453.6 161.6L462.5 173.1L478.8 160.7L466.4 144.5ZM536.0 96.7L548.3 85.9L545.8 83.1L552.8 77.0L544.4 67.6L525.1 84.5ZM580.9 53.1L603.6 30.1L590.3 17.2L567.6 40.2ZM685.2 12.6L680.5 18.2L684.8 21.7L689.5 16.1ZM416.0 308.5L423.4 314.1L442.9 290.4L435.4 284.7ZM421.3 359.9L422.3 379.5L438.6 371.9L429.9 356.1ZM402.7 416.4L409.0 421.4L423.6 405.5L419.4 398.7L410.0 403.9ZM419.4 398.7L423.6 405.5L435.8 417.1L450.3 405.0L454.7 400.8L460.1 393.3L451.5 389.3L441.4 380.3ZM460.1 393.3L454.7 400.8L468.2 412.7L479.0 402.0ZM447.4 417.6L434.1 427.3L451.0 447.2L464.6 436.0ZM467.8 246.2L451.0 263.8L462.0 274.2L469.2 266.7L467.0 264.5L476.6 254.5ZM444.8 97.5L450.3 105.8L474.0 90.2L468.5 82.0ZM522.2 112.1L501.9 125.8L505.8 131.4L500.7 134.8L509.4 147.6L526.6 135.9L524.3 132.6L532.5 127.1ZM505.8 131.4L499.3 122.3L482.5 132.6L484.3 145.4ZM49.0 352.9L62.8 358.6L67.0 348.7L53.2 342.9ZM198.4 320.8L196.9 344.2L221.3 345.7L222.7 322.3ZM146.8 292.4L145.6 303.8L168.8 306.3L170.1 294.9ZM746.1 -75.3L730.3 -53.6L749.6 -39.7L765.4 -61.3ZM605.6 62.9L616.0 73.6L651.2 40.0L635.8 24.1L617.4 41.6L622.4 46.9ZM653.5 83.5L643.0 95.1L651.6 102.8L653.2 101.9L655.2 103.5L655.9 102.7L658.9 105.3L667.1 96.8ZM640.8 94.2L622.0 113.8L635.0 129.1L658.4 108.0L653.3 102.9L652.0 103.9ZM554.0 227.3L550.6 235.0L552.9 236.1L551.0 240.4L559.5 243.2L557.0 252.2L578.0 256.9L580.5 237.0ZM533.5 159.5L527.3 169.3L537.8 175.9L544.0 166.1ZM537.8 175.9L544.5 180.6L546.8 177.0L555.2 175.8L565.4 162.6L553.8 154.4ZM567.1 138.8L605.7 164.6L619.5 147.6L603.7 133.1L581.6 120.2ZM581.3 174.9L587.9 166.3L597.5 172.0L603.6 163.8L595.6 158.4L587.3 160.9L579.3 156.9L570.4 168.5ZM574.0 154.3L569.2 150.7L574.6 143.8L567.1 138.8L554.7 153.0L567.6 162.8ZM510.2 270.9L536.0 278.3L541.9 259.7L543.3 248.3L531.1 247.0L530.1 251.6L516.2 248.7ZM483.1 244.6L477.6 261.8L504.9 270.3L510.3 253.1ZM476.4 265.6L472.6 276.8L491.1 283.1L495.0 271.9ZM479.9 316.1L492.5 323.0L498.4 313.6L486.6 306.9L488.5 303.4L470.9 295.6L464.5 306.9Z" fill="#c98a66" stroke="#a9694a" stroke-width=".8"/>
+<path d="M1461.9 1232.4L1451.3 1226.9L1455.7 1218.6L1461.3 1221.4L1468.4 1224.8L1461.9 1232.4L1475.8 1238.1" fill="none" stroke="#e8dcc0" stroke-width="5" stroke-linecap="round"/>
+<path d="M586.6 379.1L579.8 373.6" fill="none" stroke="#e8dcc0" stroke-width="5" stroke-linecap="round"/>
+<path d="M442.3 496.3L435.7 487.1" fill="none" stroke="#e8dcc0" stroke-width="5" stroke-linecap="round"/>
+<path d="M901.7 -359.2L918.8 -360.9" fill="none" stroke="#e8dcc0" stroke-width="5" stroke-linecap="round"/>
+<path d="M-76.2 342.6L-81.7 352.6" fill="none" stroke="#e8dcc0" stroke-width="5" stroke-linecap="round"/>
+<path id="rotta" d="M1230 860C1040 800 900 700 800 600S640 520 452 503" fill="none" stroke="#f0c274" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/><g class="battello"><path d="M-17 0C-12-7 8-7 19 0 8 7-12 7-17 0Z" fill="#f6f7f2"/><path d="M-9-3H5V3H-9Z" fill="#12333a"/></g><text class="m-lago" x="700" y="770">Lago d'Iseo</text><text class="m-molo" x="466" y="556">Pontile dei battelli</text></svg>
+        <span class="pin"><span>Osteria del Porto</span><i></i></span>
+        <small class="m-dati">© OpenStreetMap</small>
       </div>
     </div>
   </section>
@@ -517,14 +515,14 @@ p, li, small, dd { text-wrap: pretty; }
     <div class="prenota-foto"><img src="img/lago.webp" alt="" loading="lazy" width="1800" height="1200"></div>
     <div class="wrap">
       <div class="testo">
-        <h2 class="h2 rv rv-w t">Un tavolo per stasera, <em>o per sabato.</em></h2>
-        <p class="t tp">Scegliete giorno, ora e quanti siete: vi confermiamo con un messaggio entro un'ora. Per gruppi oltre le dieci persone, lasciateci due righe nelle note.</p>
+        <h2 class="h2 rv rv-w">Un tavolo per stasera, <em>o per sabato.</em></h2>
+        <p>Scegliete giorno, ora e quanti siete: vi confermiamo con un messaggio entro un'ora. Per gruppi oltre le dieci persone, lasciateci due righe nelle note.</p>
       </div>
       <form class="modulo" novalidate>
-        <label class="t">Giorno<input type="date" name="giorno"></label>
-        <label class="t">Ora<select name="ora"><option>12:30</option><option>13:00</option><option>13:30</option><option selected>20:00</option><option>20:30</option><option>21:00</option></select></label>
-        <label class="t">Persone<select name="persone"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
-        <label class="t">Nome<input type="text" name="nome" placeholder="A nome di" autocomplete="off"></label>
+        <label>Giorno<input type="date" name="giorno"></label>
+        <label>Ora<select name="ora"><option>12:30</option><option>13:00</option><option>13:30</option><option selected>20:00</option><option>20:30</option><option>21:00</option></select></label>
+        <label>Persone<select name="persone"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+        <label>Nome<input type="text" name="nome" placeholder="A nome di" autocomplete="off"></label>
         <label class="t tutta">Note<input type="text" name="note" placeholder="In giardino, seggiolone, allergie" autocomplete="off"></label>
         <button class="bt tutta" type="submit">Prenota il tavolo<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
         <p class="nota" role="status"></p>
@@ -535,18 +533,12 @@ p, li, small, dd { text-wrap: pretty; }
 
 <footer class="piede">
   <div class="wrap">
-    <div class="marchio"><svg class="emblema" aria-hidden="true"><use href="#emblema"/></svg><span><b class="t">Osteria <i>del Porto</i></b><small class="t">Cucina di lago</small></span></div>
-    <div><h4 class="t">Orari</h4><p class="t">Pranzo 12:00 – 14:30</p><p class="t">Cena 19:00 – 22:30</p><p class="t">Riposo il martedì</p></div>
-    <div><h4 class="t">Dove</h4><p class="t">Sul porticciolo, in fondo al lungolago</p><p class="t">Parcheggio gratuito a cento metri</p></div>
-    <p class="demo t">Sito dimostrativo realizzato da Kalibro Digital Studio. L'osteria, i piatti e i prezzi sono inventati.</p>
+    <div class="marchio"><svg class="emblema" aria-hidden="true"><use href="#emblema"/></svg><span><b>Osteria <i>del Porto</i></b><small>Cucina di lago</small></span></div>
+    <div><h4>Orari</h4><p>Pranzo 12:00 – 14:30</p><p>Cena 19:00 – 22:30</p><p>Riposo il martedì</p></div>
+    <div><h4>Dove</h4><p>Sul porticciolo, in fondo al lungolago</p><p>A cento passi dal pontile dei battelli</p></div>
+    <p class="demo">Sito dimostrativo realizzato da Kalibro Digital Studio. L'osteria, i piatti e i prezzi sono inventati.</p>
   </div>
 </footer>
-
-<div class="specimen" aria-hidden="true">
-  <span class="aa">A<em>a</em></span>
-  <span class="nomi"><b>Fraunces</b>titoli<br><b>Manrope</b>testi</span>
-  <span class="tinte"><i style="background:#0b1e22"></i><i style="background:#12333a"></i><i style="background:#d4a24c"></i><i style="background:#96462a"></i><i style="background:#eef0eb"></i></span>
-</div>
 
 <script>
 (() => {
@@ -563,10 +555,9 @@ p, li, small, dd { text-wrap: pretty; }
 
   // profondità: le foto grandi scorrono un po' più piano della pagina
   const px = [...document.querySelectorAll('[data-px]')];
-  const still = () => root.dataset.fase && root.dataset.fase !== '4';
   const paint = () => {
     px.forEach((el) => {
-      if (reduce || still()) { el.style.translate = ''; return; }
+      if (reduce) { el.style.translate = ''; return; }
       const box = el.parentElement.getBoundingClientRect();
       if (box.bottom < 0 || box.top > innerHeight) return;
       const over = Math.max(0, (el.offsetHeight - box.height) / 2 - 2);
@@ -575,7 +566,7 @@ p, li, small, dd { text-wrap: pretty; }
     });
     // i pannelli del menù si aprono dall'alto come le pieghe di un foglio, legati allo scorrimento
     pannelli.forEach((el, i) => {
-      if (reduce || still()) { el.style.transform = ''; el.style.opacity = ''; el.style.removeProperty('--f'); return; }
+      if (reduce) { el.style.transform = ''; el.style.opacity = ''; el.style.removeProperty('--f'); return; }
       const top = el.getBoundingClientRect().top + (i % 2) * 50;
       const k = Math.max(0, Math.min(1, (innerHeight * 0.96 - top) / (innerHeight * 0.4)));
       const e = 1 - Math.pow(1 - k, 3);
@@ -597,7 +588,7 @@ p, li, small, dd { text-wrap: pretty; }
     cur = i; foto[i].classList.add('on'); righe.forEach((r, k) => r.classList.toggle('on', k === i));
   };
   righe.forEach((r, i) => r.addEventListener('pointerenter', () => { hold = performance.now() + 6000; pick(i); }));
-  setInterval(() => { if (performance.now() > hold && !still() && !reduce) pick((cur + 1) % righe.length); }, 3400);
+  setInterval(() => { if (performance.now() > hold && !reduce) pick((cur + 1) % righe.length); }, 3400);
 
 
   // titoli parola per parola: ogni parola sale dalla sua maschera
@@ -620,7 +611,7 @@ p, li, small, dd { text-wrap: pretty; }
   const giro = (now) => {
     const dt = Math.min(64, now - lastT); lastT = now;
     const dy = scrollY - lastY; lastY = scrollY; vel += (Math.abs(dy) * 0.6 - vel) * 0.1;
-    if (!reduce && !still()) {
+    if (!reduce) {
       fx -= (0.045 + vel * 0.012) * dt; const half = fascia.scrollWidth / 2; if (-fx >= half) fx += half;
       fascia.style.transform = `translate3d(${fx.toFixed(1)}px, 0, 0)`;
     } else fascia.style.transform = '';
@@ -635,94 +626,213 @@ p, li, small, dd { text-wrap: pretty; }
   });
 
 
-  // la luce dell'acqua: un solo shader WebGL2, risoluzione ridotta, si ferma fuori schermo e a scheda nascosta
+
+  // la frase sott'acqua, divisa in parole
+  document.querySelectorAll('.sott-frase').forEach((el) => {
+    const walk = (n, oro) => [...n.childNodes].forEach((c) => {
+      if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach((w) => { if (!w.trim()) { f.append(w); return; } const x = document.createElement('span'); x.className = oro ? 'pl oro' : 'pl'; x.textContent = w; f.append(x); }); c.replaceWith(f); }
+      else walk(c, true);
+    });
+    walk(el, false); el.querySelectorAll('span.oro:not(.pl)').forEach((x) => x.replaceWith(...x.childNodes));
+  });
+
+  // la giornata: quando un'ora arriva al centro cambiano la foto e la luce
+  const ore = [...document.querySelectorAll('.ora')], scatti = [...document.querySelectorAll('.giorno-f img')], cieli = [...document.querySelectorAll('.giorno-cielo i')];
+  let oraOn = 0;
+  const ioOre = new IntersectionObserver((en) => en.forEach((e) => {
+    if (!e.isIntersecting) return; const i = ore.indexOf(e.target); if (i === oraOn) return;
+    scatti.forEach((f) => f.classList.remove('via')); scatti[oraOn].classList.add('via'); scatti[oraOn].classList.remove('on'); scatti[i].classList.add('on'); oraOn = i;
+    ore.forEach((o, k) => o.classList.toggle('on', k === i)); cieli.forEach((o, k) => o.classList.toggle('on', k === i));
+  }), { rootMargin: '-48% 0px -48% 0px' });
+  ore.forEach((o) => ioOre.observe(o));
+
+  /* ==================== il tuffo: scorrendo, l'acqua del lago sale sullo schermo e ci si immerge tra i pesci ====================
+     Un solo canvas WebGL2. Sopra la linea c'è la foto dell'apertura (si muove solo il lago, seguendo la maschera hero-acqua: le case
+     restano ferme), sotto c'è la foto subacquea con i raggi di luce; i pesci sono 150 sagome che nuotano. Il movimento insegue lo
+     scorrimento con un po' di ritardo, così resta fluido anche con la rotella. Senza WebGL2 o con "riduci movimento" restano le foto. */
+  const tuffo = document.querySelector('.tuffo'), scena = document.querySelector('.tuffo-scena');
+  const parole = [...document.querySelectorAll('.sott-frase .pl')];
   (() => {
-    const cv = document.querySelector('.acqua-luce');
-    if (!cv || reduce) return;
-    const gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
-    if (!gl) return;
-    const vs = `#version 300 es
-in vec2 p; out vec2 uv; void main(){ uv = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
-    const fs = `#version 300 es
-precision mediump float; in vec2 uv; out vec4 o; uniform float t; uniform vec2 r;
-float caustica(vec2 q, float tt){
-  vec2 p = mod(q * 6.2831, 6.2831) - 250.; vec2 i = p; float c = 1., k = .005;
-  for (int n = 0; n < 4; n++) { float s = tt * (1. - 3.5 / float(n + 1)); i = p + vec2(cos(s - i.x) + sin(s + i.y), sin(s - i.y) + cos(s + i.x)); c += 1. / length(vec2(p.x / (sin(i.x + s) / k), p.y / (cos(i.y + s) / k))); }
-  c /= 4.; c = 1.17 - pow(c, 1.4); return pow(abs(c), 8.);
+    const cv = document.querySelector('.lago'); let gl = null;
+    if (!reduce) gl = cv.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'high-performance' });
+    if (!gl) { root.classList.add('senza-tuffo'); return; }
+    const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+    const prog = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; };
+    const ONDA = `float onda(float x, float t){ return sin(x*5.1+t*1.15)*.011 + sin(x*11.7-t*1.7)*.0055 + sin(x*23.-t*2.6)*.0022; }`;
+    let P, F;
+    try {
+      P = prog(`#version 300 es
+in vec2 p; out vec2 uv; void main(){ uv = vec2(p.x*.5+.5, .5-p.y*.5); gl_Position = vec4(p,0.,1.); }`, `#version 300 es
+precision highp float; in vec2 uv; out vec4 o;
+uniform sampler2D uFoto, uMask, uSotto; uniform vec2 uRes, uFK, uFO, uSK, uSO; uniform float uT, uL, uZoom, uFine, uVelo, uTel;
+${ONDA}
+float caustica(vec2 q, float t){ vec2 p = mod(q*6.2831,6.2831)-250., i=p; float c=1.,k=.005;
+  for(int n=0;n<4;n++){ float s=t*(1.-3.5/float(n+1)); i=p+vec2(cos(s-i.x)+sin(s+i.y),sin(s-i.y)+cos(s+i.x)); c+=1./length(vec2(p.x/(sin(i.x+s)/k),p.y/(cos(i.y+s)/k))); }
+  c/=4.; c=1.17-pow(c,1.4); return clamp(pow(abs(c),8.),0.,1.); }
+float n1(float x){ return fract(sin(x*127.1)*43758.5453); }
+float n2(float x){ float i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(n1(i),n1(i+1.),f); }
+vec3 foto(vec2 u){
+  vec2 q = (u-.5)/uZoom+.5; vec2 st = q*uFK+uFO;
+  float m = texture(uMask, st).r;
+  float lont = smoothstep(.34,.95,st.y);                     // vicino = onde più grandi
+  vec2 d = vec2(sin(st.y*260.*(1.3-lont)+uT*1.5+sin(st.x*30.)*1.5), cos(st.x*90.+uT*1.1))*m*mix(.0006,.0022,lont);
+  float m2 = texture(uMask, st+d).r;                         // lo spostamento non esce mai dall'acqua
+  vec3 c = texture(uFoto, st+d*m2).rgb;
+  float g = caustica(vec2(st.x*2.3, st.y*7.*mix(2.4,1.,lont))*.5, uT*.3);
+  c += vec3(1.,.87,.64)*pow(g,1.5)*m*m*.62*(1.-smoothstep(.5,.85,st.x));
+  return c;
 }
 void main(){
-  float a = r.x / r.y;
-  float y = 1. - uv.y;                         // 0 in alto, 1 in basso
-  float pr = mix(2.6, 1., smoothstep(.2, 1., y));   // prospettiva: vicino all'orizzonte le onde si schiacciano
-  vec2 q = vec2(uv.x * a * 1.5, y * 5.5 * pr);
-  float c = caustica(q * .5, t * .3);
-  float acqua = smoothstep(.2, .36, y) * (1. - smoothstep(.34, .62, uv.x - (y - .5) * .1));
-  float luce = pow(clamp(c, 0., 1.), 1.5) * acqua;
-  vec3 col = vec3(1., .87, .62) * min(1., luce * 1.9);
-  o = vec4(col, luce);
-}`;
-    const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return gl.getShaderParameter(x, gl.COMPILE_STATUS) ? x : null; };
-    const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs); if (!v || !f) return;
-    const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-    gl.useProgram(pr);
-    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const uT = gl.getUniformLocation(pr, 't'), uR = gl.getUniformLocation(pr, 'r');
-    const scala = root.classList.contains('embed') ? .35 : .5;   // i riflessi sono morbidi: bastano pochi pixel
-    const fit = () => { const w = Math.max(2, Math.round(cv.clientWidth * scala)), h = Math.max(2, Math.round(cv.clientHeight * scala)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } gl.uniform2f(uR, w, h); };
-    fit(); new ResizeObserver(fit).observe(cv);
-    let vis = true, raf = 0; const t0 = performance.now();
-    const frame = (now) => { raf = 0; if (!vis || document.hidden || still()) return; gl.uniform1f(uT, (now - t0) / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); raf = requestAnimationFrame(frame); };
-    const go = () => { if (!raf && vis && !document.hidden && !still()) raf = requestAnimationFrame(frame); };
-    new IntersectionObserver(([e]) => { vis = e.isIntersecting; go(); }).observe(cv);
-    document.addEventListener('visibilitychange', go);
-    addEventListener('osteria:fase', go);
-    cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cv.remove(); });
-    cv.classList.add('pronta'); go();
+  float a = uRes.x/uRes.y, yl = 1.-uL + onda(uv.x*a, uT), d = uv.y-yl;
+  vec3 col;
+  if (d < -.004) {
+    col = foto(uv);
+    // il velo che rende leggibili i testi: sta solo sopra l'acqua e sparisce mentre sale
+    float y = uv.y, v1 = mix(mix(.62,0.,smoothstep(0.,.2,y)), mix(.16,.93,smoothstep(.4,1.,y)), smoothstep(.2,.44,y));
+    float v2 = mix(mix(.45,0.,smoothstep(0.,.42,uv.x)), .62, smoothstep(.45,.78,uv.x))*(1.-uTel);
+    v1 = mix(v1, mix(mix(.78,.1,smoothstep(0.,.22,y)), .94, smoothstep(.3,.95,y)), uTel);
+    col = mix(col, vec3(.027,.078,.09), (1.-(1.-v1)*(1.-v2))*uVelo);
+  }
+  else {
+    float dd = max(d,0.);
+    vec2 r = vec2(sin(uv.y*24.+uT*1.3), cos(uv.x*18.-uT))*.006;
+    vec2 s = vec2(uv.x, clamp(dd*.5,0.,.985)) + r*vec2(1.,.7)*(1.-smoothstep(0.,1.4,dd));
+    col = texture(uSotto, clamp(s*uSK+uSO, .002, .998)).rgb;
+    // raggi di luce che scendono dalla superficie
+    vec2 c0 = vec2(.62*a, yl-.55); vec2 v = vec2(uv.x*a, uv.y)-c0; float an = atan(v.x, v.y);
+    float ray = n2(an*13.+uT*.16)*n2(an*29.-uT*.11+7.); ray = smoothstep(.22,.85,ray);
+    col += vec3(.45,.78,.74)*ray*exp(-dd*1.35)*.55;
+    col += vec3(.6,.9,.85)*caustica(vec2(uv.x*a, dd)*.9, uT*.4)*exp(-dd*5.)*.35;
+    // appena sotto la linea si vede ancora la foto, piegata dall'acqua
+    vec3 rf = foto(vec2(uv.x+sin(uv.y*60.+uT*2.)*.006, yl-dd*.55))*vec3(.45,.82,.8);
+    col = mix(rf, col, smoothstep(.0,.16,dd));
+    // il bordo dell'acqua
+    col = mix(col, vec3(.04,.16,.17), .55*smoothstep(.016,.003,dd));
+    col += vec3(.95,1.,.97)*smoothstep(.0042,.0,abs(d-.0004))*.85;
+  }
+  col = mix(col, vec3(.043,.118,.133), uFine);
+  col += (fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)*.012;
+  o = vec4(col,1.);
+}`);
+      F = prog(`#version 300 es
+in vec2 p; in vec4 a; in vec4 b; uniform vec2 uRes; uniform float uT, uL, uS; out vec2 q; out float z; out float lum; out float sopra; out float vx;
+${ONDA}
+void main(){
+  // p.x: da 0 (muso) a 1 (coda), p.y: -1..1 · a: fase, orbita, altezza, profondità · b: misura, velocità, verso, luccichio
+  float k = uS*1.25 - .12 + a.x*.16, t = uT*b.y;
+  vec2 c = vec2(-.35 + k*1.75 + .30*cos(t*.55+a.y*6.283)*(.5+a.w), .56 + .23*sin(t*.42+a.y*6.283) + (a.z-.5)*.34);
+  vec2 dir = normalize(vec2(1.05 - .30*.55*sin(t*.55+a.y*6.283)*.6, .23*.42*cos(t*.42+a.y*6.283)*1.4));
+  float L = b.x*mix(.55,1.5,a.w), x = p.x;
+  float h = (x<.8) ? .112*pow(sin(3.14159*pow(x/.88,.66)),.9) : mix(.022,.098,pow((x-.8)/.2,1.4));
+  float nuota = sin(uT*(7.+b.y*4.)+a.x*40.-x*5.2)*.05*(.15+x*x);
+  vec2 lo = vec2(.5-x, p.y*h+nuota);
+  vec2 w = dir*lo.x + vec2(-dir.y,dir.x)*lo.y;
+  float asp = uRes.x/uRes.y; vec2 pos = c + w*L*vec2(1./asp,1.);
+  sopra = pos.y - (1.-uL+onda(pos.x*asp,uT));
+  q = vec2(x,p.y); z = a.w; lum = .5+.5*sin(uT*(1.2+b.w*2.)+b.w*30.+x*2.); vx = h;
+  gl_Position = vec4(pos.x*2.-1., 1.-pos.y*2., 0., 1.);
+}`, `#version 300 es
+precision highp float; in vec2 q; in float z, lum, sopra, vx; out vec4 o; uniform float uFine;
+void main(){
+  if (sopra < .01) discard;
+  if (q.x > .86 && abs(q.y) < (q.x-.86)*4.6) discard;          // la coda a forcella
+  float v = q.y*.5+.5;
+  vec3 dorso = vec3(.02,.17,.19), fianco = mix(vec3(.10,.40,.42), vec3(.80,.95,.90), pow(lum,7.)), pancia = vec3(.20,.50,.50);
+  vec3 c = mix(dorso, fianco, smoothstep(.18,.62,v)); c = mix(c, pancia, smoothstep(.6,1.,v));
+  c *= .94+.06*sin(q.x*46.+q.y*3.);
+  if (q.x > .78) c = mix(c, vec3(.07,.2,.22), .75);
+  float oc = length(vec2((q.x-.085)*1., (q.y+.16)*vx)); c = mix(vec3(.01,.03,.03), c, smoothstep(.010,.014,oc));
+  vec3 nebbia = vec3(.02,.36,.39)*.8; c = mix(nebbia, c, mix(.18,.86,z));
+  float bordo = 1.-smoothstep(mix(.35,.72,z),1.,abs(q.y));
+  o = vec4(c*(1.-uFine), bordo*mix(.5,.96,z)*(1.-uFine)*smoothstep(.01,.06,sopra)); o.rgb *= o.a;
+}`);
+    } catch (err) { console.warn('tuffo', err); root.classList.add('senza-tuffo'); return; }
+    const loc = (p, n) => gl.getUniformLocation(p, n), U = {};
+    ['uFoto', 'uMask', 'uSotto', 'uRes', 'uFK', 'uFO', 'uSK', 'uSO', 'uT', 'uL', 'uZoom', 'uFine', 'uVelo', 'uTel'].forEach((n) => { U[n] = loc(P, n); });
+    const V = {}; ['uRes', 'uT', 'uL', 'uS', 'uFine'].forEach((n) => { V[n] = loc(F, n); });
+    // il piano
+    const va = gl.createVertexArray(); gl.bindVertexArray(va);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(gl.getAttribLocation(P, 'p')); gl.vertexAttribPointer(gl.getAttribLocation(P, 'p'), 2, gl.FLOAT, false, 0, 0);
+    // i pesci: una striscia di 18 tratti, ripetuta
+    const SEG = 18, N = innerWidth < 900 ? 70 : 150, striscia = [], dati = [];
+    for (let i = 0; i <= SEG; i++) { const x = i / SEG; striscia.push(x, -1, x, 1); }
+    let seme = 7; const rnd = () => { seme = (seme * 16807) % 2147483647; return seme / 2147483647; };
+    const pesci = Array.from({ length: N }, () => { const z = Math.pow(rnd(), 1.5); return [rnd(), rnd(), rnd(), z, .075 + rnd() * .05, .55 + rnd() * .7, 1, rnd()]; }).sort((x, y) => x[3] - y[3]);
+    pesci.forEach((f) => dati.push(...f));
+    const vf = gl.createVertexArray(); gl.bindVertexArray(vf);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(striscia), gl.STATIC_DRAW);
+    let at = gl.getAttribLocation(F, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(dati), gl.STATIC_DRAW);
+    ['a', 'b'].forEach((n, i) => { at = gl.getAttribLocation(F, n); if (at < 0) return; gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 4, gl.FLOAT, false, 32, i * 16); gl.vertexAttribDivisor(at, 1); });
+    gl.bindVertexArray(null);
+
+    const tex = (unit, src) => new Promise((ok, no) => {
+      const im = new Image(); im.decoding = 'async'; im.onerror = no;
+      im.onload = async () => {
+        try { await im.decode(); } catch { /* si prova comunque */ }
+        const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, x);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        ok(im.naturalWidth / im.naturalHeight);
+      };
+      im.src = src;
+    });
+    let arF = 1800 / 1350, arS = 4 / 3, qual = Math.min(devicePixelRatio || 1, innerWidth < 900 ? 1.5 : 1.35), W = 0, H = 0;
+    const copri = (ar, fx, fy) => { const s = W / H; return s > ar ? [[1, ar / s], [0, (1 - ar / s) * fy]] : [[s / ar, 1], [(1 - s / ar) * fx, 0]]; };
+    const misura = () => {
+      W = scena.clientWidth; H = scena.clientHeight; cv.width = Math.round(W * qual); cv.height = Math.round(H * qual); gl.viewport(0, 0, cv.width, cv.height);
+      const f = copri(arF, innerWidth < 900 ? .42 : .5, .55), s = copri(arS, .5, 0);
+      gl.useProgram(P); gl.uniform2fv(U.uFK, f[0]); gl.uniform2fv(U.uFO, f[1]); gl.uniform2fv(U.uSK, s[0]); gl.uniform2fv(U.uSO, s[1]); gl.uniform2f(U.uRes, W, H);
+      gl.uniform1i(U.uFoto, 0); gl.uniform1i(U.uMask, 1); gl.uniform1i(U.uSotto, 2);
+      gl.useProgram(F); gl.uniform2f(V.uRes, W, H);
+    };
+    const ss = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+    const corpo = document.querySelector('.hero-corpo'), testa = document.querySelector('.testa'), sott = document.querySelector('.sott');
+    let p = 0, vis = true, raf = 0, ultimo = 0, lenti = 0, acceso = -1;
+    const t0 = performance.now();
+    const frame = (now) => {
+      raf = 0; if (!vis || document.hidden) return;
+      const dt = Math.min(60, now - ultimo || 16); ultimo = now;
+      const r = tuffo.getBoundingClientRect(), meta = Math.max(0, Math.min(1, -r.top / (r.height - H)));
+      p += (meta - p) * (1 - Math.exp(-dt / 130)); if (Math.abs(meta - p) < .0002) p = meta;
+      // se la scheda grafica fatica si disegna a una risoluzione più bassa
+      lenti = dt > 24 ? lenti + 1 : Math.max(0, lenti - .25); if (lenti > 24 && qual > .7) { qual *= .8; lenti = 0; misura(); }
+      const L = -.06 + ss(0, .42, p) * 1.22 + Math.max(0, p - .36) * 1.25, t = (now - t0) / 1000, fine = ss(.9, 1, p);
+      gl.bindVertexArray(va); gl.useProgram(P); gl.disable(gl.BLEND);
+      gl.uniform1f(U.uT, t); gl.uniform1f(U.uL, L); gl.uniform1f(U.uZoom, 1 + ss(0, .5, p) * .12); gl.uniform1f(U.uFine, fine); gl.uniform1f(U.uVelo, 1 - ss(.3, .95, L)); gl.uniform1f(U.uTel, innerWidth < 900 ? 1 : 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (L > .25) {
+        gl.bindVertexArray(vf); gl.useProgram(F); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.uniform1f(V.uT, t); gl.uniform1f(V.uL, L); gl.uniform1f(V.uS, ss(.2, 1, p) * .5 + (p - .2) * .62); gl.uniform1f(V.uFine, fine);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2, N);
+      }
+      // i testi: quelli dell'apertura vengono coperti dall'acqua, sotto si accendono le parole della frase
+      if (L > -.02 && L <= 1.02) {   // il bordo del testo segue la stessa onda dello shader
+        const cH = corpo.offsetHeight, giu = H - cH; let g = `polygon(0 -${giu}px, 100% -${giu}px`;
+        for (let i = 24; i >= 0; i--) { const x = i / 24 * W / H, y = (1 - L + Math.sin(x * 5.1 + t * 1.15) * .011 + Math.sin(x * 11.7 - t * 1.7) * .0055 + Math.sin(x * 23 - t * 2.6) * .0022) * H - giu; g += `, ${(i / .24).toFixed(2)}% ${y.toFixed(1)}px`; }
+        corpo.style.clipPath = g + ')';
+      } else corpo.style.clipPath = '';
+      corpo.style.visibility = L > 1.02 ? 'hidden' : '';
+      testa.style.opacity = (1 - ss(.82, 1, L)).toFixed(3); testa.style.pointerEvents = L > .9 ? 'none' : '';
+      sott.style.opacity = (ss(.36, .46, p) * (1 - ss(.88, .96, p))).toFixed(3); sott.style.transform = `translate3d(0, ${((.62 - p) * 120).toFixed(1)}px, 0)`;
+      const k = Math.round(ss(.42, .8, p) * parole.length); if (k !== acceso) { acceso = k; parole.forEach((w, i) => w.classList.toggle('on', i < k)); }
+      raf = requestAnimationFrame(frame);
+    };
+    const go = () => { if (!raf && vis && !document.hidden) { ultimo = performance.now(); raf = requestAnimationFrame(frame); } };
+    Promise.all([tex(0, 'img/hero.webp'), tex(1, 'img/hero-acqua.webp'), tex(2, 'img/sotto.webp')]).then(([a, , c]) => {
+      arF = a; arS = c; misura(); new ResizeObserver(misura).observe(scena); cv.classList.add('pronta');
+      new IntersectionObserver(([e]) => { vis = e.isIntersecting; go(); }).observe(tuffo); document.addEventListener('visibilitychange', go); go();
+    }).catch(() => root.classList.add('senza-tuffo'));
+    cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); vis = false; root.classList.add('senza-tuffo'); corpo.style.clipPath = ''; corpo.style.visibility = ''; testa.style.opacity = ''; sott.style.opacity = ''; });
   })();
 
-  const replayHero = () => { hero.classList.remove('go'); void hero.offsetWidth; requestAnimationFrame(() => hero.classList.add('go')); };
-
-  // fase 4 · il giro: la pagina scorre da sola e mostra le animazioni, poi torna su e ricomincia
-  let tour = 0, tourOn = false;
-  const ease = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-  const glide = (to, ms) => new Promise((ok) => {
-    const from = scrollY, t0 = performance.now(), id = tour;
-    const step = (now) => { if (id !== tour) return ok(false); const k = Math.min(1, (now - t0) / ms); scrollTo(0, from + (to - from) * ease(k)); k < 1 ? requestAnimationFrame(step) : ok(true); };
-    requestAnimationFrame(step);
-  });
-  const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
-  const topOf = (s) => document.querySelector(s).getBoundingClientRect().top + scrollY;
-  async function startTour() {
-    const id = ++tour; tourOn = true;
-    while (id === tour) {
-      scrollTo(0, 0); rvs.forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) el.classList.remove('in'); }); watch(); replayHero(); paint();
-      await wait(3800); if (id !== tour) break;
-      if (!(await glide(topOf('.casa') - innerHeight * .1, 2400))) break; await wait(1800); if (id !== tour) break;
-      if (!(await glide(topOf('.cucina'), 2400))) break; await wait(2200); if (id !== tour) break;
-      if (!(await glide(topOf('.piatti') + innerHeight * .1, 2400))) break; await wait(3600); if (id !== tour) break;
-      if (!(await glide(0, 2600))) break; await wait(400);
-    }
-  }
-  const stopTour = () => { tour++; tourOn = false; };
-
-  function setFase(f) {
-    f = f ? String(f) : '';
-    if (f && !/^[1-6]$/.test(f)) f = '';
-    if (f) root.dataset.fase = f; else delete root.dataset.fase;
-    if (f === '4' && !reduce) startTour();
-    else { if (tourOn) stopTour(); if (f) { scrollTo(0, 0); hero.classList.add('go'); } }
-    paint(); dispatchEvent(new Event('osteria:fase'));
-  }
-  addEventListener('message', (e) => { if (e.origin === location.origin && e.data && 'osteriaFase' in e.data) setFase(e.data.osteriaFase); });
-  window.osteriaFase = setFase;
-  setFase(qs.get('fase'));
   const sip = document.querySelector('.sipario');
-  if (!root.dataset.fase) {
-    const via = () => { sip.classList.add('via'); setTimeout(() => hero.classList.add('go'), 350); setTimeout(() => sip.remove(), 1400); };
-    if (reduce || root.classList.contains('embed')) { sip.remove(); hero.classList.add('go'); }
-    else Promise.all([document.fonts.ready, new Promise((ok) => { const im = hero.querySelector('img'); im.complete ? ok() : im.addEventListener('load', ok, { once: true }); setTimeout(ok, 2500); })]).then(() => setTimeout(via, 900));
-  } else sip.remove();
+  const via = () => { sip.classList.add('via'); setTimeout(() => hero.classList.add('go'), 350); setTimeout(() => sip.remove(), 1400); };
+  if (reduce || root.classList.contains('embed')) { sip.remove(); hero.classList.add('go'); }
+  else Promise.all([document.fonts.ready, new Promise((ok) => { const im = hero.querySelector('img'); im.complete ? ok() : im.addEventListener('load', ok, { once: true }); setTimeout(ok, 2500); })]).then(() => setTimeout(via, 900));
+  paint();
 
   // il modulo è dimostrativo: non invia niente
   const form = document.querySelector('.modulo');

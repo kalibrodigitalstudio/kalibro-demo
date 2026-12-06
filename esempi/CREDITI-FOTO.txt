@@ -20,3 +20,10 @@ falegnameria-ferri/rustica: https://unsplash.com/photos/stainless-steel-cooking-
 falegnameria-ferri/vecchia1: https://unsplash.com/photos/a-bunch-of-tools-are-hanging-on-a-wall-42eUGq_IOow
 falegnameria-ferri/vecchia2: https://unsplash.com/photos/white-microwave-oven-on-brown-wooden-kitchen-cabinet-aNxVZkqr8kw
 falegnameria-ferri/telaio: https://unsplash.com/photos/a-bottle-of-glue-sitting-on-top-of-a-wooden-table-ltFQ9HJmtPY
+osteria-del-porto/sotto: https://stocksnap.io/photo/nature-water-XVXG899NFJ (CC0)
+osteria-del-porto/alba: https://stocksnap.io/photo/boat-lake-PYK13GFGGB (CC0)
+osteria-del-porto/pasta: https://www.rawpixel.com/image/448262/person-making-fresh-homemade-pasta (CC0)
+osteria-del-porto/calice: https://www.rawpixel.com/image/3299141/free-photo-image-wine-alcohol-beer (CC0)
+osteria-del-porto/candela: https://www.rawpixel.com/image/5942935/free-public-domain-cc0-photo (CC0)
+osteria-del-porto/reti: https://www.rawpixel.com/image/6037770/photo-image-public-domain-free (CC0)
+Mappa: dati OpenStreetMap (ODbL), disegno Kalibro
