@@ -3,45 +3,49 @@
 // dov'era), così il passaggio continua senza buchi durante il caricamento. Il resto è in src/transizione.js:
 // la struttura della tendina è la stessa di tenda() lì.
 (function () {
-  // 02/12: il righello di caricamento. Tre pezzi (linea arancione, le sue tacche, l'ago) mossi solo con transform
-  // animati dal browser: girano sulla scheda grafica anche quando la pagina è occupata a caricare, quindi niente scatti.
-  // go(p, ms, curva) porta la linea al punto p (da 0 a 1) partendo da dove si trova in quel momento.
-  window.__ptBarra = function (bar, p0) {
-    var parts = bar ? [bar.querySelector('.pt-carica'), bar.querySelector('.pt-carica > i'), bar.querySelector('.pt-ago')] : [];
-    var tf = function (i, p) { return 'translate3d(' + ((i === 1 ? 1 - p : p - 1) * 100).toFixed(3) + '%,0,0)'; };
-    var anims = [], cur = p0 || 0;
-    var read = function () {
-      if (!anims.length || !bar.offsetWidth) return cur;
-      var m = getComputedStyle(parts[0]).transform, v = m && m !== 'none' ? m.split(',') : null, x = v ? parseFloat(v[m.indexOf('3d') > 0 ? 12 : 4]) : -bar.offsetWidth;
-      return Math.max(0, Math.min(1, 1 + x / bar.offsetWidth));
+  // Il righello di caricamento. Tre pezzi (linea arancione, le sue tacche, l'ago) mossi solo con transform animati dal browser: girano
+  // sulla scheda grafica anche quando la pagina è occupata a caricare.
+  // 07/12 (Daniele: "nelle transizioni tra una pagina e l'altra il caricamento non scorre fluido"): prima la linea frenava alla fine della
+  // pagina vecchia e ripartiva più volte nella nuova. Ora c'è una corsa sola che comincia al clic, dipende solo dal tempo passato e quindi
+  // continua identica nella pagina nuova. Quando tutto è pronto prosegue fino in fondo partendo dalla velocità che ha in quel momento.
+  window.__ptBarra = function (bar, inizio) {
+    var parts = bar ? [bar.querySelector('.pt-carica'), bar.querySelector('.pt-carica > i'), bar.querySelector('.pt-ago')] : [], anims = [];
+    if (!bar || !parts[0] || !parts[0].animate) return { fine: function (cb) { cb(); } };
+    var META = 0.94, TAU = 1500, p = function (t) { return META * (1 - Math.exp(-Math.max(0, t) / TAU)); };
+    var tf = function (i, x) { return 'translate3d(' + ((i === 1 ? 1 - x : x - 1) * 100).toFixed(3) + '%,0,0)'; };
+    var muovi = function (f, ms, n) {
+      var v = []; for (var k = 0; k <= n; k++) v.push(f(k / n));
+      var nuove = parts.map(function (el, i) { el.style.transform = tf(i, v[n]); return el.animate(v.map(function (x) { return { transform: tf(i, x) }; }), { duration: ms, easing: 'linear' }); });
+      anims.forEach(function (a) { a.cancel(); }); anims = nuove;
     };
-    parts.forEach(function (el, i) { el.style.transform = tf(i, cur); });
+    var t0 = Math.max(0, Date.now() - inizio), attesa = Math.max(0, inizio - Date.now()), p0 = performance.now(), DURA = 9000;
+    muovi(function (u) { return p(t0 - attesa + u * DURA); }, DURA, 120);
     return {
-      // con slow e slowMs, arrivata a p la linea continua da sola, piano, fino a slow: è un'unica animazione,
-      // così non deve aspettare il codice della pagina (occupato a caricare) per ripartire e l'ago non si ferma mai
-      go: function (p, ms, ease, slow, slowMs) {
-        if (!bar || !parts[0].animate) return Promise.resolve();
-        var c = read(), end = slow > p ? slow : p, tot = ms + (slow > p ? slowMs : 0);
-        anims.forEach(function (a) { a.cancel(); });
-        cur = end;
-        anims = parts.map(function (el, i) {
-          el.style.transform = tf(i, end);
-          var k = [{ transform: tf(i, c), offset: 0, easing: ease || 'cubic-bezier(.22,1,.36,1)' }, { transform: tf(i, p), offset: ms / tot }];
-          if (slow > p) { k[1].easing = 'cubic-bezier(.2,.5,.4,1)'; k.push({ transform: tf(i, slow), offset: 1 }); }
-          return el.animate(k, { duration: tot, easing: 'linear' });
-        });
-        var done = new Promise(function (r) { setTimeout(r, ms); });
-        return done;
+      fine: function (cb) {
+        var t = t0 - attesa + performance.now() - p0, a = p(t), ms = 520, v = (META - a) / TAU * ms;   // da dove si trova, con la velocità che ha
+        muovi(function (u) { var q = u * u, w = q * u; return (2 * w - 3 * q + 1) * a + (w - 2 * q + u) * v + (3 * q - 2 * w); }, ms, 26);
+        setTimeout(cb, ms);
       },
     };
   };
+  // 07/12 (Daniele): chi arriva da un link diretto a una pagina interna trova la porta d'ingresso, come nella home. Qui si copre la pagina
+  // prima che si veda; la porta la disegna src/porta.js. Se lo script non parte, la copertura se ne va da sola.
+  var portaSeServe = function () {
+    if (/\/(index\.html)?$/.test(location.pathname)) return;   // la home ha già la sua
+    var h = document.documentElement, L = document.createElement('div');
+    L.className = 'loader'; L.id = 'loader'; L.setAttribute('aria-hidden', 'true');
+    L.style.cssText = 'position:fixed;inset:0;z-index:100;background:#050505';
+    h.classList.add('porta-attesa'); h.appendChild(L);
+    setTimeout(function () { if (h.classList.contains('porta-attesa')) { h.classList.remove('porta-attesa'); L.remove(); } }, 9000);
+  };
   try {
     var raw = sessionStorage.getItem('kalibro-pt');
-    if (!raw) return;
+    if (!raw) { if (!sessionStorage.getItem('kalibro-entrato')) portaSeServe(); return; }
     var html = document.documentElement, el = null, d = {};
     if (raw.charAt(0) === '{') d = JSON.parse(raw);
     var fresh = raw === '1' || (d.path === location.pathname && Date.now() - d.t < 8000);
-    if (!fresh) return;
+    if (!fresh) { if (!sessionStorage.getItem('kalibro-entrato')) portaSeServe(); return; }
+    sessionStorage.setItem('kalibro-entrato', '1');   // sta già navigando: ricaricando non serve la porta
     html.classList.add('pt-in', 'pt-coperta');   // finché la pagina carica il 3D non disegna: la scheda grafica serve alla tendina
     var pt = document.createElement('div');
     pt.className = 'pt';
@@ -55,23 +59,8 @@
       ? '<div class="pt-dove' + (d.text ? ' pt-dove--vola' : '') + '"><span><b class="pt-t"></b></span><i class="pt-righello"><i class="pt-carica"><i></i></i><i class="pt-ago"></i></i></div>' : '');
     if (nome) { var tt = pt.querySelector('.pt-t'); tt.textContent = nome; if (d.text) tt.style.fontSize = d.fs + 'px'; }
     html.appendChild(pt);
-    // 02/12 (Fede): il righello si riempie con il caricamento vero. Tappe: pagina arrivata, HTML letto, caratteri pronti,
-    // tutto scaricato; l'ultima la mette src/transizione.js quando la pagina è pronta a farsi vedere (anche il 3D della home).
-    // La linea corre verso la tappa raggiunta e tra una tappa e l'altra avanza piano, così non sembra mai ferma.
-    var barra = window.__ptBarra(pt.querySelector('.pt-righello'), Math.min(0.2, d.p || 0)), goal = 0, finito = false;
-    // a ogni tappa la linea corre fin lì, poi continua ad avanzare piano verso la prossima, così non sembra mai ferma
-    var tappa = function (x) {
-      if (finito || x <= goal) return;
-      goal = x;
-      // 04/12 notte (Daniele: "la transizione del calibro che si carica non è fluida"): la corsa a ogni tappa parte dolce
-      // (prima partiva di scatto e poi frenava: a ogni tappa si vedeva uno strappo), dura un po' di più e prosegue piano
-      barra.go(x, 900, 'cubic-bezier(.4,.08,.3,1)', Math.min(x + 0.14, 0.95), 9000);
-    };
-    tappa(0.28);
-    document.addEventListener('DOMContentLoaded', function () { tappa(0.5); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { tappa(0.62); });
-    addEventListener('load', function () { tappa(0.8); });
-    window.__ptCarica = { tappa: tappa, fine: function (cb) { finito = true; barra.go(1, 420, 'cubic-bezier(.4,.08,.3,1)').then(cb); } };
+    // l'arrivo in fondo lo decide src/transizione.js, quando la pagina è pronta a farsi vedere e lo sfondo 3D è già acceso
+    window.__ptCarica = window.__ptBarra(pt.querySelector('.pt-righello'), d.c || Date.now());
     // se lo script della pagina non parte, la tendina si apre comunque da sola
     setTimeout(function () {
       if (!html.classList.contains('pt-in')) return;
