@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ferri · Cucine e mobili in legno costruiti a incastro</title>
-<meta name="description" content="Falegnameria Ferri, dal 1978: cucine, credenze, librerie e porte disegnate, costruite e montate da noi. Sito dimostrativo di Kalibro Digital Studio.">
+<title>Falegnameria Ferri · Cucine e mobili su misura dal 1978</title>
+<meta name="description" content="Cucine, librerie, armadi, tavoli e porte su misura, disegnati con te e costruiti nel nostro laboratorio dal 1978. Sito dimostrativo di Kalibro Digital Studio.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#c6bbaa">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 4h56v25H43l5 12H16l5-12H4z' fill='%23161310'/%3E%3Cpath d='M4 33h11l-5 12h44l-5-12h11v27H4z' fill='%23bd3a22'/%3E%3C/svg%3E">
@@ -40,23 +40,23 @@ h1, h2, h3 { text-wrap: balance; } p, li { text-wrap: pretty; }
 .testa.via { transform: translateY(-110%); } .testa.piena { background: var(--cemento); } .testa .ln { padding: 8px 0; } .testa .ln::after { bottom: 4px; transform: scaleX(0); } @media (hover: hover) { .testa .ln:hover::after { transform: scaleX(1); transform-origin: 0 50%; } }
 
 /* ---------- l'apertura: la credenza si smonta mentre scorri ---------- */
-.smonta { position: relative; height: 560vh; background: var(--muro); }
-.palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.smonta { position: relative; height: 100vh; height: 100svh; background: var(--muro); }
+.palco { position: relative; height: 100%; overflow: hidden; }
 .palco > img, .palco > canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; } .palco canvas { opacity: 0; } .palco canvas.ok { opacity: 1; }
-.apre { position: absolute; left: var(--pad); top: clamp(104px, 15vh, 160px); z-index: 3; max-width: 62vw; will-change: transform, opacity; }
+.apre { position: absolute; left: var(--pad); top: clamp(104px, 15vh, 160px); z-index: 3; max-width: 66vw; transition: opacity .55s, transform .9s var(--esci); } .palco[data-t="1"] .apre, .palco[data-t="2"] .apre { opacity: 0; transform: translateY(-50px); }
 .apre h1 { font-size: clamp(54px, 8.3vw, 148px); } .apre h1 span { display: block; overflow: hidden; padding: .06em .06em .14em; margin: -.06em -.06em -.14em; } .apre h1 b { display: block; font-weight: inherit; }
-.apre-giu { position: absolute; left: var(--pad); bottom: clamp(28px, 5vh, 52px); z-index: 3; width: min(350px, 78vw); color: var(--bianco); will-change: transform, opacity; } .apre-giu p { margin-bottom: 22px; font-size: 17px; } .apre-giu .bt { background: var(--bianco); color: var(--ink); } @media (hover: hover) { .apre-giu .bt { transition: transform .16s ease-out, color .12s .12s; } .apre-giu .bt:hover { color: #fff; } }
+.apre-giu { position: absolute; left: var(--pad); bottom: clamp(28px, 5vh, 52px); z-index: 3; width: min(350px, 78vw); color: var(--bianco); } .apre-giu p { margin-bottom: 22px; font-size: 17px; } .apre-giu .bt { background: var(--bianco); color: var(--ink); } @media (hover: hover) { .apre-giu .bt { transition: transform .16s ease-out, color .12s .12s; } .apre-giu .bt:hover { color: #fff; } }
 .nota { position: absolute; z-index: 4; width: 262px; padding: 15px 18px 16px; background: var(--bianco); opacity: 0; transform: translateY(10px); transition: opacity .45s, transform .7s var(--esci); } .nota.on { opacity: 1; transform: none; }
 .nota b { display: block; width: max-content; font: 600 25px/1 var(--d); font-stretch: 86%; letter-spacing: -.02em; } .nota span { display: block; margin-top: 7px; font-size: 15px; line-height: 1.4; color: #2b251f; }
 .tiri { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; } .tiri path { fill: none; stroke: var(--matita); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s var(--gira); } .tiri circle { fill: var(--matita); opacity: 0; transition: opacity .3s; } .tiri g.on path { stroke-dashoffset: 0; } .tiri g.on circle { opacity: 1; }
-.chiude { position: absolute; left: var(--pad); top: clamp(104px, 15vh, 160px); z-index: 3; max-width: 56vw; opacity: 0; } .chiude p { font-size: clamp(46px, 6.6vw, 116px); }
+.chiude { position: absolute; left: var(--pad); top: clamp(104px, 15vh, 160px); z-index: 3; max-width: 60vw; opacity: 0; transform: translateY(40px); transition: opacity .6s, transform 1s var(--esci); } .palco[data-t="2"] .chiude { opacity: 1; transform: none; transition-delay: 1.45s; } .chiude p { font-size: clamp(46px, 6.6vw, 116px); }
 
 /* ---------- i legni ---------- */
 .legni { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: var(--muro); }
 .legni figure { position: absolute; inset: 0; } .legni img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; visibility: hidden; } .legni img.sotto { visibility: visible; z-index: 1; } .legni img.sopra { visibility: visible; z-index: 2; }
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) { html:not([data-statico]) .smonta, html:not([data-statico]) .legni { clip-path: inset(0); } html:not([data-statico]) .palco, html:not([data-statico]) .legni figure { position: fixed; top: 0; left: 0; right: 0; bottom: auto; height: 100svh; } }
 .pialla { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: 3px; background: var(--matita); opacity: 0; }
-.legni-t { position: absolute; z-index: 4; left: var(--pad); top: clamp(96px, 13vh, 140px); max-width: 52vw; } .legni-t h2 { margin-bottom: 18px; } .legni-t p { max-width: 34ch; min-height: 3.2em; font-size: 18px; }
+.legni-t { position: absolute; z-index: 4; left: var(--pad); top: clamp(96px, 13vh, 140px); max-width: 31vw; } .legni-t h2 { margin-bottom: 18px; } .legni-t p { max-width: 34ch; min-height: 3.2em; font-size: 18px; }
 .scelta { position: absolute; z-index: 4; left: var(--pad); bottom: clamp(28px, 5.8vh, 56px); width: min(340px, 27vw); background: var(--bianco); }
 .scelta button { position: relative; display: flex; align-items: center; gap: 18px; width: 100%; min-height: clamp(54px, 8vh, 72px); padding: 0 18px 0 12px; border: 0; background: none; text-align: left; cursor: pointer; font: 560 25px/1 var(--d); font-stretch: 86%; letter-spacing: -.02em; } .scelta button + button { border-top: 1px solid var(--riga); }
 .scelta i { flex: none; width: 64px; height: clamp(34px, 5.4vh, 48px); background: var(--c) center / cover; transition: transform .5s var(--esci); transform-origin: 0 50%; } .scelta button::after { content: ''; margin-left: auto; width: 11px; height: 11px; background: var(--matita); transform: scale(0); transition: transform .4s var(--esci); } .scelta [aria-pressed="true"]::after { transform: none; } @media (hover: hover) { .scelta button:hover i { transform: scaleX(1.12); } }
@@ -69,18 +69,23 @@ h1, h2, h3 { text-wrap: balance; } p, li { text-wrap: pretty; }
 .giunto svg { width: 100%; height: clamp(150px, 15vw, 230px); margin-bottom: 26px; overflow: visible; } .giunto .a, .giunto .b { transition: transform 1.1s var(--gira); } .giunto .a { transform: translate(var(--ax, 0), var(--ay, 0)); } .giunto .b { transform: translate(var(--bx, 0), var(--by, 0)); } .giunto li.on .a, .giunto li.on .b { transform: none; } .giunto h3 { font: 560 29px/1 var(--d); font-stretch: 86%; letter-spacing: -.02em; margin-bottom: 9px; } .giunto p { color: var(--ink2); max-width: 34ch; }
 
 /* ---------- i lavori: un binario da trascinare ---------- */
-.lav { padding: clamp(90px, 14vh, 160px) 0; background: var(--notte); color: var(--bianco); } .lav-t { display: flex; align-items: end; justify-content: space-between; gap: 40px; padding: 0 var(--pad); margin-bottom: clamp(36px, 6vh, 64px); } .lav-t p { max-width: 34ch; color: rgba(244,244,242,.76); }
-.bin { display: flex; gap: clamp(16px, 1.8vw, 30px); padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: var(--pad); scrollbar-width: none; cursor: grab; } .bin::-webkit-scrollbar { display: none; } .bin.tira { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-.pz { flex: none; scroll-snap-align: start; } .pz div { height: clamp(320px, 54vh, 640px); overflow: hidden; } .pz img { height: 100%; width: 100%; object-fit: cover; pointer-events: none; } .pz.o { width: min(78vw, 1060px); } .pz.v { width: min(64vw, 540px); } .pz h3 { margin: 22px 0 4px; font: 560 clamp(26px, 2.2vw, 36px)/1 var(--d); font-stretch: 86%; letter-spacing: -.02em; } .pz p { color: rgba(244,244,242,.7); }
+.lav { padding: clamp(84px, 12vh, 150px) 0; background: var(--notte); color: var(--bianco); overflow: hidden; } .lav-t { display: flex; align-items: end; justify-content: space-between; gap: 40px; padding: 0 var(--pad); margin-bottom: clamp(30px, 5vh, 56px); } .lav-t > div { display: flex; align-items: center; gap: clamp(24px, 3vw, 54px); } .lav-t p { max-width: 30ch; color: rgba(244,244,242,.8); }
+.fre { display: flex; flex: none; } .fre button { display: grid; place-items: center; width: 68px; height: 68px; border: 0; background: var(--bianco); color: var(--ink); cursor: pointer; transition: background .25s, color .25s, opacity .3s; } .fre button + button { border-left: 1px solid var(--riga); } .fre svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform .4s var(--esci); } .fre button:disabled { opacity: .35; cursor: default; } @media (hover: hover) { .fre button:not(:disabled):hover { background: var(--matita); color: #fff; } .fre button:not(:disabled):hover svg { transform: translateX(4px); } .fre button:first-child:not(:disabled):hover svg { transform: translateX(-4px); } } .fre button:active svg { scale: .9; }
+.bin { overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .bin.tira { cursor: grabbing; } .treno { display: flex; gap: clamp(14px, 1.5vw, 26px); width: max-content; padding: 0 var(--pad); will-change: transform; }
+.pz { flex: none; } .pz > div { height: clamp(320px, 54vh, 640px); overflow: hidden; background: #2a241e; } .pz img { height: 100%; width: 100%; object-fit: cover; pointer-events: none; } .pz.o { width: min(78vw, calc(clamp(320px, 54vh, 640px) * 1.5)); } .pz.v { width: min(66vw, calc(clamp(320px, 54vh, 640px) * .82)); } .pz h3 { margin: 20px 0 4px; font: 560 clamp(26px, 2.2vw, 36px)/1 var(--d); font-stretch: 86%; letter-spacing: -.02em; } .pz p { color: rgba(244,244,242,.74); }
+.altro a { display: flex; flex-direction: column; height: clamp(320px, 54vh, 640px); padding: clamp(22px, 2.2vw, 36px); background: var(--matita); color: #fff; } .altro b { font-size: clamp(40px, 4vw, 66px); } .altro span { margin-top: 18px; max-width: 24ch; font-size: 18px; } .altro i { display: grid; place-items: center; width: 62px; height: 62px; margin-top: auto; background: #fff; color: var(--ink); } .altro svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .45s var(--esci); } @media (hover: hover) { .altro a:hover svg { transform: translateX(5px); } }
 .metro { position: relative; height: 22px; margin: 40px var(--pad) 0; background: repeating-linear-gradient(90deg, rgba(244,244,242,.4) 0 1px, transparent 1px 1%) 0 100% / 100% 8px no-repeat, repeating-linear-gradient(90deg, rgba(244,244,242,.7) 0 1px, transparent 1px 10%) 0 100% / 100% 16px no-repeat; } .metro i { position: absolute; left: 0; bottom: 0; width: 100%; height: 22px; transform-origin: 0 50%; border-left: 3px solid var(--matita); }
 
 /* ---------- dal sopralluogo al montaggio ---------- */
-.vie { display: grid; grid-template-columns: 1fr 1fr; background: var(--cemento); } .vie-f { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; } .vie-f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .vie-f img + img { clip-path: inset(0 0 100% 0); transition: clip-path 1s var(--gira); } .vie-f.due img + img { clip-path: inset(0); }
-.vie-t { padding: clamp(90px, 16vh, 180px) var(--pad) clamp(90px, 14vh, 160px) clamp(30px, 5vw, 90px); } .vie-t h2 { margin-bottom: clamp(50px, 10vh, 120px); font-size: clamp(42px, 5.2vw, 92px); } .vie li { padding: 30px 0 clamp(50px, 11vh, 120px); border-top: 1px solid var(--riga); } .vie li:last-child { padding-bottom: 0; } .vie h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 12px; font: 560 clamp(30px, 3vw, 50px)/1 var(--d); font-stretch: 84%; letter-spacing: -.03em; } .vie h3 small { font: 500 16px/1 var(--t); letter-spacing: 0; color: var(--ink2); } .vie li p { max-width: 42ch; color: var(--ink2); }
+.vie { display: grid; grid-template-columns: 1fr 1fr; background: var(--cemento); } .vie-f { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; } .vie-f i { position: absolute; inset: 0; overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path 1.05s var(--gira); } .vie-f i.on { clip-path: inset(0); }
+/* la foto nuova sale da sotto e intanto quella vecchia si sposta un poco verso l'alto: avanti e indietro è lo stesso movimento */
+.vie-f img { position: absolute; left: 0; top: -9%; width: 100%; height: 118%; object-fit: cover; transform: translateY(7.5%); transition: transform 1.05s var(--gira); will-change: transform; } .vie-f i.on img { transform: none; } .vie-f i.passata img { transform: translateY(-7.5%); }
+.vie-t { padding: clamp(90px, 16vh, 180px) var(--pad) clamp(90px, 14vh, 160px) clamp(30px, 5vw, 90px); } .vie-t h2 { margin-bottom: clamp(50px, 10vh, 120px); font-size: clamp(42px, 5.2vw, 92px); } .vie li { min-height: 44vh; padding: 30px 0 40px; border-top: 1px solid var(--riga); opacity: .62; transition: opacity .6s; } .vie li.on { opacity: 1; } .vie h3 { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; font: 560 clamp(30px, 3vw, 50px)/1 var(--d); font-stretch: 84%; letter-spacing: -.03em; } .vie h3 small { white-space: nowrap; font: 500 16px/1 var(--t); letter-spacing: 0; color: var(--ink2); } .vie li p { max-width: 42ch; color: var(--ink2); }
 
 /* ---------- quanto costa, sopralluogo ---------- */
 .fine { position: relative; padding: clamp(90px, 14vh, 170px) var(--pad); color: var(--bianco); background: var(--notte) url(img/noce-piano.webp) 50% 50% / cover; } .fine::before { content: ''; position: absolute; inset: 0; background: rgba(20,14,10,.62); } .fine > div { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 6vw, 110px); align-items: end; } .fine h2 { margin-bottom: 26px; } .fine .tx { max-width: 44ch; font-size: 18px; }
-.prz { margin-top: clamp(34px, 6vh, 60px); border-top: 1px solid var(--rigaC); max-width: 560px; } .prz li { display: flex; justify-content: space-between; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--rigaC); } .prz b { font: 560 24px/1.1 var(--d); font-stretch: 86%; white-space: nowrap; }
+.tel { white-space: nowrap; font-feature-settings: 'tnum', 'lnum'; } .testa > .tel { font-weight: 600; } .testa.piena { color: var(--ink); }
+.chiama { display: grid; justify-items: start; gap: 8px; margin-top: clamp(34px, 6vh, 64px); } .chiama span { font-weight: 600; } .chiama .tel { font: 560 clamp(44px, 5vw, 84px)/1 var(--d); font-stretch: 84%; letter-spacing: -.03em; background: linear-gradient(var(--matita), var(--matita)) 0 100% / 100% 4px no-repeat; padding-bottom: 8px; transition: background-size .6s var(--esci); } .chiama small { font-size: 16px; color: rgba(244,244,242,.8); } @media (hover: hover) { .chiama .tel:hover { background-size: 0 4px; } } .piede .tel { color: var(--bianco); font-size: 19px; font-weight: 600; } .piede small { font-size: 15px; }
 .mod { display: grid; gap: 4px; padding: clamp(24px, 2.6vw, 44px); background: var(--bianco); color: var(--ink); } .mod label { display: grid; gap: 2px; padding: 12px 0 0; font-size: 15px; font-weight: 600; border-bottom: 1.5px solid var(--riga); transition: border-color .3s; } .mod label:focus-within { border-color: var(--matita); } .mod input, .mod select { width: 100%; height: 46px; padding: 0; border: 0; background: none; font: 500 22px/1 var(--d); outline: 0; } .mod input::placeholder { color: #736b62; opacity: 1; } .mod select { margin-left: -4px; width: calc(100% + 4px); } .mod .bt { justify-content: center; margin-top: 24px; min-height: 62px; border: 0; cursor: pointer; } .mod p { min-height: 1.5em; margin-top: 12px; font-size: 15px; color: var(--ink2); }
 .piede { padding: 56px var(--pad) 34px; background: var(--notte); color: rgba(244,244,242,.72); } .piede .riga { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 30px; padding-bottom: 46px; } .piede h3 { margin-bottom: 10px; font: 600 17px/1.3 var(--t); color: var(--bianco); }
 .insegna { font: 700 36.6vw/.74 var(--d); white-space: nowrap; font-stretch: 78%; letter-spacing: -.055em; color: #6d4a30; background: url(img/noce-piano.webp) 50% 40% / cover; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin: 0 0 .12em -.03em; user-select: none; } .demo { font-size: 14px; }
@@ -88,22 +93,23 @@ h1, h2, h3 { text-wrap: balance; } p, li { text-wrap: pretty; }
 /* ---------- comparse ---------- */
 .sale { display: inline-block; } .par { display: inline-block; overflow: hidden; vertical-align: top; padding: .08em .05em .16em; margin: -.08em -.05em -.16em; } .par > span { display: inline-block; transform: translateY(118%); transition: transform 1s var(--esci); transition-delay: calc(var(--i) * 40ms); } .in .par > span { transform: none; }
 .ta { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--gira); } .ta img { transform: scale(1.12); transition: transform 1.8s var(--esci); } .ta.in { clip-path: inset(0); } .ta.in img { transform: none; }
-.apre h1 b { transform: translateY(112%); transition: transform 1.2s var(--esci) .1s; } .apre h1 span + span b { transition-delay: .2s; } .apre-giu { opacity: 0; transition: opacity .9s .6s; } .pronto .apre h1 b { transform: none; } .pronto .apre-giu { opacity: 1; }
+.apre h1 b { transform: translateY(112%); transition: transform 1.2s var(--esci) .1s; } .apre h1 span + span b { transition-delay: .2s; } .apre-giu { opacity: 0; transition: opacity .9s .6s; } .pronto .apre h1 b { transform: none; } .pronto .apre-giu { opacity: 1; } .pronto .palco[data-t="1"] .apre-giu, .pronto .palco[data-t="2"] .apre-giu { opacity: 0; pointer-events: none; transition: opacity .4s; }
 /* il sipario: due pezzi che si incastrano, poi si aprono */
 .sip { position: fixed; inset: 0; z-index: 60; pointer-events: none; } .sip::before { content: ''; position: absolute; inset: 0; background: var(--cemento); } .sip.via::before { display: none; } .sip i { position: absolute; left: 0; right: 0; background: var(--ink); } .sip .su { top: 0; height: 58%; clip-path: polygon(0 0, 100% 0, 100% 80%, 62% 80%, 67% 100%, 33% 100%, 38% 80%, 0 80%); } .sip .giu { bottom: 0; height: 53.7%; background: var(--matita); clip-path: polygon(0 0, 38% 0, 33% 21.6%, 67% 21.6%, 62% 0, 100% 0, 100% 100%, 0 100%); }
 .sip .su { animation: cadi .75s var(--gira) both; } .sip .giu { animation: sali .75s var(--gira) both; } @keyframes cadi { from { transform: translateY(-101%); } } @keyframes sali { from { transform: translateY(101%); } } .sip.via .su { transform: translateY(-101%); transition: transform .95s var(--gira); animation: none; } .sip.via .giu { transform: translateY(101%); transition: transform .95s var(--gira); animation: none; }
 html[data-statico] .sip { display: none; } html[data-statico] * { transition: none !important; animation: none !important; }
 
+@media (max-width: 1240px) { .testa > .tel { display: none; } }
 @media (max-width: 1140px) { .apre-giu { width: 236px; } .apre-giu p { font-size: 16px; } .scelta { width: 232px; } .scelta button { font-size: 21px; gap: 14px; } .scelta i { width: 44px; } .nota { width: 226px; } }
 @media (max-width: 900px) {
   .insegna { font-size: 35vw; } .testa nav { display: none; } .testa { padding: 16px var(--pad); } .testa .bt { margin-left: auto; }
-  .smonta { height: 440vh; } .palco { background: #57504a; } .palco > img, .palco > canvas { height: 68%; object-position: 70% 50%; } .apre { top: 92px; max-width: none; right: var(--pad); } .apre h1 { font-size: clamp(46px, 13.4vw, 78px); } .apre-giu { width: auto; right: var(--pad); bottom: 26px; }
+  .palco { background: #57504a; } .palco > img, .palco > canvas { height: 68%; object-position: 70% 50%; } .apre { top: 92px; max-width: none; right: var(--pad); } .apre h1 { font-size: clamp(46px, 13.4vw, 78px); } .apre-giu { width: auto; right: var(--pad); bottom: 26px; }
   .tiri { display: none; } .nota { left: var(--pad) !important; right: var(--pad); top: calc(68% + 30px) !important; width: auto; padding: 0; background: none; color: #fff; } .nota b { font-size: 32px; color: #fff; } .nota span { font-size: 16px; color: rgba(255,255,255,.88); } .chiude { top: 92px; max-width: none; right: var(--pad); } .chiude p { font-size: clamp(42px, 12vw, 70px); }
   .legni-t { max-width: none; right: var(--pad); top: 84px; } .legni img { object-position: 78% 50%; } .scelta { display: grid; grid-template-columns: 1fr 1fr; right: var(--pad); bottom: 24px; width: auto; } .scelta button { min-height: 62px; padding: 0 12px 0 10px; font-size: 19px; gap: 12px; } .scelta button:nth-child(2) { border-top: 0; } .scelta button:nth-child(even) { border-left: 1px solid var(--riga); } .scelta i { width: 34px; height: 40px; }
   .inc h2, .inc .ap, .q1, .q2 { grid-column: 1 / -1; } .q2 .q { flex: none; aspect-ratio: 4 / 3; min-height: 0; } .sch { grid-template-columns: 1fr; } .giunto { grid-template-columns: 1fr; } .giunto li, .giunto li:first-child { padding: 28px 0; border-left: 0; border-bottom: 1px solid var(--riga); }
-  .lav-t { display: block; } .lav-t p { margin-top: 18px; } .vie { grid-template-columns: 1fr; } .vie-f { height: 52svh; z-index: 1; } .vie-t { padding: 50px var(--pad) 80px; } .fine > div, .piede .riga { grid-template-columns: 1fr; }
+  .lav-t { display: block; } .lav-t > div { margin-top: 18px; justify-content: space-between; } .fre button { width: 58px; height: 58px; } .testa > .tel { display: none; } .vie { grid-template-columns: 1fr; } .vie-f { height: 46svh; z-index: 1; } .vie li { min-height: 34vh; } .vie-t { padding: 50px var(--pad) 80px; } .fine > div, .piede .riga { grid-template-columns: 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { .sip { display: none; } .smonta { height: auto; } .palco { position: relative; } .nota, .tiri, .chiude { display: none; } .par > span, .apre h1 b, .ta, .ta img, .giunto .a, .giunto .b { transform: none !important; clip-path: none !important; transition: none !important; } .apre-giu { opacity: 1; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sip { display: none; } .nota, .tiri, .chiude { display: none; } .par > span, .apre h1 b, .ta, .ta img, .giunto .a, .giunto .b { transform: none !important; clip-path: none !important; transition: none !important; } .apre-giu { opacity: 1; transition: none; } .vie-f i, .vie-f img { transition: none; } }
 </style>
 </head>
 <body>
@@ -112,8 +118,9 @@ html[data-statico] .sip { display: none; } html[data-statico] * { transition: no
 
 <header class="testa">
   <a class="logo" href="#" aria-label="Ferri, torna all'inizio"><svg aria-hidden="true"><use href="#m"/></svg><b>Ferri</b></a>
-  <nav aria-label="Principale"><a class="ln" href="#legni">I legni</a><a class="ln" href="#incastri">Gli incastri</a><a class="ln" href="#lavori">I lavori</a><a class="ln" href="#come">Come si lavora</a></nav>
-  <a class="bt" href="#sopralluogo">Chiedi un sopralluogo</a>
+  <nav aria-label="Principale"><a class="ln" href="#legni">I legni</a><a class="ln" href="#incastri">La lavorazione</a><a class="ln" href="#mobili">I mobili</a><a class="ln" href="#come">Come funziona</a></nav>
+  <a class="tel" href="tel:+390300184593">030 018 4593</a>
+  <a class="bt" href="#sopralluogo">Prenota un sopralluogo</a>
 </header>
 
 <main>
@@ -121,21 +128,21 @@ html[data-statico] .sip { display: none; } html[data-statico] * { transition: no
     <div class="palco">
       <img src="img/credenza-noce.webp" alt="Credenza in noce con ante a mezze canne e tre cassetti, contro una parete illuminata dal sole" width="2000" height="1125" fetchpriority="high">
       <canvas aria-hidden="true"></canvas>
-      <div class="apre"><h1 class="gr"><span><b>Cucine e mobili</b></span><span><b>fatti a incastro.</b></span></h1></div>
-      <div class="apre-giu"><p>Falegnameria Ferri, dal 1978. Disegniamo, costruiamo e montiamo noi: cucine, credenze, librerie e porte.</p><a class="bt" href="#sopralluogo">Chiedi un sopralluogo<svg viewBox="0 0 18 18"><path d="M2 9h13M10 4l5 5-5 5"/></svg></a></div>
+      <div class="apre"><h1 class="gr"><span><b>Mobili che restano</b></span><span><b>in famiglia.</b></span></h1></div>
+      <div class="apre-giu"><p>Cucine, librerie, armadi, tavoli e porte su misura. Li disegniamo con te e li costruiamo nel nostro laboratorio, dal 1978.</p><a class="bt" href="#sopralluogo">Prenota un sopralluogo<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg></a></div>
       <svg class="tiri" aria-hidden="true"></svg>
-      <div class="nota" data-x=".40" data-y=".226" data-nx=".034" data-ny=".13" data-v="lato"><b>Un piano solo</b><span>186 centimetri dalla stessa tavola: la vena non si interrompe.</span></div>
-      <div class="nota" data-x=".153" data-y=".655" data-nx=".034" data-ny=".36" data-v="sotto"><b>Code di rondine</b><span>Tengono la cassa senza viti. Più tiri, più stringono.</span></div>
-      <div class="nota" data-x=".575" data-y=".452" data-nx=".79" data-ny=".28" data-v="lato"><b>Cassetti in frassino</b><span>Massello anche dove non si vede, con lo stesso incastro.</span></div>
-      <div class="nota" data-x=".80" data-y=".66" data-nx=".79" data-ny=".79" data-v="sopra"><b>Mezze canne</b><span>Trentacinque per anta, tornite e incollate una accanto all'altra.</span></div>
-      <div class="chiude"><p class="gr">E si richiude senza una vite.</p></div>
+      <div class="nota" data-x=".40" data-y=".226" data-nx=".034" data-ny=".13" data-v="lato"><b>Un piano tutto intero</b><span>La venatura corre da un capo all'altro, senza interruzioni.</span></div>
+      <div class="nota" data-x=".153" data-y=".655" data-nx=".034" data-ny=".36" data-v="sotto"><b>Code di rondine</b><span>Tagliati a mano, reggono il mobile da soli.</span></div>
+      <div class="nota" data-x=".575" data-y=".452" data-nx=".79" data-ny=".28" data-v="lato"><b>Cassetti in massello</b><span>Frassino vero anche dentro, dove di solito si risparmia.</span></div>
+      <div class="nota" data-x=".80" data-y=".66" data-nx=".79" data-ny=".79" data-v="sopra"><b>Ante a mezze canne</b><span>Trentacinque listelli per anta, posati uno per uno.</span></div>
+      <div class="chiude"><p class="gr">Ogni pezzo al suo posto, senza una vite.</p></div>
     </div>
   </section>
 
   <section class="legni" id="legni">
     <figure><img class="sopra" data-l="noce" src="img/credenza-noce.webp" alt="La credenza in noce" loading="lazy"><img data-l="rovere" data-src="img/credenza-rovere.webp" alt="La credenza in rovere"><img data-l="ciliegio" data-src="img/credenza-ciliegio.webp" alt="La credenza in ciliegio"><img data-l="nero" data-src="img/credenza-nero.webp" alt="La credenza in frassino nero"></figure>
     <i class="pialla" aria-hidden="true"></i>
-    <div class="legni-t"><h2 class="gr h2 pa">Scegli il legno.</h2><p aria-live="polite">Noce: scuro e caldo, schiarisce un poco con gli anni. Il più richiesto per le credenze.</p></div>
+    <div class="legni-t"><h2 class="gr h2 pa">In che legno la vorresti?</h2><p aria-live="polite">Noce. Caldo ed elegante, sta bene con tutto. È il più richiesto in soggiorno.</p></div>
     <div class="scelta" role="group" aria-label="Legno della credenza">
       <button type="button" data-l="noce" aria-pressed="true"><i style="--c:url(img/t-noce.webp)"></i>Noce</button>
       <button type="button" data-l="rovere" aria-pressed="false"><i style="--c:url(img/t-rovere.webp)"></i>Rovere</button>
@@ -146,54 +153,60 @@ html[data-statico] .sip { display: none; } html[data-statico] * { transition: no
 
   <section class="inc" id="incastri">
     <div class="inc-g">
-      <h2 class="gr h2 pa">L'incastro si vede, e deve vedersi.</h2>
-      <p class="ap">Una vite si allenta, un incastro no: il legno si muove con le stagioni e il giunto si muove con lui. Per questo lo lasciamo in vista, sugli spigoli, dove lo tocchi ogni giorno.</p>
+      <h2 class="gr h2 pa">La qualità si vede dagli spigoli.</h2>
+      <p class="ap">Passaci un dito: il legno entra nel legno e non c'è una vite in vista. Lavoriamo così dal 1978, perché un mobile fatto bene deve poter passare ai figli.</p>
       <figure class="q q1 ta"><img src="img/det-code.webp" alt="Lo spigolo della credenza con le code di rondine a vista" loading="lazy" width="1200" height="1500"></figure>
       <div class="q2"><figure class="q ta"><img src="img/det-cassetto.webp" alt="Un cassetto aperto: fronte in noce e scatola in frassino" loading="lazy" width="1600" height="1000"></figure>
-        <div class="sch"><div><h3>Fuori noce, dentro frassino</h3><p>Il frassino è chiaro, liscio e non lascia odore sulla biancheria.</p></div><div><h3>Olio, non vernice</h3><p>Si rinnova con un panno. Un graffio si leva, non si nasconde.</p></div></div></div>
+        <div class="sch"><div><h3>Bello anche dentro</h3><p>Apri un cassetto e trovi frassino massello, chiaro e liscio come la seta.</p></div><div><h3>Finito a olio</h3><p>Il legno resta vivo al tatto, e un graffio si sistema con un panno.</p></div></div></div>
       <ul class="giunto">
-        <li style="--ax:0;--ay:-26px;--bx:0;--by:26px"><svg viewBox="4 0 292 170" preserveAspectRatio="xMinYMid" aria-hidden="true"><path class="a" d="M10 8h280v62H202l14 42H84l14-42H10z" fill="#161310"/><path class="b" d="M10 72h86l-14 42h136l-14-42h86v90H10z" fill="#bd3a22"/></svg><h3>Coda di rondine</h3><p>Per cassetti e casse. La forma a ventaglio impedisce ai pezzi di sfilarsi.</p></li>
-        <li style="--ax:-34px;--ay:0;--bx:34px;--by:0"><svg viewBox="4 0 292 170" preserveAspectRatio="xMinYMid" aria-hidden="true"><path class="a" d="M4 46h118v22h72v34h-72v22H4z" fill="#161310"/><path class="b" d="M124 6h104v158H124v-38h0v-22h72V66h-72V44z" fill="#bd3a22"/></svg><h3>Tenone e mortasa</h3><p>Per telai, gambe e porte. È quello che regge il peso, da sempre.</p></li>
-        <li style="--ax:0;--ay:-24px;--bx:0;--by:24px"><svg viewBox="4 0 292 170" preserveAspectRatio="xMinYMid" aria-hidden="true"><path class="a" d="M10 8h280v76h-40V52h-40v32h-40V52h-40v32H90V52H50v32H10z" fill="#161310"/><path class="b" d="M10 86h42V54h36v32h44V54h36v32h44V54h36v32h42v76H10z" fill="#bd3a22"/></svg><h3>A pettine</h3><p>Per scatole e ripiani. Tanti denti, tanta colla, nessun gioco.</p></li>
+        <li style="--ax:0;--ay:-26px;--bx:0;--by:26px"><svg viewBox="4 0 292 170" preserveAspectRatio="xMinYMid" aria-hidden="true"><path class="a" d="M10 8h280v62H202l14 42H84l14-42H10z" fill="#161310"/><path class="b" d="M10 72h86l-14 42h136l-14-42h86v90H10z" fill="#bd3a22"/></svg><h3>Coda di rondine</h3><p>Per credenze e cassetti. Una volta chiusa, non si sfila più.</p></li>
+        <li style="--ax:-34px;--ay:0;--bx:34px;--by:0"><svg viewBox="4 0 292 170" preserveAspectRatio="xMinYMid" aria-hidden="true"><path class="a" d="M4 46h118v22h72v34h-72v22H4z" fill="#161310"/><path class="b" d="M124 6h104v158H124v-38h0v-22h72V66h-72V44z" fill="#bd3a22"/></svg><h3>Tenone e mortasa</h3><p>Per tavoli, letti e porte: è la giunzione che regge i pesi.</p></li>
+        <li style="--ax:0;--ay:-24px;--bx:0;--by:24px"><svg viewBox="4 0 292 170" preserveAspectRatio="xMinYMid" aria-hidden="true"><path class="a" d="M10 8h280v76h-40V52h-40v32h-40V52h-40v32H90V52H50v32H10z" fill="#161310"/><path class="b" d="M10 86h42V54h36v32h44V54h36v32h44V54h36v32h42v76H10z" fill="#bd3a22"/></svg><h3>A pettine</h3><p>Per ripiani e contenitori, precisa al decimo di millimetro.</p></li>
       </ul>
     </div>
   </section>
 
-  <section class="lav" id="lavori">
-    <div class="lav-t"><h2 class="gr h2 pa">In casa di qualcuno.</h2><p>Niente di quello che vedi si può ordinare da un catalogo: le misure sono quelle di una stanza sola. Trascina per vederle.</p></div>
-    <div class="bin" tabindex="0" role="group" aria-label="Lavori, scorri di lato">
-      <article class="pz o"><div><img src="img/cucina.webp" alt="Cucina in rovere con isola e piano nero" loading="lazy"></div><h3>Cucina con isola</h3><p>Rovere, piano in pietra nera</p></article>
-      <article class="pz v"><div><img src="img/noce.webp" alt="Parete di cucina in noce con frigorifero a vista" loading="lazy"></div><h3>Parete attrezzata</h3><p>Noce, ante a tutta altezza</p></article>
-      <article class="pz o"><div><img src="img/rustica.webp" alt="Cucina con tavolo in legno grezzo e lampade intrecciate" loading="lazy"></div><h3>Tavolo per otto</h3><p>Castagno recuperato da un fienile</p></article>
-      <article class="pz v"><div><img src="img/det-canne.webp" alt="Anta a mezze canne in noce" loading="lazy"></div><h3>Anta a mezze canne</h3><p>Noce, la stessa della credenza</p></article>
-    </div>
+  <section class="lav" id="mobili">
+    <div class="lav-t"><h2 class="gr h2 pa">Per ogni stanza di casa.</h2><div><p>Dalla cucina alla camera, ogni mobile nasce sulle misure della tua stanza.</p>
+      <div class="fre"><button type="button" aria-label="Mobili precedenti" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Altri mobili"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button></div></div></div>
+    <div class="bin" tabindex="0" role="group" aria-label="I nostri mobili: usa le frecce per vederli tutti"><div class="treno">
+      <article class="pz o"><div><img src="img/cucina.webp" alt="Cucina in rovere con isola e piano nero" loading="lazy" draggable="false"></div><h3>Cucina con isola</h3><p>Rovere e pietra nera</p></article>
+      <article class="pz v"><div><img src="img/m-libreria.webp" alt="Libreria in rovere piena di libri, con vani chiusi in basso" loading="lazy" draggable="false"></div><h3>Libreria a parete</h3><p>Rovere, con vani chiusi in basso</p></article>
+      <article class="pz o"><div><img src="img/m-tavolo.webp" alt="Tavolo in noce con la sua panca" loading="lazy" draggable="false"></div><h3>Tavolo con panca</h3><p>Noce, otto posti comodi</p></article>
+      <article class="pz v"><div><img src="img/m-armadio.webp" alt="Armadio in ciliegio a quattro ante" loading="lazy" draggable="false"></div><h3>Armadio</h3><p>Ciliegio, maniglie in ottone</p></article>
+      <article class="pz v"><div><img src="img/noce.webp" alt="Cucina in noce con ante a tutta altezza" loading="lazy" draggable="false"></div><h3>Cucina in noce</h3><p>Ante a tutta altezza</p></article>
+      <article class="pz v"><div><img src="img/m-scrivania.webp" alt="Scrivania in frassino nero con tre cassetti" loading="lazy" draggable="false"></div><h3>Scrivania</h3><p>Frassino nero, tre cassetti</p></article>
+      <article class="pz v"><div><img src="img/m-porta.webp" alt="Porta interna in rovere con pannelli a mezze canne" loading="lazy" draggable="false"></div><h3>Porta interna</h3><p>Rovere, pannelli a mezze canne</p></article>
+      <article class="pz o"><div><img src="img/rustica.webp" alt="Cucina di campagna con tavolo in legno massiccio" loading="lazy" draggable="false"></div><h3>Cucina di campagna</h3><p>Castagno recuperato</p></article>
+      <article class="pz v altro"><a href="#sopralluogo"><b class="gr">Hai in mente altro?</b><span>Letti, panche, boiserie, scale: raccontaci cosa ti serve.</span><i><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg></i></a></article>
+    </div></div>
     <div class="metro" aria-hidden="true"><i></i></div>
   </section>
 
   <section class="vie" id="come">
-    <div class="vie-f"><img src="img/bottega.webp" alt="Il laboratorio con i banchi da lavoro" loading="lazy"><img src="img/mani.webp" alt="Un falegname lavora una tavola al banco" loading="lazy"></div>
-    <div class="vie-t"><h2 class="gr pa">Dal metro al montaggio, le stesse persone.</h2>
+    <div class="vie-f"><i class="on"><img src="img/f-sopralluogo.webp" alt="Le misure del mobile segnate sulla parete, con il metro da falegname" loading="lazy"></i><i><img src="img/f-disegno.webp" alt="Il disegno della credenza con i campioni di legno" loading="lazy"></i><i><img src="img/mani.webp" alt="Un falegname lavora una tavola al banco" loading="lazy"></i><i><img src="img/f-montaggio.webp" alt="La credenza finita, al suo posto nella stanza" loading="lazy"></i></div>
+    <div class="vie-t"><h2 class="gr pa">Tu scegli, al resto pensiamo noi.</h2>
       <ol>
-        <li><h3>Sopralluogo<small>un'ora, a casa tua</small></h3><p>Prendiamo le misure e guardiamo come usi la stanza. È gratuito, anche se poi non se ne fa niente.</p></li>
-        <li><h3>Disegno<small>due settimane</small></h3><p>Ricevi i disegni, i campioni di legno e un prezzo scritto. Si cambia finché non ti convince.</p></li>
-        <li><h3>Banco<small>da sei a dieci settimane</small></h3><p>Tagliamo, incastriamo, oliamo. Puoi passare a vedere il tuo mobile quando è ancora in pezzi.</p></li>
-        <li><h3>Montaggio<small>da uno a tre giorni</small></h3><p>Lo portiamo e lo montiamo noi. Torniamo dopo un inverno a regolare le ante: il legno si sarà mosso.</p></li>
+        <li class="on"><h3>Veniamo da te<small>un'ora, gratis</small></h3><p>Misuriamo la stanza, ascoltiamo le tue idee e ti diciamo subito cosa si può fare.</p></li>
+        <li><h3>Lo vedi su carta<small>in due settimane</small></h3><p>Ricevi il disegno, i campioni di legno da toccare e un preventivo chiaro. Si parte solo quando ti piace.</p></li>
+        <li><h3>Lo costruiamo<small>da sei a dieci settimane</small></h3><p>Taglio, incastri e finitura nel nostro laboratorio. Se vuoi, passa a vederlo nascere.</p></li>
+        <li><h3>Lo montiamo<small>da uno a tre giorni</small></h3><p>Arriviamo, montiamo e lasciamo pulito. Dopo un anno torniamo a controllare che tutto chiuda alla perfezione.</p></li>
       </ol></div>
   </section>
 
   <section class="fine" id="sopralluogo">
     <div>
-      <div><h2 class="gr h2 pa">Veniamo a misurare.</h2><p class="tx">Scrivi cosa hai in mente, anche in due parole. Ti richiamiamo entro due giorni e fissiamo il sopralluogo.</p>
-        <ul class="prz" aria-label="Prezzi di partenza"><li><span>Credenza come quella in apertura</span><b>da 4.800 €</b></li><li><span>Libreria su misura</span><b>da 3.200 €</b></li><li><span>Cucina completa</span><b>da 14.000 €</b></li></ul></div>
-      <form class="mod" novalidate><label>Come ti chiami<input type="text" name="nome" placeholder="Nome e cognome" autocomplete="off"></label><label>Dove abiti<input type="text" name="comune" placeholder="Comune" autocomplete="off"></label><label>Cosa ti serve<select name="cosa"><option>Una cucina</option><option>Una credenza o un mobile</option><option>Una libreria</option><option>Porte interne</option></select></label><button class="bt" type="submit">Chiedi un sopralluogo<svg viewBox="0 0 18 18"><path d="M2 9h13M10 4l5 5-5 5"/></svg></button><p role="status"></p></form>
+      <div><h2 class="gr h2 pa">Raccontaci la tua stanza.</h2><p class="tx">Bastano due righe. Ti richiamiamo entro due giorni e fissiamo il sopralluogo, gratuito e senza impegno.</p>
+        <p class="chiama"><span>Preferisci parlarne a voce?</span><a class="tel" href="tel:+390300184593">030 018 4593</a><small>Dal lunedì al venerdì, 8–12 e 14–18</small></p></div>
+      <form class="mod" novalidate><label>Il tuo nome<input type="text" name="nome" placeholder="Nome e cognome" autocomplete="off"></label><label>Dove si trova la casa<input type="text" name="comune" placeholder="Comune" autocomplete="off"></label><label>Cosa vorresti<select name="cosa"><option>Una cucina</option><option>Una libreria</option><option>Un armadio</option><option>Un tavolo</option><option>Una credenza o un altro mobile</option><option>Porte interne</option></select></label><button class="bt" type="submit">Prenota un sopralluogo<svg viewBox="0 0 18 18"><path d="M2 9h13M10 4l5 5-5 5"/></svg></button><p role="status"></p></form>
     </div>
   </section>
 </main>
 
 <footer class="piede">
-  <div class="riga"><a class="logo" href="#" style="color:#f4f4f2;align-self:start"><svg aria-hidden="true"><use href="#m"/></svg><b>Ferri</b></a><div><h3>Il laboratorio</h3><p>Dal lunedì al venerdì, 8–12 e 14–18<br>Il sabato su appuntamento</p></div><div><h3>Cosa costruiamo</h3><p>Cucine, credenze, librerie,<br>tavoli e porte interne</p></div></div>
+  <div class="riga"><a class="logo" href="#" style="color:#f4f4f2;align-self:start"><svg aria-hidden="true"><use href="#m"/></svg><b>Ferri</b></a><div><h3>Contatti</h3><p><a class="tel" href="tel:+390300184593">030 018 4593</a><br><small>Dal lunedì al venerdì, 8–12 e 14–18</small></p></div><div><h3>Cosa costruiamo</h3><p>Cucine, librerie, armadi, credenze,<br>tavoli, scrivanie e porte interne</p></div></div>
   <div class="insegna" aria-hidden="true">Ferri 1978</div>
-  <p class="demo">Sito dimostrativo realizzato da Kalibro Digital Studio: la falegnameria, i lavori e i prezzi sono inventati.</p>
+  <p class="demo">Sito dimostrativo realizzato da Kalibro Digital Studio: la falegnameria, i lavori e il numero di telefono sono inventati.</p>
 </footer>
 
 <script>
@@ -209,12 +222,42 @@ html[data-statico] .sip { display: none; } html[data-statico] * { transition: no
   const ig = new IntersectionObserver((en) => en.forEach((e) => e.isIntersecting && e.target.classList.add('on')), { rootMargin: '0px 0px -30% 0px' }); $$('.giunto li').forEach((e, i) => { $$('.a, .b', e).forEach((p) => { p.style.transitionDelay = `${i * 140}ms`; }); ig.observe(e); });
 
   /* testata: si nasconde scendendo, torna salendo */
-  const testa = $('.testa'); let yP = scrollY;
-  addEventListener('scroll', () => { const y = scrollY, dentro = y < $('.smonta').offsetHeight - innerHeight; testa.classList.toggle('via', y > yP + 2 && y > 120); if (y < yP - 2) testa.classList.remove('via'); testa.classList.toggle('piena', !dentro && y < yP); yP = y; }, { passive: true });
+  const testa = $('.testa'), leg0 = $('.legni'); let yP = scrollY;
+  addEventListener('scroll', () => { const y = scrollY, dentro = y < $('.smonta').offsetHeight + leg0.offsetHeight - 90; testa.classList.toggle('via', y > yP + 2 && y > 120); if (y < yP - 2) testa.classList.remove('via'); testa.classList.toggle('piena', !dentro && y < yP); yP = y; }, { passive: true });
 
-  /* ==================== la credenza che si smonta: 96 fotogrammi guidati dallo scorrimento ====================
+  /* ==================== un gesto, un'animazione intera ====================
+     La sezione sta in cima alla pagina ed è alta uno schermo. Basta un colpo leggero (rotella, dito o tastiera): la pagina resta
+     ferma, l'animazione parte e arriva sempre in fondo. Finita, si riprende a scorrere normalmente. */
+  const momento = (sez, { tappe, vai, azzera, attivo = () => true }) => {
+    let tappa = 0, corre = false, finito = 0, uW = 0, uD = 0, tY = null, preso = false, giro = 0;
+    const qui = () => attivo() && Math.abs(sez.getBoundingClientRect().top) < 4;
+    const parte = async (a) => { const g = ++giro; corre = true; tappa = a; await vai(a); if (g === giro) { corre = false; finito = performance.now(); } };
+    const puo = (giu) => (giu ? tappa < tappe : tappa > 0);
+    addEventListener('wheel', (e) => {
+      if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !qui()) return;
+      const now = performance.now(), d = Math.abs(e.deltaY), nuovo = now - uW > 130 || d > uD * 1.4 + 6, giu = e.deltaY > 0; uW = now; uD = d;
+      if (corre) { e.preventDefault(); return; }
+      if (!nuovo && now - finito < 900) { e.preventDefault(); return; }   // la coda d'inerzia del trackpad non conta come un altro gesto
+      if (puo(giu)) { e.preventDefault(); parte(giu ? tappa + 1 : 0); }
+    }, { passive: false });
+    sez.addEventListener('touchstart', (e) => { tY = e.touches.length === 1 ? e.touches[0].clientY : null; preso = false; }, { passive: true });
+    sez.addEventListener('touchmove', (e) => {
+      if (tY === null || e.touches.length > 1 || !qui()) return; const d = tY - e.touches[0].clientY;
+      if (!(corre || preso || (d && puo(d > 0)))) return; if (e.cancelable) e.preventDefault();
+      if (!corre && !preso && Math.abs(d) > 8) { preso = true; parte(d > 0 ? tappa + 1 : 0); }
+    }, { passive: false });
+    addEventListener('keydown', (e) => {
+      const giu = ['ArrowDown', 'PageDown', ' '].includes(e.key) && !e.shiftKey, su = ['ArrowUp', 'PageUp', 'Home'].includes(e.key);
+      if (!(giu || su) || !qui() || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || (e.key === ' ' && e.target.closest?.('a, button'))) return;
+      if (corre) e.preventDefault(); else if (puo(giu)) { e.preventDefault(); parte(giu ? tappa + 1 : 0); }
+    });
+    // uscita dallo schermo: si rimette all'inizio senza farsi vedere
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting && tappa) { giro++; corre = false; tappa = 0; azzera(); } }).observe(sez);
+  };
+
+  /* ==================== la credenza che si apre e si richiude: 96 fotogrammi a tempo, un gesto per aprire e uno per chiudere ====================
      I file si scaricano come blob (prima uno ogni otto, poi tutti) e si decodificano fuori dal filo principale, solo quelli vicini.
-     Tra un fotogramma e l'altro c'è una dissolvenza, e la posizione insegue lo scorrimento: il movimento resta continuo. */
+     Tra un fotogramma e l'altro c'è una dissolvenza. Se un fotogramma non è ancora arrivato l'orologio aspetta: il movimento non salta. */
   const smonta = $('.smonta'), palco = $('.palco'), cv = $('.palco canvas'), N = 96;
   const cl = (x) => Math.max(0, Math.min(1, x)), ss = (a, b, x) => { const k = cl((x - a) / (b - a)); return k * k * (3 - 2 * k); };
   const note = $$('.nota'), tiri = $('.tiri'), apre = $('.apre'), giu = $('.apre-giu'), chiude = $('.chiude');
@@ -232,9 +275,9 @@ html[data-statico] .sip { display: none; } html[data-statico] * { transition: no
     // da chiusa la credenza sta a destra, da aperta al centro: il taglio segue il soggetto
     const taglio = (k) => { const s = Math.max(W / 1600, H / 900) , w = 1600 * s, h = 900 * s, fx = tel() ? .78 - .28 * k + pan : .62 - .12 * k; return { x: (W - w) * fx, y: (H - h) * .5, w, h }; };
     const scarica = async (i) => { if (blob[i]) return; try { blob[i] = await (await fetch(`film/${String(i).padStart(3, '0')}.webp`)).blob(); } catch { /* si usa il vicino */ } };
-    const decodifica = (c) => { for (let i = 0; i < N; i++) { const vicino = Math.abs(i - c) < 22; if (vicino && blob[i] && !bmp[i] && !incorso.has(i) && incorso.size < 6) { incorso.add(i); createImageBitmap(blob[i]).then((b) => { bmp[i] = b; incorso.delete(i); ultima = -1; }).catch(() => incorso.delete(i)); } else if (!vicino && bmp[i] && Math.abs(i - c) > 34) { bmp[i].close(); bmp[i] = null; } } };
+    const decodifica = (c, v) => { const av = tel() ? 14 : 26, di = tel() ? 4 : 8; for (let k = 0; k < N; k++) { const i = v < 0 ? N - 1 - k : k, d = (i - c) * (v || 1), vicino = v ? d > -di && d < av : Math.abs(d) < av * .7; if (vicino && blob[i] && !bmp[i] && !incorso.has(i) && incorso.size < 8) { incorso.add(i); createImageBitmap(blob[i]).then((b) => { bmp[i] = b; incorso.delete(i); ultima = -1; }).catch(() => incorso.delete(i)); } else if (bmp[i] && Math.abs(i - c) > av + 8) { bmp[i].close(); bmp[i] = null; } } };
     const pronto = (i) => { for (let d = 0; d < N; d++) { if (bmp[i - d]) return i - d; if (bmp[i + d]) return i + d; } return -1; };
-    let p = 0, ultima = -1, vis = true, raf = 0, t0 = 0, acc = -1;
+    let f = 0, ultima = -1, vis = true, raf = 0, t0 = 0, acc = -1, corsa = null, fermo0 = 0, giroN = 0;
     const disegna = (f) => {
       const k = f / (N - 1), q = taglio(k), a = Math.floor(f), b = Math.min(N - 1, a + 1), m = f - a;
       if (bmp[a] && bmp[b]) { cx.globalAlpha = 1; cx.drawImage(bmp[a], q.x, q.y, q.w, q.h); if (m > .02) { cx.globalAlpha = m; cx.drawImage(bmp[b], q.x, q.y, q.w, q.h); } }
@@ -243,26 +286,41 @@ html[data-statico] .sip { display: none; } html[data-statico] * { transition: no
     };
     const passo = (now) => {
       raf = 0; if (!vis || document.hidden) return; const dt = Math.min(60, now - t0); t0 = now;
-      const r = smonta.getBoundingClientRect(), meta = cl(-r.top / (r.height - palco.clientHeight)); p += (meta - p) * (1 - Math.exp(-dt / 120)); if (Math.abs(meta - p) < .0002) p = meta;
-      const f = (ss(.05, .46, p) - ss(.76, .97, p)) * (N - 1); decodifica(f);
+      let v = 1;
+      if (corsa) {
+        v = Math.sign(corsa.a - corsa.da) || 1; const x1 = Math.min(1, (corsa.t + Math.min(34, dt)) / corsa.dura), f1 = corsa.da + (corsa.a - corsa.da) * morbida(x1), n = Math.round(f1);
+        if (bmp[n] || bmp[n - v] || bmp[n + v] || (fermo0 += dt) > 500) { corsa.t += Math.min(34, dt); f = f1; if (bmp[n]) fermo0 = 0; if (x1 >= 1) { f = corsa.a; const ok = corsa.ok; corsa = null; ok(); } }
+      } else if (f > N / 2) v = -1;
+      decodifica(f, v);
       const pt = tel() && acc >= 0 ? PAN[acc] : 0; if (Math.abs(pt - pan) > .001) { pan += (pt - pan) * (1 - Math.exp(-dt / 190)); ultima = -1; } else pan = pt;
       if (Math.abs(f - ultima) > .01 && disegna(f)) { ultima = f; cv.classList.add('ok'); }
-      const o = 1 - ss(.02, .13, p); apre.style.opacity = giu.style.opacity = o.toFixed(3); apre.style.transform = `translate3d(0, ${(-(1 - o) * 70).toFixed(1)}px, 0)`; giu.style.transform = `translate3d(0, ${((1 - o) * 40).toFixed(1)}px, 0)`; giu.style.pointerEvents = o < .4 ? 'none' : '';
-      if (p > .005) giu.style.transition = 'none';
-      const n = tel() ? Math.floor(cl((p - .42) / .34) * 4.001) : 0;
-      if (!tel()) note.forEach((x, i) => { const on = p > .41 + i * .045 && p < .755; if (x.classList.contains('on') !== on) { x.classList.toggle('on', on); g[i]?.classList.toggle('on', on); } });
-      else { const k = p > .42 && p < .76 ? Math.min(3, n) : -1; if (k !== acc) { acc = k; note.forEach((x, i) => x.classList.toggle('on', i === k)); } }
-      const z = ss(.9, .98, p); chiude.style.opacity = z.toFixed(3); chiude.style.transform = `translate3d(0, ${((1 - z) * 40).toFixed(1)}px, 0)`;
       raf = requestAnimationFrame(passo);
     };
+    const morbida = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) * .55 + x * x * (3 - 2 * x) * .45, aspetta = (ms) => new Promise((k) => setTimeout(k, ms));
+    const film = (a, dura) => new Promise((ok) => { corsa?.ok(); corsa = { da: f, a, t: 0, dura: Math.max(1, dura), ok }; fermo0 = 0; via(); });
+    // sul computer i cartellini compaiono tutti, uno dopo l'altro; sul telefono uno alla volta, e l'inquadratura va sul pezzo
+    const cartellini = (si) => {
+      clearInterval(giroN); const accendi = (i, on) => { note[i].classList.toggle('on', on); g[i]?.classList.toggle('on', on); };
+      if (!si) { acc = -1; note.forEach((_, i) => { note[i].style.transitionDelay = ''; accendi(i, false); }); return; }
+      if (tel()) { const uno = () => { acc = (acc + 1) % note.length; note.forEach((_, i) => accendi(i, i === acc)); }; acc = -1; uno(); giroN = setInterval(uno, 2600); } else note.forEach((_, i) => setTimeout(() => palco.dataset.t === '1' && accendi(i, true), i * 170));
+    };
+    momento(smonta, {
+      tappe: 2,
+      vai: async (a) => {
+        palco.dataset.t = a; testa.classList.toggle('via', a === 1);
+        if (a === 1) { const fine = film(N - 1, 2700); await aspetta(2150); if (palco.dataset.t === '1') cartellini(true); await fine; await aspetta(350); }
+        else { cartellini(false); await film(0, a === 2 ? 2300 : 1700 * f / (N - 1)); }
+      },
+      azzera: () => { corsa?.ok(); corsa = null; f = 0; pan = 0; palco.dataset.t = 0; cartellini(false); ultima = -1; decodifica(0, 1); const b = () => { if (vis) return; if (bmp[0]) { disegna(0); ultima = 0; } else setTimeout(b, 60); }; b(); },
+    });
     const via = () => { if (!raf && vis && !document.hidden) { t0 = performance.now(); raf = requestAnimationFrame(passo); } };
-    misura(); new ResizeObserver(misura).observe(palco); document.fonts.ready.then(misura);
+    palco.dataset.t = 0; misura(); new ResizeObserver(misura).observe(palco); document.fonts.ready.then(misura);
     new IntersectionObserver(([e]) => { vis = e.isIntersecting; via(); }).observe(smonta); document.addEventListener('visibilitychange', via);
     (async () => { await scarica(0); via(); for (const passoN of [8, 4, 2, 1]) { const L = []; for (let i = 0; i < N; i += passoN) if (!blob[i]) L.push(i); let k = 0; await Promise.all(Array.from({ length: 6 }, async () => { while (k < L.length) await scarica(L[k++]); })); } })();
   }
 
   /* i legni: il nuovo legno passa come una pialla, da sinistra a destra */
-  const TX = { noce: 'Noce: scuro e caldo, schiarisce un poco con gli anni. Il più richiesto per le credenze.', rovere: 'Rovere: duro, con la vena aperta. Regge una cucina usata tutti i giorni.', ciliegio: 'Ciliegio: parte chiaro e si scalda con la luce. In un anno cambia colore da solo.', nero: 'Frassino nero: tinto a mano, la vena resta viva sotto il colore.' };
+  const TX = { noce: 'Noce. Caldo ed elegante, sta bene con tutto. È il più richiesto in soggiorno.', rovere: 'Rovere. Chiaro, luminoso e resistente: perfetto per una cucina vissuta ogni giorno.', ciliegio: 'Ciliegio. Nasce rosato e si scalda con la luce: tra un anno sarà ancora più bello.', nero: 'Frassino nero. Deciso e moderno, con una venatura che si sente sotto le dita.' };
   const leg = $('.legni'), riga = $('.pialla'), tx = $('.legni-t p'); let in2 = null;
   const pre = () => $$('img[data-src]', leg).forEach((i) => { i.src = i.dataset.src; i.removeAttribute('data-src'); i.decode?.().catch(() => {}); });
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { pre(); o.disconnect(); } }, { rootMargin: '120% 0px' }).observe(leg);
@@ -275,16 +333,48 @@ html[data-statico] .sip { display: none; } html[data-statico] * { transition: no
     in2 = [nuovo.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], op), riga.animate([{ transform: 'translateX(0)', opacity: 1 }, { transform: `translateX(${leg.clientWidth}px)`, opacity: 1 }], op)];
   }));
 
-  /* il binario dei lavori: si trascina con inerzia, il metro segna dove sei */
-  const bin = $('.bin'), ago = $('.metro i'); let giuX = null, vx = 0, ux = 0, rb = 0;
-  const segna = () => { ago.style.transform = `translateX(${(bin.scrollLeft / Math.max(1, bin.scrollWidth - bin.clientWidth)) * (ago.parentElement.clientWidth - 3)}px)`; }; bin.addEventListener('scroll', segna, { passive: true }); segna();
-  bin.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; giuX = e.clientX; ux = giuX; vx = 0; cancelAnimationFrame(rb); bin.setPointerCapture(e.pointerId); bin.classList.add('tira'); });
-  bin.addEventListener('pointermove', (e) => { if (giuX === null) return; const d = e.clientX - ux; ux = e.clientX; vx = vx * .6 + d * .4; bin.scrollLeft -= d; });
-  const molla = () => { if (giuX === null) return; giuX = null; const f = () => { vx *= .94; bin.scrollLeft -= vx; if (Math.abs(vx) > .4) rb = requestAnimationFrame(f); else bin.classList.remove('tira'); }; f(); }; ['pointerup', 'pointercancel'].forEach((x) => bin.addEventListener(x, molla));
+  /* i mobili: un binario mosso solo con transform. Si trascina, si usa con le frecce, la tastiera o il trackpad, e si ferma sempre su un mobile */
+  (() => {
+    const bin = $('.bin'), treno = $('.treno'), ago = $('.metro i'), [ind, ava] = $$('.fre button'), pezzi = $$('.pz', treno);
+    let x = 0, meta = 0, max = 0, tappe = [0], raf = 0, t0 = 0, giu = null, mosso = false, v = 0, uX = 0, uT = 0, ferma = 0, corsaM = 1;
+    const lim = (a) => Math.max(0, Math.min(max, a));
+    const misura = () => { const p = parseFloat(getComputedStyle(treno).paddingLeft); max = Math.max(0, treno.offsetWidth - bin.clientWidth); tappe = [...new Set(pezzi.map((e) => lim(e.offsetLeft - p)))]; corsaM = ago.parentElement.clientWidth - 3; meta = lim(meta); x = calmo ? meta : x; posa(); };
+    const posa = () => { treno.style.transform = `translate3d(${-x}px, 0, 0)`; ago.style.transform = `translate3d(${max ? lim(x) / max * corsaM : 0}px, 0, 0)`; };
+    const stato = () => { ind.disabled = meta <= 1; ava.disabled = meta >= max - 1; };
+    const passo = (now) => { const dt = Math.min(40, now - t0); t0 = now; raf = 0; if (giu === null || !mosso) { x += (meta - x) * (1 - Math.exp(-dt / 135)); if (Math.abs(meta - x) < .15) x = meta; } posa(); if (x !== meta || (giu !== null && mosso)) raf = requestAnimationFrame(passo); };
+    const via = () => { if (calmo) { x = meta; posa(); return; } if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(passo); } };
+    const vaiA = (a) => { meta = lim(a); stato(); via(); };
+    const vicina = (a) => tappe.reduce((m, t) => (Math.abs(t - a) < Math.abs(m - a) ? t : m), tappe[0]);
+    const salta = (d) => vaiA(d > 0 ? tappe.find((t) => t > meta + 8) ?? max : [...tappe].reverse().find((t) => t < meta - 8) ?? 0);
+    ind.addEventListener('click', () => salta(-1)); ava.addEventListener('click', () => salta(1));
+    bin.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); salta(e.key === 'ArrowRight' ? 1 : -1); } });
+    bin.addEventListener('focusin', (e) => { bin.scrollLeft = 0; const p = e.target.closest('.pz'); if (p) vaiA(tappe[Math.min(tappe.length - 1, pezzi.indexOf(p))]); });
+    bin.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); vaiA(meta + e.deltaX); clearTimeout(ferma); ferma = setTimeout(() => vaiA(vicina(meta)), 160); }, { passive: false });
+    bin.addEventListener('pointerdown', (e) => { if (e.button) return; giu = { x: e.clientX, da: x, id: e.pointerId }; mosso = false; v = 0; uX = e.clientX; uT = e.timeStamp; });
+    bin.addEventListener('pointermove', (e) => {
+      if (!giu || e.pointerId !== giu.id) return; const d = e.clientX - giu.x;
+      if (!mosso) { if (Math.abs(d) < 6) return; mosso = true; giu.x = e.clientX; giu.da = x; bin.setPointerCapture(e.pointerId); bin.classList.add('tira'); uX = e.clientX; uT = e.timeStamp; via(); return; }
+      const dt = Math.max(1, e.timeStamp - uT); v = v * .7 + ((e.clientX - uX) / dt) * .3; uX = e.clientX; uT = e.timeStamp;
+      const a = giu.da - d, l = lim(a); x = l + (a - l) * .3;   // oltre i bordi tira meno
+    });
+    const lascia = (e) => { if (!giu) return; giu = null; bin.classList.remove('tira'); if (!mosso) return; if (e.timeStamp - uT > 90) v = 0; const a = x - v * 320; let t = vicina(a); if (Math.abs(v) > .25 && Math.abs(t - vicina(x)) < 1) t = v < 0 ? tappe.find((k) => k > x + 4) ?? max : [...tappe].reverse().find((k) => k < x - 4) ?? 0; vaiA(t); };
+    ['pointerup', 'pointercancel'].forEach((n) => bin.addEventListener(n, lascia)); bin.addEventListener('click', (e) => { if (mosso) { e.preventDefault(); e.stopPropagation(); mosso = false; } }, true); bin.addEventListener('dragstart', (e) => e.preventDefault());
+    new ResizeObserver(() => { misura(); stato(); via(); }).observe(bin); document.fonts.ready.then(() => { misura(); stato(); });
+    // le foto si preparano prima; all'arrivo il binario entra scorrendo da destra, così si capisce che continua di lato
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); $$('img', bin).forEach((i) => { i.loading = 'eager'; i.decode?.().catch(() => {}); }); } }, { rootMargin: '140% 0px' }).observe(bin);
+    if (!calmo) { x = -innerWidth * .34; posa(); new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); via(); } }, { threshold: .25 }).observe(bin); }
+  })();
 
-  /* come si lavora: dal banco in poi cambia la foto */
-  const li = $$('.vie li'), vf = $('.vie-f'); new IntersectionObserver((en) => en.forEach((e) => { const giuL = e.boundingClientRect.top < innerHeight * .6; vf.classList.toggle('due', giuL); }), { rootMargin: '0px 0px -40% 0px', threshold: [0, .01] }).observe(li[2]);
+  /* come funziona: ogni passo ha la sua foto, che cambia quando il passo arriva a metà schermo */
+  (() => {
+    const li = $$('.vie li'), fo = $$('.vie-f i'); let ora = 0, r = 0;
+    const guarda = () => { r = 0; const y = innerHeight * (innerWidth < 900 ? .76 : .6); let k = 0; li.forEach((e, i) => { if (e.getBoundingClientRect().top < y) k = i; }); if (k === ora) return; ora = k; li.forEach((e, i) => e.classList.toggle('on', i === k)); fo.forEach((e, i) => { e.classList.toggle('on', i <= k); e.classList.toggle('passata', i < k); }); };
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); $$('.vie-f img').forEach((i) => { i.loading = 'eager'; i.decode?.().catch(() => {}); }); } }, { rootMargin: '140% 0px' }).observe($('.vie'));
+    addEventListener('scroll', () => { if (!r) r = requestAnimationFrame(guarda); }, { passive: true }); guarda();
+  })();
 
+  // il numero è inventato: non parte nessuna chiamata
+  $$('.tel').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const n = a.parentElement.querySelector('small'); if (n) { n.setAttribute('role', 'status'); n.textContent = 'Sito dimostrativo: il numero è inventato.'; } else { $('.chiama').scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'center' }); } }));
   const form = $('.mod'); form.addEventListener('submit', (e) => { e.preventDefault(); $('p', form).textContent = 'Questo è un sito dimostrativo: la richiesta non viene inviata.'; });
 
   /* il sipario */
