@@ -1,0 +1,5 @@
+# kalibro.it · 10/12/2026 (analisi SEO e GEO, A6). Le demo in /esempi/ restano fuori da Google con il loro noindex.
+User-agent: *
+Allow: /
+
+Sitemap: https://kalibro.it/sitemap.xml
