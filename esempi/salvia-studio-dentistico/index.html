@@ -10,7 +10,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1211'/%3E%3Cpath fill='%2343dcb9' d='M16 27c-.6-5 .3-9.6 3.4-13.4C22 10.4 25 8.8 27.6 8c-.7 3.3-2 7.4-5 10.4-2.4 2.4-4.9 4-6.6 8.6z'/%3E%3Cpath fill='%2343dcb9' opacity='.6' d='M15.2 27c-3.3-3.6-9-5.6-10.6-12 2.6 0 6.4.9 8.8 4 1.6 2.3 1.8 5.4 1.8 8z'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="salvia.css">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="aperture.css">
+<script>document.documentElement.classList.add('js');document.documentElement.dataset.hero='studio';</script>
 </head>
 <body>
 <!--
@@ -41,8 +42,7 @@
 <main id="main">
   <!-- 1 · apertura -->
   <section class="hero" id="top" data-tone="ink" aria-label="Apertura">
-    <canvas class="field" data-field="hero" aria-hidden="true"></canvas>
-    <div class="wrap">
+    <div class="wrap hero-in">
       <h1 class="hero-title" aria-label="Il dentista che ti ascolta.">
         <span class="hl"><span>Il dentista</span></span>
         <span class="hl"><span>che <span class="rot" data-rot="ti ascolta|ti spiega tutto|ti mette a tuo agio" aria-hidden="true"><span class="rot-w">ti ascolta<span class="dot">.</span></span></span></span></span>
@@ -53,17 +53,8 @@
         <a class="btn btn--line" href="#cure" data-magnetic>Scopri le cure <span class="ar"><svg><use href="#i-ar"/></svg><svg><use href="#i-ar"/></svg></span></a>
       </div>
     </div>
-    <div class="hero-foot">
-      <div class="wrap">
-        <div class="stats">
-          <div><b><span data-count="18">18</span></b><span>anni a Iseo</span></div>
-          <div><b><span data-count="6">6</span></b><span>specialisti in studio</span></div>
-          <div><b><span data-count="45">45</span></b><span>minuti di prima visita</span></div>
-        </div>
-        <a class="hero-tel tel" href="tel:+390300412908">030 041 2908</a>
-      </div>
-    </div>
-    <div class="scroll-cue" aria-hidden="true">Scorri<i></i></div>
+    <figure class="hv-stage" aria-hidden="true"><img src="img/apertura-studio.webp" alt="" data-for="studio"></figure>
+    <div class="hv-full" aria-hidden="true"><img src="img/apertura-studio.webp" alt=""><i></i><p>Entra pure,<br>ti stavamo aspettando<span class="dot">.</span></p></div>
     <p class="tap-note" role="status"></p>
   </section>
 
@@ -120,6 +111,7 @@
       <div class="center-cta"><a class="btn btn--ink" href="#prenota" data-magnetic>Prenota una visita <span class="ar"><svg><use href="#i-ar"/></svg><svg><use href="#i-ar"/></svg></span></a></div>
     </div>
   </section>
+
 
   <!-- 5 · come lavoriamo -->
   <section class="sec ink sheet" id="metodo" data-tone="ink">
@@ -305,6 +297,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="campo.js" defer></script>
+<script src="aperture.js" defer></script>
 <script src="salvia.js" defer></script>
 </body>
 </html>

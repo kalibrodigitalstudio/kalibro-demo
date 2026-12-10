@@ -51,3 +51,4 @@ salvia-studio-dentistico/tazza: https://unsplash.com/photos/white-and-blue-tooth
 salvia-studio-dentistico/sorriso3: https://unsplash.com/photos/smiling-woman-B41fY4dhX18
 salvia-studio-dentistico/controllo: https://unsplash.com/photos/dentist-examining-teeth-in-dental-office-BiknMFl7iOw
 Mappa: dati OpenStreetMap (ODbL), disegno Kalibro
+salvia-studio-dentistico/apertura-studio: https://unsplash.com/photos/a-dental-room-with-a-desk-and-chairs-Fdku_oMrDvk

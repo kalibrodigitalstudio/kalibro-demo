@@ -1,0 +1,35 @@
+/* Salvia · apertura "Studio": fondo chiaro, titolo in alto, una finestra sullo studio che un gesto apre a tutto schermo */
+.hero { background: radial-gradient(80% 70% at 50% -10%, rgba(67, 220, 185, .26), rgba(67, 220, 185, 0) 70%), #f4f8f6; color: var(--ink); justify-content: flex-start; }
+.hero .lead { color: var(--muted); }
+.hero .rot { color: var(--mint-deep); }
+.hero .rot .dot { color: var(--ink); }
+.hero .btn--light { background: var(--ink); color: #fff; }
+.hero .btn--light:hover { background: var(--ink-3); }
+.hero .btn--line { color: var(--ink); border-color: rgba(12, 18, 17, .22); }
+.hero .btn--line .ar { background: var(--ink); color: #fff; }
+.hero .btn--line:hover { border-color: rgba(12, 18, 17, .6); }
+.hero .wrap.hero-in { padding-top: calc(var(--hh) + 3.4vh); padding-bottom: 0; }
+.hero h1 { font-size: clamp(44px, .6rem + 5.4vw, 108px); }
+.hero .lead { margin-top: clamp(14px, 2.2vh, 24px); max-width: 40em; }
+.hero .acts { margin-top: clamp(18px, 2.8vh, 30px); }
+.hero-foot, .scroll-cue { display: none; }
+
+.hv-stage { display: block; position: relative; z-index: 1; flex: 1 1 auto; min-height: 24vh; width: min(46vw, 760px); margin: clamp(22px, 3.6vh, 40px) auto 0; border-radius: 26px 26px 0 0; overflow: hidden; }
+.hv-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.hv-full { display: block; position: absolute; inset: 0; z-index: 4; pointer-events: none; clip-path: inset(100% 50% 0 50%); visibility: hidden; }
+.hv-full.on { visibility: visible; }
+.hv-full img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.hv-full i { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(12, 18, 17, .66) 0%, rgba(12, 18, 17, .18) 42%, rgba(12, 18, 17, 0) 62%); opacity: 0; }
+.hv-full p { position: absolute; left: var(--pad); bottom: calc(var(--sheet) + clamp(30px, 6vh, 70px)); color: #fff; font-size: clamp(38px, 1rem + 4vw, 88px); font-weight: 500; letter-spacing: -.04em; line-height: 1; opacity: 0; transform: translateY(30px); }
+.hv-full p .dot { color: var(--mint); }
+
+/* titoli: lettere che entrano, righe che si muovono */
+.ch { display: inline-block; will-change: transform, opacity, filter; }
+.ln-line { display: block; will-change: transform; }
+
+@media (max-width: 900px) {
+  .hv-stage { width: calc(100% - 2 * var(--pad)); }
+  .hero .acts { flex-wrap: nowrap; }
+  .hero .acts .btn { max-width: none; }
+  .hero .acts .btn--line { display: none; }
+}
