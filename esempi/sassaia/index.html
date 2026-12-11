@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sassaia · Franciacorta dal Monte Orfano</title>
+<meta name="description" content="Sassaia è una piccola cantina di Franciacorta sul Monte Orfano. Metodo classico, almeno due anni sui lieviti. Visite in cantina, vendemmia e cene nel brolo. Sito dimostrativo di Kalibro.">
+<meta name="theme-color" content="#111210">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23111210%27/%3E%3Cpath d=%27M21.5 11.2c-.9-1.9-2.9-2.9-5.4-2.9-3.3 0-5.6 1.8-5.6 4.3 0 5.4 10.6 3.1 10.6 7.4 0 1.5-1.6 2.6-4.3 2.6-2.4 0-4.3-1-5.2-2.9%27 fill=%27none%27 stroke=%27%23e6e4dc%27 stroke-width=%273.2%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="sassaia.css">
+<script>document.documentElement.classList.add('js'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; scrollTo(0, 0);</script>
+</head>
+<body>
+
+<!-- caricamento + controllo dell'età -->
+<div class="porta" id="porta" role="dialog" aria-modal="true" aria-labelledby="porta-domanda">
+  <div class="porta-linea"><span id="porta-barra"></span></div>
+  <div class="porta-centro">
+    <p class="porta-riga" id="porta-riga">Franciacorta dal Monte Orfano</p>
+    <p class="porta-domanda" id="porta-domanda">Hai almeno 18 anni?</p>
+    <button class="btn pieno" id="entra" type="button" disabled>Sì, entra</button>
+    <small>Bevi con moderazione.</small>
+  </div>
+</div>
+
+<a class="salta" href="#vini">Vai ai vini</a>
+
+<header class="barra" id="barra" inert>
+  <a class="marchio" id="marchio" href="#" aria-label="Sassaia, torna su"><span>S</span><span>A</span><span>S</span><span>S</span><span>A</span><span>I</span><span>A</span></a>
+  <nav aria-label="Principale">
+    <a href="#vini">I vini</a>
+    <a href="#visite">Visite</a>
+    <a href="#vigna">La vigna</a>
+    <a href="#dove">Dove siamo</a>
+    <a class="btn" href="#prenota">Prenota una visita</a>
+  </nav>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu" inert>
+  <nav aria-label="Menu">
+    <a href="#vigna"><span>La vigna</span></a>
+    <a href="#vini"><span>I vini</span></a>
+    <a href="#visite"><span>Visite</span></a>
+    <a href="#dove"><span>Dove siamo</span></a>
+  </nav>
+  <div class="menu-piede">
+    <a class="btn pieno" href="#prenota">Prenota una visita</a>
+    <p>Monte Orfano, Franciacorta · visite dal giovedì alla domenica</p>
+  </div>
+</div>
+
+<main id="main" inert>
+  <!-- APERTURA: il nome pieno di vigna, poi la pelle delle lettere vola nel marchio e la vigna resta in una finestra -->
+  <section class="apertura" id="apertura">
+    <div class="ap-finestra" id="ap-finestra">
+      <img id="ap-foto" src="img/alba-prima.webp" alt="La vigna di Sassaia all'alba sulle colline del Monte Orfano, la nebbia sale dal fondovalle">
+      <video class="film" id="ap-film" data-src="film/alba.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+    </div>
+    <div class="pelle" id="pelle" aria-hidden="true"><span class="l"><i>S</i></span><span class="l"><i>A</i></span><span class="l"><i>S</i></span><span class="l"><i>S</i></span><span class="l"><i>A</i></span><span class="l"><i>I</i></span><span class="l"><i>A</i></span><b class="base"></b></div>
+
+    <p class="ap-dato" id="ap-dato">Franciacorta DOCG · Metodo classico<span class="solo-grande"> · Monte Orfano</span></p>
+
+    <div class="ap-sotto" id="ap-sotto">
+      <h1><span class="riga"><span>Franciacorta</span></span><span class="riga"><span>che <em>ha aspettato</em>.</span></span></h1>
+      <div class="ap-dx">
+        <p>Una piccola cantina sulle colline del Monte Orfano. Ogni bottiglia passa almeno due anni sui lieviti, al buio, prima di arrivare al tuo calice.</p>
+        <div class="azioni">
+          <a class="btn pieno magnete" href="#prenota">Prenota una visita</a>
+          <a class="link" href="#vini">Scopri i vini</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ap-terra" id="ap-terra">
+      <h2 class="titolo">Una famiglia, <span class="acc">una collina</span>.</h2>
+      <p>Coltiviamo le nostre vigne sulle pendici del Monte Orfano e facciamo solo Franciacorta metodo classico. Poche bottiglie, seguite da noi dalla vigna alla tavola.</p>
+      <ul class="fatti">
+        <li><b>DOCG</b><span>solo Franciacorta metodo classico</span></li>
+        <li><b>Lago</b><span>colline sopra il lago d'Iseo</span></li>
+        <li><b>A mano</b><span>vendemmia in agosto, all'alba</span></li>
+      </ul>
+    </div>
+
+    <div class="scorri" id="scorri" aria-hidden="true"><span>Scorri</span><b></b></div>
+  </section>
+
+  <!-- DALLA VIGNA AL CALICE: quattro tappe, un gesto per tappa; la finestra cambia forma e la scena nuova sale dal basso -->
+  <section class="vigna" id="vigna" aria-labelledby="vigna-t">
+    <h2 class="nascosto" id="vigna-t">Dalla vigna al calice</h2>
+    <div class="v-finestra" id="v-finestra">
+      <div class="v-scena"><img src="img/brolo-2.webp" alt="I filari sulle colline del Monte Orfano, la nebbia del mattino sul fondovalle"><video class="film" id="varco-film" data-src="film/varco.mp4" muted playsinline loop preload="none" aria-hidden="true"></video></div>
+      <div class="v-scena"><img src="img/vendemmia-2.webp" alt="Mani che tagliano un grappolo di Chardonnay e lo posano nella cassetta"></div>
+      <div class="v-scena"><img src="img/cantina-2.webp" alt="In cantina, una mano gira le bottiglie sulle pupitre"></div>
+      <div class="v-scena"><img src="img/calice-2.webp" alt="Il Franciacorta versato nel calice al tramonto, tra i filari"></div>
+    </div>
+    <div class="v-testi">
+      <div class="v-tappa"><h3 class="v-t">Il sole <span class="acc">e il lago</span>.</h3><p>Le nostre viti guardano il lago d'Iseo dalle colline del Monte Orfano. Il sole del pomeriggio e la brezza del lago fanno un'uva sana e fresca.</p></div>
+      <div class="v-tappa"><h3 class="v-t">In agosto, <span class="acc">all'alba</span>.</h3><p>Vendemmiamo a mano, nelle ore fresche, grappolo per grappolo. L'uva arriva in cantina intatta, come serve al metodo classico.</p></div>
+      <div class="v-tappa"><h3 class="v-t">Poi, <span class="acc">il silenzio</span>.</h3><p>In cantina il vino riposa in bottiglia per anni. Quando è il momento, le giriamo a mano, un poco al giorno.</p></div>
+      <div class="v-tappa"><h3 class="v-t">Fino <span class="acc">al tuo calice</span>.</h3><p>Bollicine fini, profumo di crosta di pane, la freschezza della collina. Vieni ad assaggiarlo dove nasce.</p></div>
+    </div>
+    <div class="v-avanza" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="v-scorri" id="v-scorri" aria-hidden="true">Scorri</p>
+  </section>
+
+  <!-- IL TEMPO: la bottiglia al buio e la sboccatura -->
+  <section class="tempo" id="tempo">
+    <div class="tempo-sx">
+      <h2 class="titolo">Almeno due anni <span class="acc">al buio</span>.</h2>
+      <div class="conta"><b id="conta-mesi">0</b><span>mesi sui lieviti, il minimo per il nostro Brut</span></div>
+      <ul class="altri" id="altri">
+        <li><b>36</b><span>Satèn e Rosé</span></li>
+        <li><b>72</b><span>Riserva</span></li>
+      </ul>
+    </div>
+    <div class="tempo-finestra" id="tempo-finestra">
+      <img src="img/sboccatura.webp" alt="In cantina il vignaiolo apre la bottiglia: la schiuma e i lieviti escono dal collo con un colpo secco">
+      <video class="film fisso" id="tempo-film" data-src="film/sboccatura.mp4" muted playsinline preload="none" poster="img/sboccatura-prima.webp" aria-hidden="true"></video>
+    </div>
+    <div class="tempo-dx">
+      <p>In cantina la bottiglia riposa coricata, sui suoi lieviti. È lì che il vino prende le bollicine fini e il profumo di crosta di pane.</p>
+      <p>Poi la sboccatura: il collo si gela, il tappo salta e i lieviti escono con un colpo secco. Il vino resta limpido, pronto per la tua tavola.</p>
+    </div>
+  </section>
+
+  <!-- I VINI -->
+  <section class="vini" id="vini">
+    <div class="vini-testa">
+      <h2 class="titolo">Quattro vini, <span class="acc">un'unica vigna</span>.</h2>
+      <p>Tutti metodo classico, tutti dal Monte Orfano. Cambia il tempo che passano al buio.</p>
+    </div>
+    <div class="vini-corpo">
+      <ul class="vini-lista" role="list">
+        <li><button type="button" class="vino-nome" data-v="0" aria-pressed="true">Brut</button></li>
+        <li><button type="button" class="vino-nome" data-v="1" aria-pressed="false">Satèn</button></li>
+        <li><button type="button" class="vino-nome" data-v="2" aria-pressed="false">Rosé</button></li>
+        <li><button type="button" class="vino-nome" data-v="3" aria-pressed="false">Riserva</button></li>
+      </ul>
+      <div class="vini-palco" id="vini-palco" aria-live="polite">
+        <img class="bottiglia su" src="img/bottiglia-brut.webp" alt="Bottiglia di Sassaia Franciacorta Brut su una lastra di pietra">
+        <img class="bottiglia" src="img/bottiglia-saten.webp" alt="Bottiglia di Sassaia Franciacorta Satèn su una lastra di pietra">
+        <img class="bottiglia" src="img/bottiglia-rose.webp" alt="Bottiglia di Sassaia Franciacorta Rosé su una lastra di pietra">
+        <img class="bottiglia" src="img/bottiglia-riserva.webp" alt="Bottiglia di Sassaia Franciacorta Riserva su una lastra di pietra">
+      </div>
+      <div class="vini-scheda" id="vini-scheda">
+        <p class="vs-frase" id="vs-frase"></p>
+        <dl>
+          <div><dt>Uve</dt><dd id="vs-uve"></dd></div>
+          <div><dt>Sui lieviti</dt><dd id="vs-mesi"></dd></div>
+          <div><dt>A tavola</dt><dd id="vs-tavola"></dd></div>
+          <div><dt>In bottega</dt><dd id="vs-prezzo" data-assumed></dd></div>
+        </dl>
+        <a class="btn" href="#dove">Ordina in bottega</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITE -->
+  <section class="visite" id="visite">
+    <div class="visite-testa">
+      <h2 class="titolo">Vieni a trovarci <span class="acc">in cantina</span>.</h2>
+      <p>Ti accogliamo noi, la famiglia. Scegli come passare il tempo da Sassaia.</p>
+    </div>
+    <div class="visite-corpo">
+      <ol class="esperienze" role="list">
+        <li class="esp attiva" data-e="0" tabindex="0">
+          <h3>In cantina, tre calici</h3>
+          <p>Un giro nel brolo e giù in cantina, tra le bottiglie che riposano. Alla fine assaggi tre calici con pane e formaggi della zona.</p>
+          <div class="esp-info"><span>90 minuti</span><span data-assumed>30 € a persona</span><span>tutto l'anno</span></div>
+        </li>
+        <li class="esp" data-e="1" tabindex="0">
+          <h3>Vendemmia all'alba</h3>
+          <p>Tagli l'uva con noi tra i filari, quando è ancora fresca. Poi colazione nel brolo e la prima pressatura.</p>
+          <div class="esp-info"><span>mezza giornata</span><span data-assumed>65 € a persona</span><span>fine agosto</span></div>
+        </li>
+        <li class="esp" data-e="2" tabindex="0">
+          <h3>Cena tra i filari</h3>
+          <p>Una tavola lunga tra i filari, al tramonto. Quattro portate della cucina di Franciacorta e i nostri quattro vini.</p>
+          <div class="esp-info"><span>il venerdì sera</span><span data-assumed>95 € a persona</span><span>da giugno a settembre</span></div>
+        </li>
+      </ol>
+      <div class="esp-palco" id="esp-palco">
+        <img class="esp-foto su" src="img/degustazione.webp" alt="Degustazione in cantina: quattro calici su una botte, pane e formaggi">
+        <img class="esp-foto" src="img/vendemmia.webp" alt="Mani che tagliano un grappolo di Chardonnay e lo posano nella cassetta">
+        <div class="esp-foto" role="img" aria-label="Una tavola apparecchiata tra i filari al tramonto, con le candele accese"><img src="img/cena-prima.webp" alt=""><video class="film" id="cena-film" data-src="film/cena.mp4" muted playsinline loop preload="none" aria-hidden="true"></video></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRENOTA -->
+  <section class="prenota" id="prenota">
+    <div class="prenota-foto"><img src="img/calice.webp" alt="Un calice di Franciacorta su un vecchio tavolo di legno al tramonto, tra i filari"></div>
+    <div class="prenota-corpo">
+      <h2 class="titolo">Prenota <span class="acc">la tua visita</span>.</h2>
+      <p>Scegli l'esperienza e il giorno. Ti scriviamo entro un giorno per confermare.</p>
+      <form class="modulo" id="modulo" novalidate>
+        <label>Esperienza
+          <select name="esperienza" required>
+            <option>In cantina, tre calici</option>
+            <option>Vendemmia all'alba</option>
+            <option>Cena tra i filari</option>
+          </select>
+        </label>
+        <div class="due">
+          <label>Giorno<input type="date" name="giorno" required></label>
+          <label>Persone
+            <select name="persone"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+          </label>
+        </div>
+        <label>Il tuo nome<input type="text" name="nome" autocomplete="name" placeholder="Nome e cognome" required></label>
+        <label>La tua email<input type="email" name="email" autocomplete="email" placeholder="nome@esempio.it" required></label>
+        <button class="btn pieno magnete" type="submit">Prenota la visita</button>
+        <p class="stato" id="stato" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- DOVE SIAMO -->
+  <section class="dove" id="dove">
+    <h2 class="titolo">Sul Monte Orfano, <span class="acc">a dieci minuti dal lago</span>.</h2>
+    <div class="dove-righe">
+      <div><h3>Dove</h3><p>Monte Orfano, Franciacorta (Brescia)</p><a class="link" href="https://www.openstreetmap.org/search?query=Monte%20Orfano" target="_blank" rel="noopener">Guarda la zona</a></div>
+      <div><h3>Quando</h3><p data-assumed>Visite dal giovedì alla domenica, 10–18<br>Bottega tutti i giorni, 9–12 e 14–18</p></div>
+      <div><h3>Contatti</h3><p><a class="tel" href="#dove" aria-label="Numero di telefono inventato per questo sito dimostrativo">030 018 7741</a><br>Scrivici dal modulo qui sopra</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="piede" inert>
+  <div class="piede-nome" aria-hidden="true"><span>S</span><span>A</span><span>S</span><span>S</span><span>A</span><span>I</span><span>A</span></div>
+  <div class="piede-righe">
+    <p>Franciacorta DOCG dal Monte Orfano. Bevi con moderazione.</p>
+    <p class="demo">Sito dimostrativo realizzato da Kalibro Digital Studio: la cantina, i vini, i prezzi e il numero di telefono sono inventati.</p>
+  </div>
+</footer>
+
+<div class="cursore" id="cursore" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="sassaia.js" defer></script>
+</body>
+</html>
